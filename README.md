@@ -3,6 +3,9 @@
   <img src="assets/logo.png" alt="PvZ Hybrid Remake RU" width="900">
 
   # PvZ Hybrid Remake RU
+  
+  ![Uploading Без названия425_20261115234552.png…]()
+
 
   **Русская локализация PvZ Hybrid Remake**
 
