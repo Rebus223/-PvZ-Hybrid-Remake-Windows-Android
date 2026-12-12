@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bsu5gia6n28u7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="1_hitbox"]
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_base"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/Config/TowerDefenseZombieBobsledMember.tres" id="3_config"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/ZombieBobsledMember.tscn" id="4_sprite"]
+
+[node name="TowerDefenseZombieBobsledMember" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("2_base")]
+HitBoxDefinition = ExtResource("1_hitbox")
+walkAnimeClip = "Walk"
+attackAnimeClip = "Eat"
+dieAnimeClip = "Death"
+dieWaterAnimeClip = "Death"
+idleAnimeClip = "Idle"
+sleepAnimeClip = "Idle"
+config = ExtResource("3_config")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBobsledMember")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBobsledMember/HeadSlot")
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieBobsledMember" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_sprite")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBobsledMember" index="0"]
+drawLayerId = -2
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(9, 37)
+
+[editable path="SpriteGroup/TransformPoint/ZombieBobsledMember"]

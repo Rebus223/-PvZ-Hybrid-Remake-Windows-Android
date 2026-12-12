@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ScaredComponentDefinition" format=3 uid="uid://dkqgjq5u53d17"]
+
+[ext_resource type="Script" uid="uid://dtcv8q8mll5ti" path="res://Script/Component/TowerDefense/Character/ScaredComponent/ScaredComponentDefinition.cs" id="1_jflos"]
+[ext_resource type="Resource" uid="uid://df5n350la3v8" path="res://Script/Component/TowerDefense/Character/ScaredComponent/ScaredComponentStateMachine.tres" id="2_73wut"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_m7tkf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_fswsg"]
+size = Vector2(134, 144)
+
+[sub_resource type="Resource" id="ScareShape_13p4j"]
+script = ExtResource("3_m7tkf")
+Geometry = SubResource("RectangleShape_fswsg")
+
+[resource]
+script = ExtResource("1_jflos")
+scareShape = SubResource("ScareShape_13p4j")
+scareGridSpan = Vector2(3, 3)
+spritePath = NodePath("SpriteGroup/TransformPoint/ScaredyShroomElf")
+controlledRuntimeInstanceIds = Array[String](["character.fire"])
+controlledRuntimeTypeIds = Array[String](["FireComponent"])
+ComponentTypeId = "ScaredComponent"
+DefinitionId = "builtin.component.scared.scaredy_shroom_elf"
+InstanceId = "character.scared"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_73wut")
+LegacyNodeNames = Array[StringName]([&"ScaredComponent"])

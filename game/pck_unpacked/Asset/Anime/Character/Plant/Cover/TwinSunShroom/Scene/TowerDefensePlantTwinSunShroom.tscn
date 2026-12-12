@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dvvve5ko0pv81"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_i0ons"]
+[ext_resource type="Script" uid="uid://bgij04ar1ai2p" path="res://Asset/Anime/Character/Plant/Cover/TwinSunShroom/Scene/TowerDefensePlantTwinSunShroom.cs" id="2_il1km"]
+[ext_resource type="Resource" uid="uid://sp5rt703k7jn" path="res://Asset/Anime/Character/Plant/Cover/TwinSunShroom/Config/TowerDefensePlantTwinSunShroom.tres" id="3_6bp8n"]
+[ext_resource type="PackedScene" uid="uid://dkw4bmni0lnkt" path="res://Asset/Anime/Character/Plant/Cover/TwinSunShroom/TwinSunShroom.tscn" id="4_qjt2j"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_hgh6k"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/TwinSunShroom/Scene/TowerDefensePlantTwinSunShroomComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantTwinSunShroom" unique_id=2096201205 node_paths=PackedStringArray("sprite") instance=ExtResource("1_i0ons")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_il1km")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 25
+growUpTime = 60.0
+config = ExtResource("3_6bp8n")
+sprite = NodePath("SpriteGroup/TransformPoint/TwinSunShroom")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 38)
+
+[node name="TwinSunShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=692978923 instance=ExtResource("4_qjt2j")]
+position = Vector2(1, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/TwinSunShroom" index="0" unique_id=1902231136]
+script = ExtResource("5_hgh6k")
+followSlotId = 24
+Layer = 24
+drawLayerId = 24
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/TwinSunShroom/AdobeAnimateSlot" index="0" unique_id=375249897]
+position = Vector2(28.7227, 21.0459)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/TwinSunShroom" index="1" unique_id=1836805505]
+script = ExtResource("5_hgh6k")
+followSlotId = 14
+Layer = 14
+drawLayerId = 14
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/TwinSunShroom/AdobeAnimateSlot2" index="0" unique_id=1926605335]
+position = Vector2(28.7227, 21.0459)

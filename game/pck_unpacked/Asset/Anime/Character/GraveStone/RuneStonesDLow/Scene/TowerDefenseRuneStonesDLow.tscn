@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dssrmb1in65fr"]
+
+[ext_resource type="PackedScene" uid="uid://jm05awl7yeg" path="res://Prefab/TowerDefense/Character/TowerDefenseGravestone.tscn" id="1_2gaw4"]
+[ext_resource type="Script" uid="uid://nwdew2o7f6sx" path="res://Asset/Anime/Character/GraveStone/RuneStonesDLow/Scene/TowerDefenseRuneStonesDLow.cs" id="2_6s6ya"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_5lhpy"]
+[ext_resource type="Resource" uid="uid://cwtw6m5sa1h80" path="res://Asset/Anime/Character/GraveStone/RuneStonesDLow/Config/TowerDefenseRuneStonesDLow.tres" id="3_t1y4y"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_epbh2"]
+[ext_resource type="PackedScene" uid="uid://b17icu4d8h452" path="res://Asset/Anime/Character/GraveStone/RuneStonesDLow/RuneStonesDLow.tscn" id="4_h8yxp"]
+[ext_resource type="Texture2D" uid="uid://c1jocs3s84m21" path="res://Asset/Texture/Character/Effect/Shadow.png" id="6_q7tf2"]
+
+[sub_resource type="Resource" id="Resource_q7tf2"]
+script = ExtResource("4_epbh2")
+num = 1000.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefenseRuneStonesDLow" unique_id=993489319 node_paths=PackedStringArray("sprite") instance=ExtResource("1_2gaw4")]
+script = ExtResource("2_6s6ya")
+eventList = Array[ExtResource("3_5lhpy")]([SubResource("Resource_q7tf2")])
+rise = false
+config = ExtResource("3_t1y4y")
+sprite = NodePath("SpriteGroup/TransformPoint/RuneStonesDLow")
+PreviewDamagePointPersontage = 1.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 25)
+texture = ExtResource("6_q7tf2")
+
+[node name="RuneStonesDLow" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1313846696 instance=ExtResource("4_h8yxp")]
+position = Vector2(0, -18)
+Animation/MediaReplace/RuneStones2_1.png = null

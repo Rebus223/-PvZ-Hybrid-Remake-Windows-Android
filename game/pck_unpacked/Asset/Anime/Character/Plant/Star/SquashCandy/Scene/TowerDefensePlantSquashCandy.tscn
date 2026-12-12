@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://drmlt4fmk4m1k"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_oqdi4"]
+[ext_resource type="Script" uid="uid://di32o5kf76y8k" path="res://Asset/Anime/Character/Plant/Star/SquashCandy/Scene/TowerDefensePlantSquashCandy.cs" id="2_bal4v"]
+[ext_resource type="Resource" uid="uid://dud3d0ab70fkr" path="res://Asset/Anime/Character/Plant/Star/SquashCandy/Config/TowerDefensePlantSquashCandy.tres" id="3_4ml3i"]
+[ext_resource type="PackedScene" uid="uid://38jxbymmyqoy" path="res://Asset/Anime/Character/Plant/Star/SquashCandy/SquashCandy.tscn" id="4_uv2br"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="4_vvrst"]
+[ext_resource type="Script" uid="uid://c4cnj7r56bj3k" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffDizziness.cs" id="5_qgdgx"]
+[ext_resource type="Script" uid="uid://dpvg0h7sof7k8" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffPogo.cs" id="6_k8v1r"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="7_k5lnb"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_amgxg"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/SquashCandy/Scene/TowerDefensePlantSquashCandyComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_05ja1"]
+script = ExtResource("5_qgdgx")
+time = 5.0
+metadata/_custom_type_script = "uid://c4cnj7r56bj3k"
+
+[sub_resource type="Resource" id="Resource_umhbm"]
+script = ExtResource("6_k8v1r")
+time = 5.0
+metadata/_custom_type_script = "uid://dpvg0h7sof7k8"
+
+[sub_resource type="Resource" id="Resource_ifq5e"]
+script = ExtResource("7_k5lnb")
+buffList = Array[ExtResource("4_vvrst")]([SubResource("Resource_05ja1"), SubResource("Resource_umhbm")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[node name="TowerDefensePlantSquashCandy" unique_id=617747053 node_paths=PackedStringArray("sprite") instance=ExtResource("1_oqdi4")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_bal4v")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+eventList = Array[ExtResource("8_amgxg")]([SubResource("Resource_ifq5e")])
+config = ExtResource("3_4ml3i")
+sprite = NodePath("SpriteGroup/TransformPoint/SquashCandy")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 41)
+
+[node name="SquashCandy" parent="SpriteGroup/TransformPoint" index="0" unique_id=1988933001 instance=ExtResource("4_uv2br")]
+position = Vector2(0, -41)

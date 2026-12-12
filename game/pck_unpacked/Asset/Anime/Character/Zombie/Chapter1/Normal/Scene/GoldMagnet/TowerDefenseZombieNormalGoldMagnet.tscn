@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dmo4h5p6dcrev"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_t0vqh"]
+[ext_resource type="Script" uid="uid://daf3cc6j8gy2h" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/GoldMagnet/TowerDefenseZombieNormalGoldMagnet.cs" id="2_ik0ci"]
+[ext_resource type="Resource" uid="uid://cy83pg1elp3pf" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalGoldMagnet.tres" id="3_w3s3l"]
+[ext_resource type="Resource" uid="uid://bj7i58sh5mr24" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantWallnutDamagePointArm.tres" id="4_dfrnk"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="5_klyt4"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_ymjab"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_qnp0k"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_pi3n6"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="8_77n3v"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="9_a0s57"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="10_gdnli"]
+[ext_resource type="PackedScene" uid="uid://6tt0ycyg6wtn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/GoldMagnet/ZombieNormalGoldMagnet.tscn" id="11_w3s3l"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="PeriodicParentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="14_wqyhj"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="15_fvqyq"]
+[ext_resource type="Script" uid="uid://3a448lphbsvn" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventIceSpeedDown.cs" id="17_slow"]
+[ext_resource type="PackedScene" uid="uid://dxdsva0xl5qtd" path="res://Prefab/Particles/Splats/IceFireSplats/IceFireSplats.tscn" id="16_wp64p"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/GoldMagnet/TowerDefenseZombieNormalGoldMagnetComponentSet.tres" id="RoleComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="20_slot"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AabbShape2DResource"]
+
+[node name="TowerDefenseZombieNormalGoldMagnet" unique_id=1869435741 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_t0vqh")]
+ComponentSet = ExtResource("RoleComponentSet")
+script = ExtResource("2_ik0ci")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_w3s3l")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/ButterSlot")
+damagePart = {
+"Arm": ExtResource("4_dfrnk"),
+"BlackHelmet": ExtResource("5_ymjab"),
+"Bucket": ExtResource("6_qnp0k"),
+"Cone": ExtResource("7_pi3n6"),
+"Head": ExtResource("5_klyt4"),
+"Helmet": ExtResource("8_77n3v"),
+"Screendoor": ExtResource("9_a0s57"),
+"SpecialHelmet": ExtResource("10_gdnli")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalGoldMagnet" parent="SpriteGroup/TransformPoint" index="0" unique_id=466521053 instance=ExtResource("11_w3s3l")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="0" unique_id=1491904057]
+
+[node name="MagnetSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/Head" index="0" unique_id=2051483153]
+script = ExtResource("20_slot")
+followSlotId = 6
+Layer = 6
+drawLayerId = 6
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet/Head/MagnetSlot" index="0" unique_id=2051483154]
+position = Vector2(80.381744, 50.720493)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="1" unique_id=838125608]
+drawLayerId = -2
+position = Vector2(-7.581211, -51.717842)
+rotation = 0.036057606
+scale = Vector2(0.79933137, 0.79933137)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="2" unique_id=513344227]
+position = Vector2(6.1678643, -1.8450298)
+rotation = 0.1349274
+scale = Vector2(0.7986046, 0.7986046)
+Layer = 31
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="3" unique_id=1246110024]
+position = Vector2(1.0260487, -77.48262)
+rotation = 0.099440366
+scale = Vector2(0.7997197, 0.7997197)
+Layer = 22
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="4" unique_id=1079498045]
+position = Vector2(-5.3676376, -67.798615)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+Layer = 23
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="5" unique_id=58156734]
+position = Vector2(-15.935232, -2.2219734)
+rotation = 0.0
+scale = Vector2(0.7992413, 0.7992413)
+Layer = 25
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet" index="6" unique_id=1379940334]
+Layer = 1
+
+[node name="ButterSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet"]
+script = ExtResource("20_slot")
+followSlotId = 8
+drawLayerId = -2
+offset = Vector2(30, 45)
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalGoldMagnet"]

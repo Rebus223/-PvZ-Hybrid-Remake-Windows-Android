@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c2wlrk2y2yfdm"]
+
+[ext_resource type="Texture2D" uid="uid://dv5x6ax2qiod0" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="Resource_u4tdl"]
+[ext_resource type="Material" uid="uid://ed84n6b1w8w4" path="res://Prefab/Particles/Explosion/ShadowBombExplosion/ShadowBombExplosionSide.tres" id="Resource_9xbjf"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="Resource_f99ng"]
+[ext_resource type="Material" uid="uid://bmonfm0u664m6" path="res://Prefab/Particles/Explosion/ShadowBombExplosion/ShadowBombExplosion.tres" id="Resource_19wrg"]
+[ext_resource type="Texture2D" path="res://Asset/Anime/Particles/Explosion/ExplosionPowieDark.png" id="Resource_m89k8"]
+
+[node name="ShadowBombExplosion" type="GPUParticles2D"]
+z_index = 1
+emitting = false
+amount = 32
+texture = ExtResource("Resource_u4tdl")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("Resource_9xbjf")
+script = ExtResource("Resource_f99ng")
+
+[node name="ShadowBombExplosionSide" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 12
+texture = ExtResource("Resource_u4tdl")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_19wrg")
+
+[node name="Sprite2D" type="Sprite2D" parent="ShadowBombExplosionSide"]
+z_index = 1
+texture = ExtResource("Resource_m89k8")

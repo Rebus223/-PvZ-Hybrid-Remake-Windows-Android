@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://jmueds714gls"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_n3iqc"]
+[ext_resource type="Script" uid="uid://bd33wyu6diavy" path="res://Asset/Anime/Character/Plant/Other/GatlingCabbage/Scene/TowerDefensePlantGatlingCabbage.cs" id="2_juh34"]
+[ext_resource type="Resource" uid="uid://dy2miinm8jmf" path="res://Asset/Anime/Character/Plant/Other/GatlingCabbage/Config/TowerDefensePlantGatlingCabbage.tres" id="3_ln6rp"]
+[ext_resource type="PackedScene" uid="uid://bf8xiejvm0uqy" path="res://Asset/Anime/Character/Plant/Other/GatlingCabbage/GatlingCabbage.tscn" id="4_1q5f6"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_oav85"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_3rhwc"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_yl80p"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/GatlingCabbage/Scene/TowerDefensePlantGatlingCabbageComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantGatlingCabbage" unique_id=902244887 node_paths=PackedStringArray("sprite") instance=ExtResource("1_n3iqc")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_juh34")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 2.0
+fireNum = 1
+projectileName = "Cabbage"
+idleAnimeClip = "Idle"
+config = ExtResource("3_ln6rp")
+sprite = NodePath("SpriteGroup/TransformPoint/GatlingCabbage")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-7.5, 33.5)
+
+[node name="GatlingCabbage" parent="SpriteGroup/TransformPoint" index="0" unique_id=367233608 instance=ExtResource("4_1q5f6")]
+position = Vector2(7.5, -33.5)
+Animation/MediaReplace/Cabbagepult_blink1.png = null
+Animation/MediaReplace/Cabbagepult_blink2.png = null
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/GatlingCabbage" index="0" unique_id=1861862180]
+script = ExtResource("6_oav85")
+followSlotId = 7
+Layer = 7
+drawLayerId = 7
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/GatlingCabbage/AdobeAnimateSlot" index="0" unique_id=451223461]
+position = Vector2(14.1167, 12.9167)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/GatlingCabbage" index="1" unique_id=1859347878]
+skew = 0.08281577
+script = ExtResource("6_oav85")
+followSlotId = 14
+Layer = 14
+drawLayerId = 14
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/GatlingCabbage/AdobeAnimateSlot2" index="0" unique_id=5733308]
+position = Vector2(21.7022, 25.32)
+
+[editable path="SpriteGroup/TransformPoint/GatlingCabbage"]

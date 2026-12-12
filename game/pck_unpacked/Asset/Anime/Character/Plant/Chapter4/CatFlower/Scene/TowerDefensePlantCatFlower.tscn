@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c3usyunvltu5"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_i80vi"]
+[ext_resource type="Script" uid="uid://v4ro02nt76tc" path="res://Asset/Anime/Character/Plant/Chapter4/CatFlower/Scene/TowerDefensePlantCatFlower.cs" id="2_2jqve"]
+[ext_resource type="Resource" uid="uid://crhvr0ra2j5ly" path="res://Asset/Anime/Character/Plant/Chapter4/CatFlower/Config/TowerDefensePlantCatFlower.tres" id="3_v2e8p"]
+[ext_resource type="PackedScene" uid="uid://bvf46jn06ma2a" path="res://Asset/Anime/Character/Plant/Chapter4/CatFlower/CatFlower.tscn" id="4_5qe4b"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_m4ifk"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter4/CatFlower/Scene/TowerDefensePlantCatFlowerComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="10_j3gqx"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="11_qrf5s"]
+
+[node name="TowerDefensePlantCatFlower" unique_id=1300011606 node_paths=PackedStringArray("sprite") instance=ExtResource("1_i80vi")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_2jqve")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 10.0
+fireNum = 1
+projectileName = "Sun"
+produceInterval = 25.0
+sunNum = 25
+config = ExtResource("3_v2e8p")
+sprite = NodePath("SpriteGroup/TransformPoint/CatFlower")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 46)
+scale = Vector2(0.9069768, 0.83333343)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-3, 38)
+
+[node name="CatFlower" parent="SpriteGroup/TransformPoint" index="0" unique_id=203012448 instance=ExtResource("4_5qe4b")]
+position = Vector2(3, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CatFlower" index="0" unique_id=1680888769]
+skew = -0.010087609
+script = ExtResource("5_m4ifk")
+followSlotId = 3
+Layer = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/CatFlower/AdobeAnimateSlot" index="0" unique_id=296679647]
+position = Vector2(16.347893, 12.305576)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/CatFlower" index="1" unique_id=302001172]
+skew = -0.049384236
+script = ExtResource("5_m4ifk")
+followSlotId = 32
+Layer = 32
+drawLayerId = 32
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/CatFlower/AdobeAnimateSlot2" index="0" unique_id=764107807]
+position = Vector2(28.883774, 18.517313)

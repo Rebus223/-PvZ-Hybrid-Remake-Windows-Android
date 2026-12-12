@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://bpwyl2tbihcid"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_8ki8n"]
+[ext_resource type="Script" uid="uid://b60kswp0arh48" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Cabbagepult/TowerDefenseZombieNormalCabbagepult.cs" id="2_kd5x6"]
+[ext_resource type="Resource" uid="uid://b6h4xg0oas63b" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalCabbagepult.tres" id="3_jxj73"]
+[ext_resource type="Resource" uid="uid://chvyxpm81irbp" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalDamagePointArm.tres" id="4_tcea0"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_ej2ve"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_ux6dt"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_ro6h1"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="8_nyhi6"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="9_3sx1d"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="10_dlqvb"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="11_u7ir2"]
+[ext_resource type="PackedScene" uid="uid://fn8sq5aa1ico" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/Cabbagepult/ZombieNormalCabbagepult.tscn" id="12_xp33d"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="14_jxj73"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="17_3blci"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="17_da3k0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Cabbagepult/TowerDefenseZombieNormalCabbagepultComponentSet.tres" id="RoleComponentSet"]
+
+[node name="TowerDefenseZombieNormalCabbagepult" unique_id=712894744 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_8ki8n")]
+ComponentSet = ExtResource("RoleComponentSet")
+script = ExtResource("2_kd5x6")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "Cabbage"
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_jxj73")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_tcea0"),
+"BlackHelmet": ExtResource("5_ej2ve"),
+"Bucket": ExtResource("6_ux6dt"),
+"Cone": ExtResource("7_ro6h1"),
+"Head": ExtResource("8_nyhi6"),
+"Helmet": ExtResource("9_3sx1d"),
+"Screendoor": ExtResource("10_dlqvb"),
+"SpecialHelmet": ExtResource("11_u7ir2")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalCabbagepult/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalCabbagepult" parent="SpriteGroup/TransformPoint" index="0" unique_id=2005208045 instance=ExtResource("12_xp33d")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="0" unique_id=1447859647]
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult/Head" index="0" unique_id=1390652351]
+script = ExtResource("14_jxj73")
+followSlotId = 4
+Layer = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult/Head/ProjectileSlot" index="0" unique_id=103763636]
+position = Vector2(15.035131, 10.902994)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="1" unique_id=743571121]
+drawLayerId = -2
+position = Vector2(-14.907953, -44.815628)
+rotation = -0.059603833
+scale = Vector2(0.7998331, 0.7998331)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="2" unique_id=614180353]
+position = Vector2(4.180768, 1.9683399)
+rotation = -0.052746445
+scale = Vector2(0.7997771, 0.7997771)
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="3" unique_id=802627952]
+position = Vector2(-8.544697, -70.50258)
+rotation = 0.012843489
+scale = Vector2(0.7992358, 0.7992358)
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="4" unique_id=1107578253]
+position = Vector2(-13.674297, -59.871067)
+rotation = -0.056750786
+scale = Vector2(0.7998346, 0.7998346)
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalCabbagepult" index="5" unique_id=1067547515]
+position = Vector2(-19.319647, 0.60549545)
+rotation = -0.021141551
+scale = Vector2(0.79992944, 0.79992944)
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalCabbagepult"]

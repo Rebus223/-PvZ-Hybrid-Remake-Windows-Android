@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b3il31xnadbxg"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x64_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_q7vyy"]
+[ext_resource type="Script" uid="uid://4k2xssgg83t6" path="res://Asset/Anime/Character/Plant/Chapter4/WallnutABC/WallnutABC_C/Scene/TowerDefensePlantWallnutABC_C.cs" id="2_8creu"]
+[ext_resource type="Resource" uid="uid://i1l373t5hmgj" path="res://Asset/Anime/Character/Plant/Chapter4/WallnutABC/WallnutABC_C/Config/TowerDefensePlantWallnutABC_C.tres" id="3_fjq8r"]
+[ext_resource type="PackedScene" uid="uid://sreiwu286ng0" path="res://Asset/Anime/Character/Plant/Chapter4/WallnutABC/WallnutABC_C.tscn" id="4_y3vwq"]
+
+[node name="TowerDefensePlantWallnutABC_C" node_paths=PackedStringArray("sprite") instance=ExtResource("1_q7vyy")]
+script = ExtResource("2_8creu")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+idleAnimeClip = "Idle3"
+sleepAnimeClip = "Idle3"
+config = ExtResource("3_fjq8r")
+sprite = NodePath("SpriteGroup/TransformPoint/WallnutABC_C")
+PreviewDamagePointPersontage = 1.0
+Custom = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(1, 39)
+
+[node name="WallnutABC_C" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_y3vwq")]
+position = Vector2(-1, -39)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)

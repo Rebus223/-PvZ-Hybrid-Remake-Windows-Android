@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dgwikfr0tg0tm"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_epyip"]
+[ext_resource type="Script" uid="uid://7igk6gaxbt8j" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/Scene/TowerDefenseZombieBungiSP.cs" id="2_bqsva"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_58x44_At_4_n2.tres" id="3_munwl"]
+[ext_resource type="Resource" uid="uid://cyo8ryfhwrqpv" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/Scene/TowerDefenseZombieBungiSPStateMachine.tres" id="4_o45r5"]
+[ext_resource type="Resource" uid="uid://cbgbdled2jbjr" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/Config/TowerDefenseZombieBungiSP.tres" id="5_illfl"]
+[ext_resource type="Shader" uid="uid://ds6hfsblqmp6d" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/BungiCord.gdshader" id="6_7peyn"]
+[ext_resource type="Texture2D" uid="uid://gpptiav0hlj8" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/BungeeSPCord.png" id="7_rgkiv"]
+[ext_resource type="PackedScene" uid="uid://lr7uh4ujfgrp" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/ZombieBungiSP.tscn" id="8_yq0yu"]
+[ext_resource type="Texture2D" uid="uid://b8i7a0r2l84ed" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/BungeeSPTarget.png" id="9_rgkiv"]
+[ext_resource type="Resource" uid="uid://bg86xoe4oxggy" path="res://Asset/Anime/Character/Zombie/Chapter9/BungiSP/Scene/TowerDefenseZombieBungiSPComponentSet.tres" id="10_s0okn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8d07x"]
+shader = ExtResource("6_7peyn")
+shader_parameter/_length = 600.0
+
+[node name="TowerDefenseZombieBungiSP" unique_id=1554597779 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_epyip")]
+ComponentSet = ExtResource("10_s0okn")
+z_index = -10
+script = ExtResource("2_bqsva")
+waterHeight = 25.0
+HitBoxDefinition = ExtResource("3_munwl")
+MainStateMachineDefinition = ExtResource("4_o45r5")
+config = ExtResource("5_illfl")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBungiSP")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBungiSP/HeadSlot")
+forceLocalRenderDuringZMotion = true
+itemLayer = 5
+gravityUse = false
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+
+[node name="Cord" type="Sprite2D" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=465741134]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8d07x")
+position = Vector2(-1, -323)
+scale = Vector2(1, 9)
+texture = ExtResource("7_rgkiv")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBungiSP" parent="SpriteGroup/TransformPoint" index="0" unique_id=960142792 instance=ExtResource("8_yq0yu")]
+position = Vector2(-12, -49)
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBungiSP" index="0" unique_id=1884538768]
+drawLayerId = -2
+
+[node name="BungeeTarget" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=1843674150]
+unique_name_in_owner = true
+visible = false
+z_index = 5
+position = Vector2(0, 15)
+texture = ExtResource("9_rgkiv")

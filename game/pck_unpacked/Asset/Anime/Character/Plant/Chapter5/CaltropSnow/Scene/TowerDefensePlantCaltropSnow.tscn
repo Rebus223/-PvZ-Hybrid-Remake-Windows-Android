@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://xr4x7uphc0us"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_djnhn"]
+[ext_resource type="Script" uid="uid://dv8nkhf8u1fes" path="res://Asset/Anime/Character/Plant/Chapter5/CaltropSnow/Scene/TowerDefensePlantCaltropSnow.cs" id="2_s170m"]
+[ext_resource type="Resource" uid="uid://52peowfa02g5" path="res://Asset/Anime/Character/Plant/Chapter5/CaltropSnow/Config/TowerDefensePlantCaltropSnow.tres" id="3_865ns"]
+[ext_resource type="PackedScene" uid="uid://c33aqjsgw5av4" path="res://Asset/Anime/Character/Plant/Chapter5/CaltropSnow/CaltropSnow.tscn" id="4_x1awo"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_hqjjc"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="8_t7lrh"]
+[ext_resource type="Script" uid="uid://cw2vrb8rkj87m" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffFrozen.cs" id="9_1747y"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="10_e1qfc"]
+[ext_resource type="Script" uid="uid://c55feeuvm3ss" path="res://Resource/TowerDefense/Character/Event/Condition/TowerDefenseCharacterEventConditionRandom.cs" id="11_gqatl"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="12_ruskg"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter5/CaltropSnow/Scene/TowerDefensePlantCaltropSnowComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_5hpth"]
+script = ExtResource("9_1747y")
+time = 3.0
+metadata/_custom_type_script = "uid://cw2vrb8rkj87m"
+
+[sub_resource type="Resource" id="Resource_co8oq"]
+script = ExtResource("10_e1qfc")
+buffList = Array[ExtResource("8_t7lrh")]([SubResource("Resource_5hpth")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_64pdi"]
+script = ExtResource("11_gqatl")
+eventList = Array[ExtResource("7_hqjjc")]([SubResource("Resource_co8oq")])
+percentage = 0.15
+metadata/_custom_type_script = "uid://c55feeuvm3ss"
+
+[sub_resource type="Resource" id="Resource_ie8au"]
+script = ExtResource("12_ruskg")
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="Resource_xy5fe"]
+script = ExtResource("10_e1qfc")
+buffList = Array[ExtResource("8_t7lrh")]([SubResource("Resource_ie8au")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[node name="TowerDefensePlantCorntrop" unique_id=191101652 node_paths=PackedStringArray("sprite") instance=ExtResource("1_djnhn")]
+ComponentSet = ExtResource("AttackComponentSet")
+z_index = -13
+script = ExtResource("2_s170m")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+attack = 20.0
+fireInterval = 1.5
+config = ExtResource("3_865ns")
+sprite = NodePath("SpriteGroup/TransformPoint/Corntrop")
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 30)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 47)
+
+[node name="Corntrop" parent="SpriteGroup/TransformPoint" index="0" unique_id=1131666612 instance=ExtResource("4_x1awo")]
+position = Vector2(1, -49)
+trueFrameRate = 180.0

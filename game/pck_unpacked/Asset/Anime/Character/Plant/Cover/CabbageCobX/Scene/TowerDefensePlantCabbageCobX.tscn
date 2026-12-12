@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b6wwsmsy24378"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_fdj2t"]
+[ext_resource type="Script" uid="uid://cu5mp4vy5stsa" path="res://Asset/Anime/Character/Plant/Cover/CabbageCobX/Scene/TowerDefensePlantCabbageCobX.cs" id="2_t5kex"]
+[ext_resource type="Resource" uid="uid://dx5tparcbpls1" path="res://Asset/Anime/Character/Plant/Cover/CabbageCobX/Config/TowerDefensePlantCabbageCobX.tres" id="3_fxuir"]
+[ext_resource type="PackedScene" uid="uid://bkb5ciwxkyrkv" path="res://Asset/Anime/Character/Plant/Cover/CabbageCobX/CabbageCobX.tscn" id="4_c4iyl"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_fropl"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_bkm21"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_se2t0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/CabbageCobX/Scene/TowerDefensePlantCabbageCobXComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantCabbageCobX" unique_id=356319282 node_paths=PackedStringArray("sprite") instance=ExtResource("1_fdj2t")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_t5kex")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 3
+projectileName = "CabbageCobX"
+config = ExtResource("3_fxuir")
+sprite = NodePath("SpriteGroup/TransformPoint/CabbageCobX")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-11, 38)
+
+[node name="CabbageCobX" parent="SpriteGroup/TransformPoint" index="0" unique_id=1219999013 instance=ExtResource("4_c4iyl")]
+position = Vector2(11, -38)
+Animation/LayerVisible/Cabbagepult_backleaf1 = true
+Animation/LayerVisible/Cabbagepult_backleaf2 = true
+Animation/LayerVisible/fuse = true
+Animation/LayerVisible/cannon5 = true
+Animation/LayerVisible/cannon4 = true
+Animation/LayerVisible/cannon3 = true
+Animation/LayerVisible/cannon2 = true
+Animation/LayerVisible/cannon1 = true
+Animation/LayerVisible/wheel = true
+Animation/LayerVisible/fire1 = true
+Animation/LayerVisible/fire2 = true
+Animation/LayerVisible/butter = true
+Animation/LayerVisible/leaf = true
+Animation/LayerVisible/Cabbagepult_blink = true
+Animation/LayerVisible/Cabbagepult_eyebrow2 = true
+Animation/LayerVisible/Cabbagepult_eyebrow1 = true
+Animation/LayerVisible/helmet = true
+Animation/MediaReplace/CabbageCob_eyebrow.png = null
+Animation/MediaReplace/CabbageCob_fire1.png = null
+Animation/MediaReplace/CabbageCob_fire2.png = null
+Animation/MediaReplace/CabbageCobX_butter.png = null
+Animation/MediaReplace/CabbageCobX_cannon1.png = null
+Animation/MediaReplace/CabbageCobX_cannon2.png = null
+Animation/MediaReplace/CabbageCobX_cannon3.png = null
+Animation/MediaReplace/CabbageCobX_cannon4.png = null
+Animation/MediaReplace/CabbageCobX_cannon5.png = null
+Animation/MediaReplace/CabbageCobX_helmet.png = null
+Animation/MediaReplace/CabbageCobX_wheel.png = null
+Animation/MediaReplace/Cabbagepult_blink1.png = null
+Animation/MediaReplace/Cabbagepult_blink2.png = null
+Animation/MediaReplace/Cabbagepult_head.png = null
+Animation/MediaReplace/Cabbagepult_leaf.png = null
+Animation/MediaReplace/CobCannon_fuse.png = null
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CabbageCobX" index="0" unique_id=1071773862]
+script = ExtResource("6_fropl")
+followSlotId = 4
+Layer = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/CabbageCobX/AdobeAnimateSlot" index="0" unique_id=899278228]
+position = Vector2(28.66352, 22.483385)

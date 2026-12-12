@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://v5ugdvm0sxk7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="Resource_pxlif"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="Resource_p7rx4"]
+[ext_resource type="Script" uid="uid://yd0ssyg04k1o" path="res://Asset/Anime/Character/Plant/Other/DoomPlantern/Scene/TowerDefensePlantDoomPlantern.cs" id="Resource_001vc"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_pqfb8"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="Resource_idhtf"]
+[ext_resource type="Resource" uid="uid://d28qe4h7eowe" path="res://Asset/Anime/Character/Plant/Other/DoomPlantern/Scene/TowerDefensePlantDoomPlanternComponentSet.tres" id="Resource_ydn28"]
+[ext_resource type="Resource" uid="uid://djyo7eeqoeebu" path="res://Asset/Anime/Character/Plant/Other/DoomPlantern/Config/TowerDefensePlantDoomPlantern.tres" id="Resource_m0lav"]
+[ext_resource type="PackedScene" uid="uid://bbych5aw161dm" path="res://Asset/Anime/Character/Plant/Other/DoomPlantern/DoomPlantern.tscn" id="Resource_l6csn"]
+[ext_resource type="PackedScene" uid="uid://dsc2tkcmoc8l1" path="res://Prefab/Particles/Plant/PlanternFog/PlanternFog.tscn" id="PlanternGlowScene"]
+[ext_resource type="Texture2D" uid="uid://d1ef1wja3qep4" path="res://Asset/Anime/Particles/Plant/PlanternFog.png" id="PlanternGlowTexture"]
+[sub_resource type="Resource" id="Resource_g2m00"]
+script = ExtResource("Resource_idhtf")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefensePlantDoomPlantern" node_paths=PackedStringArray("sprite") instance=ExtResource("Resource_p7rx4")]
+ComponentSet = ExtResource("Resource_ydn28")
+script = ExtResource("Resource_001vc")
+HitBoxDefinition = ExtResource("Resource_pxlif")
+sleepAnimeClip = "Sleep"
+config = ExtResource("Resource_m0lav")
+sprite = NodePath("SpriteGroup/TransformPoint/DoomPlantern")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0"]
+position = Vector2(1, 45.5)
+
+[node name="DoomPlantern" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_l6csn")]
+position = Vector2(-1, -45.5)
+offset = Vector2(-40.363773, -39.332664)
+
+[node name="LanternGlow" parent="SpriteGroup" index="1" instance=ExtResource("PlanternGlowScene")]
+visible = false
+z_index = -4
+position = Vector2(0, -12)
+scale = Vector2(0.58, 0.58)
+modulate = Color(1, 0.95, 0.65, 0.65)
+texture = ExtResource("PlanternGlowTexture")
+preprocess = 2.0

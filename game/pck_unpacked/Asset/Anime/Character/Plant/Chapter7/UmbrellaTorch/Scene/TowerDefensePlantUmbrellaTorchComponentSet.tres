@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bvfb3adstiw1y"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_bpv22"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" uid="uid://bvjgd1q22ya8s" path="res://Script/Component/TowerDefense/Character/ChangeProjectile/Definitions/FireOffset3Definition.tres" id="3_change_projectile"]
+[ext_resource type="Script" uid="uid://dblockdef0001" path="res://Script/Component/TowerDefense/Character/BlockComponent/BlockComponentDefinition.cs" id="4_block_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_shape"]
+[ext_resource type="Script" uid="uid://b8rialbjr540d" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="6_periodic_definition"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_event_base"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="8_hurt"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="9_splat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="AabbShape2DResource_block"]
+script = ExtResource("5_shape")
+Geometry = SubResource("RectangleShape2D_block")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rebound"]
+size = Vector2(34, 33)
+
+[sub_resource type="Resource" id="AabbShape2DResource_rebound"]
+script = ExtResource("5_shape")
+Geometry = SubResource("RectangleShape2D_rebound")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -16)
+
+[sub_resource type="Resource" id="BlockComponentDefinition"]
+script = ExtResource("4_block_definition")
+checkShape = SubResource("AabbShape2DResource_block")
+reboundProjectile = true
+reboundProjectileShape = SubResource("AabbShape2DResource_rebound")
+ComponentTypeId = "BlockComponent"
+DefinitionId = "builtin.component.block.umbrella_torch"
+InstanceId = "character.block"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"BlockComponent"])
+
+[sub_resource type="Resource" id="HurtEvent"]
+script = ExtResource("8_hurt")
+num = 40.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("6_periodic_definition")
+eventList = Array[ExtResource("7_event_base")]([SubResource("HurtEvent")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("9_splat")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.umbrella_torch"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_bpv22")]([SubResource("BlockComponentDefinition"), ExtResource("3_change_projectile"), SubResource("PeriodicDefinition")])

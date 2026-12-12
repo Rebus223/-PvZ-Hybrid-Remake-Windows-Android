@@ -1,0 +1,987 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://bpke82krxj0fa"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Chapter10/Level10_16_D.json" id="1_sjzbr"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="2_ssm5r"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="3_q0im5"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="4_6lm21"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="5_n7ok4"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="6_07f8o"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="7_mfqur"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="11_jnv4d"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="12_8j19i"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="13_kk09z"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="14_ll6h9"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="15_wgd5e"]
+
+[sub_resource type="Resource" id="Resource_krsnd"]
+script = ExtResource("3_q0im5")
+
+[sub_resource type="Resource" id="Resource_xhlfq"]
+script = ExtResource("5_n7ok4")
+
+[sub_resource type="Resource" id="Resource_83088"]
+script = ExtResource("6_07f8o")
+packetName = "PlantSeaShroomMagic"
+
+[sub_resource type="Resource" id="Resource_jxref"]
+script = ExtResource("12_8j19i")
+
+[sub_resource type="Resource" id="Resource_ivhob"]
+script = ExtResource("14_ll6h9")
+flagWaveInterval = 5
+dynamic = Array[ExtResource("13_kk09z")]([])
+
+[resource]
+script = ExtResource("11_jnv4d")
+data = ExtResource("1_sjzbr")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "BackyardNight"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventInit": [],
+"EventReady": [],
+"EventStart": []
+},
+&"Fog": {
+"BeginColumn": 7.0,
+"MagicChangeInterval": 20.0,
+"MagicColor": "Random",
+"MagicDamagePercentPerSecond": 0.05,
+"MagicHealPerSecond": 50.0,
+"MagicOpen": true,
+"Open": true
+},
+&"Map": {
+"MapName": "MagicPoolNight"
+},
+&"Mower": {},
+&"PacketBank": {
+"PacketBankName": "GeneralPlant"
+},
+&"PacketPick": {},
+&"Progress": {},
+&"ScreenEffect": {
+"StormOpen": false,
+"PacketBankMethod": 1.0
+},
+&"SeedBank": {
+"ColdDownStart": true,
+"ColdDownUse": true,
+"LimitGridPlantNum": -1.0,
+"Method": "Choose",
+"Packet": ["PlantSeaShroomMagic"]
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 300.0,
+"MovingMethod": "Land",
+"Open": false,
+"SpawnInterval": 12.0,
+"SpawnNum": 50.0
+},
+&"Wave": {
+"BeginCol": 20.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.15,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {},
+"Wave": [{
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 3.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Blue"
+}
+}, {
+"EventName": "CoralTrioSpawn"
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 3.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": 2.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 1.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}]
+}, {
+"Event": [],
+"Dynamic": {
+"Point": 2300.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieMagnetic", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Blue"
+}
+}, {
+"EventName": "CoralTrioSpawn"
+}],
+"Dynamic": {
+"Point": 2400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 3.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"Dynamic": {
+"Point": 700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 4.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 3.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieShark"
+}]
+}, {
+"Event": [],
+"Dynamic": {
+"Point": 2600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"Event": [],
+"Dynamic": {
+"Point": 2500.0,
+"ZombiePool": ["ZombieMagnetic", "ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieShark"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"Dynamic": {
+"Point": 1200.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 5.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 5.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}]
+}, {
+"Event": [],
+"Dynamic": {
+"Point": 700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 2.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 3.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}],
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieSnorkle", "ZombieDuck", "ZombieFootball", "ZombieShark", "ZombieSnorkleTanglekelp"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 2.0,
+"Num": 2.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieMagnetic"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Purple"
+}
+}, {
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Blue"
+}
+}, {
+"EventName": "CoralTrioSpawn"
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDuck"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkleTanglekelp"
+}, {
+"Line": 5.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": 3.0,
+"Num": 2.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": 2.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": 2.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": 4.0,
+"Num": 1.0,
+"Zombie": "ZombieSiren"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieShark"
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"MowerUse": true
+}
+map = ""
+backgroundMusic = "BackyardNight"
+firstRewardType = 1
+firstRewardValue = "PlantSeaShroomMagic"
+sunManager = SubResource("Resource_jxref")
+fogManager = SubResource("Resource_krsnd")
+lookStarManager = SubResource("Resource_xhlfq")
+waveManager = SubResource("Resource_ivhob")
+packetBankList = [SubResource("Resource_83088")]
+PacketBank/Name = "GeneralPlant"
+name = "Level10_16"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "PLAYERS_MORDEN_MAGICGARDEN_LEVEL_NAME"
+levelNumber = 16
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

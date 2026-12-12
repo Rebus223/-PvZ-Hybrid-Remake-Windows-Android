@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://c2sv3jm0ldudd"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="4_base"]
+
+[sub_resource type="Resource" id="State_axe_throw"]
+script = ExtResource("2_state")
+StableId = "zombie.axe.throw"
+DisplayName = &"Throw"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Transition_axe_to_throw"]
+script = ExtResource("3_transition")
+StableId = "zombie.axe.to_throw"
+SourceStateId = "character.root"
+TargetStateId = "zombie.axe.throw"
+EventName = &"ToThrow"
+DeclarationOrder = 5
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_garlic"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_garlic"
+SourceStateId = "character.root"
+TargetStateId = "zombie.garlic"
+EventName = &"ToGarlic"
+DeclarationOrder = 6
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_die"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_die"
+SourceStateId = "character.root"
+TargetStateId = "zombie.die"
+EventName = &"ToDie"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.character.zombie.axe"
+BaseDefinition = ExtResource("4_base")
+States = Array[ExtResource("2_state")]([SubResource("State_axe_throw")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_axe_to_throw"), SubResource("Transition_inherited_zombie_to_garlic"), SubResource("Transition_inherited_zombie_to_die")])

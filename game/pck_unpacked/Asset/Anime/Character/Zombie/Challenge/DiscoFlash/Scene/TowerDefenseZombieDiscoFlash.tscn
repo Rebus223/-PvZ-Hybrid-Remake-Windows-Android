@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dj2vg0y1c6n5a"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_2tvfh"]
+[ext_resource type="Script" uid="uid://b3owmqy44tltl" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/Scene/TowerDefenseZombieDiscoFlash.cs" id="2_5fxwy"]
+[ext_resource type="Resource" uid="uid://c8qvdgktx7igj" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/Config/TowerDefenseZombieDiscoFlash.tres" id="4_p74fp"]
+[ext_resource type="Resource" uid="uid://cu61cmryhhgdf" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/DamagePoint/Config/ZombieDiscoFlashDamagePointArm.tres" id="5_tqpgb"]
+[ext_resource type="Resource" uid="uid://bg04b72qjvv0" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/DamagePoint/Config/ZombieDiscoFlashDamagePointHead.tres" id="6_47xni"]
+[ext_resource type="Texture2D" uid="uid://dw20amg6idui7" path="res://Asset/Texture/Character/Effect/Spotlight2.png" id="6_n70ks"]
+[ext_resource type="PackedScene" uid="uid://cnw5uh04xswc8" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/ZombieDiscoFlash.tscn" id="8_irwtt"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="8_11wgv"]
+[ext_resource type="Texture2D" uid="uid://deadkw1wbm3aw" path="res://Asset/Texture/Character/Effect/Spotlight.png" id="9_tbegp"]
+[ext_resource type="Resource" uid="uid://bdxha4nod86by" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/Scene/TowerDefenseZombieDiscoFlashStateMachine.tres" id="99_5dz6s"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition_3plg7"]
+
+[ext_resource type="Resource" uid="uid://duqojsjqa30q0" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/Scene/TowerDefenseZombieDiscoFlashComponentSet.tres" id="100_4tlhl"]
+
+[node name="TowerDefenseZombieDiscoFlash" unique_id=427376866 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_2tvfh")]
+script = ExtResource("2_5fxwy")
+dancerPacketName = "ZombieBackupFlash"
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieDiscoFlash/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+garlicReplace = "Zombie_dancer__head.png"
+waterHeight = 45.0
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition_3plg7")
+ComponentSet = ExtResource("100_4tlhl")
+MainStateMachineDefinition = ExtResource("99_5dz6s")
+idleAnimeClip = "MoonWalk"
+sleepAnimeClip = "MoonWalk"
+config = ExtResource("4_p74fp")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDiscoFlash")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDiscoFlash/HeadSlot")
+damagePart = {
+"Arm": ExtResource("5_tqpgb"),
+"Head": ExtResource("6_47xni")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDiscoFlash/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDiscoFlash/HeadSlot")
+}
+
+[node name="Spotlight2" type="Sprite2D" parent="BackEffectNode" parent_id_path=PackedInt32Array(1929493585) index="0" unique_id=1766537101]
+unique_name_in_owner = true
+visible = false
+position = Vector2(14, 33)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_n70ks")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDiscoFlash" parent="SpriteGroup/TransformPoint" index="0" unique_id=1883428613 instance=ExtResource("8_irwtt")]
+position = Vector2(-12, -33)
+clip = "Walk"
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieDiscoFlash" index="0" unique_id=2011863599]
+position = Vector2(-0.79953384, -90.58294)
+rotation = 0.41489467
+clip = "Idle"
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDiscoFlash" index="1" unique_id=1898359848]
+position = Vector2(10.679405, -85.784)
+rotation = 0.35486057
+scale = Vector2(0.99889714, 0.99889714)
+drawLayerId = -2
+followSlotId = 17
+offset = Vector2(25, 30)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDiscoFlash" index="2" unique_id=892880538]
+position = Vector2(16.45929, -45.837654)
+rotation = 1.1442852
+scale = Vector2(0.79839313, 0.8001509)
+skew = 0.025651693
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieDiscoFlash" index="3" unique_id=2064649050]
+position = Vector2(-35, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=579807132 instance=ExtResource("8_11wgv")]
+visible = false
+position = Vector2(-3, -62)
+trueFrameRate = 180.0
+clip = "Idle"
+
+[node name="Spotlight" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=1766554931]
+unique_name_in_owner = true
+visible = false
+position = Vector2(17, -200)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("9_tbegp")
+
+[editable path="SpriteGroup/TransformPoint/ZombieDiscoFlash"]

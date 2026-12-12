@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://ce1mrxooac0xv"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_rk7kf"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_8snmq"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="3_attack_script"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="4_attack_state"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_ilhis"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Component/BobsledTeamYetiDefinition.tres" id="5_bobsled"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("3_attack_script")
+attackType = "Smash"
+useParentHitBox = true
+useCheckAreaGridColumn = true
+checkLine = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter5.yeti_bobsled_team.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("4_attack_state")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_rk7kf")]([SubResource("Attack0_Definition"), ExtResource("5_bobsled")])
+RemovedInstanceIds = Array[String](["character.ground_move"])

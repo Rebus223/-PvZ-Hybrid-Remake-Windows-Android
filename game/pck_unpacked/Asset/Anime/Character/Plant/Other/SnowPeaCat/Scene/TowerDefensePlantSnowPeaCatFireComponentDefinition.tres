@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://dgv5ehidsmtsn"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_2jr75"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_8r0ea"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_eopff"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_o6igl"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_q8452"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="9_vbsno"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="10_j2l8x"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_1b063"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="Resource" id="Resource_2fad7"]
+script = ExtResource("script_1b063")
+projectileName = &"SnowPea"
+collisionFlags = 11
+fireMethodFlags = 32
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_fps0"]
+script = ExtResource("9_vbsno")
+projectileData = SubResource("Resource_2fad7")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_cgaug"]
+script = ExtResource("8_q8452")
+projectile = SubResource("Resource_fps0")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_emuvt"]
+script = ExtResource("10_j2l8x")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_k8fhb"]
+script = ExtResource("10_j2l8x")
+firePosId = 1
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/SnowPeaCat/AdobeAnimateSlot/Marker2D"), NodePath("SpriteGroup/TransformPoint/SnowPeaCat/AdobeAnimateSlot2/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/SnowPeaCat")
+fireAnimeTimeScale = 3.0
+fireCheckList = Array[ExtResource("8_q8452")]([SubResource("Resource_cgaug")])
+fireProjectileList = Array[ExtResource("10_j2l8x")]([SubResource("Resource_emuvt"), SubResource("Resource_k8fhb")])
+checkAllLine = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.other.snow_pea_cat"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

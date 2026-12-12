@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://fuk1f5e8bbux"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="r_3t927"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="r_2dhjd"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="r_fr3xy"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="r_6mvfu"]
+
+[sub_resource type="Resource" id="r_7ctz0"]
+script = ExtResource("r_2dhjd")
+StableId = "zombie.siren.sing"
+DisplayName = &"Sing"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="r_ltr32"]
+script = ExtResource("r_fr3xy")
+StableId = "zombie.siren.to_sing"
+SourceStateId = "character.root"
+TargetStateId = "zombie.siren.sing"
+EventName = &"ToSirenSing"
+DeclarationOrder = 5
+
+[sub_resource type="Resource" id="r_8c79h"]
+script = ExtResource("r_fr3xy")
+StableId = "zombie.to_garlic"
+SourceStateId = "character.root"
+TargetStateId = "zombie.garlic"
+EventName = &"ToGarlic"
+DeclarationOrder = 6
+
+[sub_resource type="Resource" id="r_8zqpb"]
+script = ExtResource("r_fr3xy")
+StableId = "zombie.to_die"
+SourceStateId = "character.root"
+TargetStateId = "zombie.die"
+EventName = &"ToDie"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("r_3t927")
+DefinitionId = "builtin.character.zombie.siren"
+BaseDefinition = ExtResource("r_6mvfu")
+States = Array[ExtResource("r_2dhjd")]([SubResource("r_7ctz0")])
+Transitions = Array[ExtResource("r_fr3xy")]([SubResource("r_ltr32"), SubResource("r_8c79h"), SubResource("r_8zqpb")])

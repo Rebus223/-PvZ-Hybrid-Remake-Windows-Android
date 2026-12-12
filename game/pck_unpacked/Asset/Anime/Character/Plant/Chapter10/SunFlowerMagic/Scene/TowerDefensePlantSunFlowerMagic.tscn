@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ct5xtc7ntjwu"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_6gy4q"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_x9c27"]
+[ext_resource type="Script" uid="uid://bptcpjv3pfl8j" path="res://Asset/Anime/Character/Plant/Chapter10/SunFlowerMagic/Scene/TowerDefensePlantSunFlowerMagic.cs" id="3_pw2wa"]
+[ext_resource type="Resource" uid="uid://dynn1gg3jm34a" path="res://Asset/Anime/Character/Plant/Chapter10/SunFlowerMagic/Config/TowerDefensePlantSunFlowerMagic.tres" id="4_zfzsv"]
+[ext_resource type="PackedScene" uid="uid://dv8bar68jh6f8" path="res://Asset/Anime/Character/Plant/Chapter10/SunFlowerMagic/SunFlowerMagic.tscn" id="5_9s3cf"]
+[ext_resource type="Resource" uid="uid://u0bmwn80c63o" path="res://Asset/Anime/Character/Plant/Chapter10/SunFlowerMagic/Scene/TowerDefensePlantSunFlowerMagicComponentSet.tres" id="6_2npe8"]
+
+[node name="TowerDefensePlantSunFlowerMagic" node_paths=PackedStringArray("sprite") instance=ExtResource("2_x9c27")]
+ComponentSet = ExtResource("6_2npe8")
+script = ExtResource("3_pw2wa")
+HitBoxDefinition = ExtResource("1_6gy4q")
+config = ExtResource("4_zfzsv")
+sprite = NodePath("SpriteGroup/TransformPoint/SunFlowerMagic")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2"]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-6, 40)
+
+[node name="SunFlowerMagic" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_9s3cf")]
+position = Vector2(6, -40)
+clip = "Idle"

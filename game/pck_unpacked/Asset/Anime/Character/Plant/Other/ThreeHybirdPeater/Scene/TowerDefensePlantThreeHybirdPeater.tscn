@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cuberbnsuqt6t"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_jbp3x"]
+[ext_resource type="Script" uid="uid://dwr526ytp6fo4" path="res://Asset/Anime/Character/Plant/Other/ThreeHybirdPeater/Scene/TowerDefensePlantThreeHybirdPeater.cs" id="2_tvuol"]
+[ext_resource type="Resource" uid="uid://kjmekk7ernm5" path="res://Asset/Anime/Character/Plant/Other/ThreeHybirdPeater/Config/TowerDefensePlantThreeHybirdPeater.tres" id="3_hhh5s"]
+[ext_resource type="PackedScene" uid="uid://difa53f8ilw4t" path="res://Asset/Anime/Character/Plant/Other/ThreeHybirdPeater/ThreeHybirdPeater.tscn" id="4_4v8ef"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="8_008fw"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_yeomj"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/ThreeHybirdPeater/Scene/TowerDefensePlantThreeHybirdPeaterComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantThreeHybirdPeater" unique_id=1472601311 node_paths=PackedStringArray("sprite") instance=ExtResource("1_jbp3x")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_tvuol")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 2
+idleAnimeClip = "BodyIdle"
+config = ExtResource("3_hhh5s")
+sprite = NodePath("SpriteGroup/TransformPoint/ThreeHybirdPeater")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(4, 38)
+
+[node name="ThreeHybirdPeater" parent="SpriteGroup/TransformPoint" index="0" unique_id=1213213646 instance=ExtResource("4_4v8ef")]
+position = Vector2(-4, -38)
+
+[node name="Head1" parent="SpriteGroup/TransformPoint/ThreeHybirdPeater" index="0" unique_id=49855946]
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ThreeHybirdPeater/Head1" index="0" unique_id=1617377998]
+position = Vector2(21.347166, -5.8372684)
+
+[node name="Head2" parent="SpriteGroup/TransformPoint/ThreeHybirdPeater" index="1" unique_id=1280933256]
+
+[node name="Head3" parent="SpriteGroup/TransformPoint/ThreeHybirdPeater" index="2" unique_id=1099210653]
+
+[editable path="SpriteGroup/TransformPoint/ThreeHybirdPeater"]

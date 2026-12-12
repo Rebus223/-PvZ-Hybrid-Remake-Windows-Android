@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cm3iyye86l1fs"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_w5d4i"]
+[ext_resource type="Script" uid="uid://rte8gq0e582t" path="res://Asset/Anime/Character/Plant/Chapter2/WinterMelonShroom/Scene/TowerDefensePlantWinterMelonShroom.cs" id="2_tsuav"]
+[ext_resource type="Resource" uid="uid://c8lp8chbk41ak" path="res://Asset/Anime/Character/Plant/Chapter2/WinterMelonShroom/Config/TowerDefensePlantWinterMelonShroom.tres" id="3_f2j6b"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_yj1w4"]
+[ext_resource type="Script" uid="uid://3a448lphbsvn" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventIceSpeedDown.cs" id="4_4p3xn"]
+[ext_resource type="PackedScene" uid="uid://dxyshcy0oo4g8" path="res://Asset/Anime/Character/Plant/Chapter2/WinterMelonShroom/WinterMelonShroom.tscn" id="4_yj1w4"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="5_snlq4"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_8wwub"]
+[ext_resource type="Texture2D" uid="uid://b3ethraampx0w" path="res://Asset/Config/Projectile/Puff/Sprite/IcePuffShroom/PuffShroomSnowPuff.png" id="10_t2lym"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_vwdqe"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter2/WinterMelonShroom/Scene/TowerDefensePlantWinterMelonShroomComponentSet.tres" id="AttackComponentSet"]
+
+[sub_resource type="Curve" id="Curve_8wwub"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.589744, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4p3xn"]
+curve = SubResource("Curve_8wwub")
+
+[sub_resource type="Curve" id="Curve_snlq4"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 38.1566), 0.0, 0.0, 0, 0, Vector2(0.535897, 100), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rw0y7"]
+curve = SubResource("Curve_snlq4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxw42"]
+lifetime_randomness = 0.38
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 1.0
+flatness = 0.552
+initial_velocity_min = 240.58
+initial_velocity_max = 788.5
+gravity = Vector3(0, 0, 0)
+damping_min = 3.199
+damping_max = 36.884
+damping_curve = SubResource("CurveTexture_rw0y7")
+scale_min = 0.6
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_4p3xn")
+
+[sub_resource type="Resource" id="Resource_4p3xn"]
+script = ExtResource("5_snlq4")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="Resource_snlq4"]
+script = ExtResource("4_4p3xn")
+metadata/_custom_type_script = "uid://3a448lphbsvn"
+
+
+
+[node name="TowerDefensePlantWinterMelonShroom" unique_id=1723293125 node_paths=PackedStringArray("sprite") instance=ExtResource("1_w5d4i")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_tsuav")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 2.0
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_f2j6b")
+sprite = NodePath("SpriteGroup/TransformPoint/WinterMelonShroom")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 51)
+scale = Vector2(1.2093, 1.47222)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(5, 38)
+
+[node name="WinterMelonShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=798667950 instance=ExtResource("4_yj1w4")]
+position = Vector2(-5, -38)
+trueFrameRate = 180.0
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/WinterMelonShroom" index="0" unique_id=641422380]
+skew = 0.05307758
+script = ExtResource("8_8wwub")
+followSlotId = 14
+Layer = 14
+drawLayerId = 14
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/WinterMelonShroom/AdobeAnimateSlot" index="0" unique_id=1995692599]
+position = Vector2(-42.6892, 13.0919)
+
+[node name="FireParticles" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/WinterMelonShroom/AdobeAnimateSlot" index="1" unique_id=241888988]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(8.79036, 13.2048)
+rotation = -0.0306024
+scale = Vector2(1.21982, 1.28157)
+skew = 0.0306022
+emitting = false
+amount = 64
+texture = ExtResource("10_t2lym")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")

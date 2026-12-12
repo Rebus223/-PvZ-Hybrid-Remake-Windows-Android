@@ -1,0 +1,98 @@
+[gd_scene load_steps=19 format=3 uid="uid://gqqaxmdf4qpq"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_1vh88"]
+[ext_resource type="Script" uid="uid://cn08v3a873jmj" path="res://Asset/Anime/Character/Plant/HybridPark/PlanternCoffee/Scene/TowerDefensePlantPlanternCoffee.cs" id="2_acl3n"]
+[ext_resource type="Resource" uid="uid://delth4qodj5dk" path="res://Asset/Anime/Character/Plant/HybridPark/PlanternCoffee/Config/TowerDefensePlantPlanternCoffee.tres" id="3_280uv"]
+[ext_resource type="PackedScene" uid="uid://j4jsbaujg42b" path="res://Asset/Anime/Character/Plant/HybridPark/PlanternCoffee/PlanternCoffee.tscn" id="4_z2yo0"]
+[ext_resource type="PackedScene" uid="uid://dsc2tkcmoc8l1" path="res://Prefab/Particles/Plant/PlanternFog/PlanternFog.tscn" id="5_1bmbr"]
+[ext_resource type="Texture2D" uid="uid://d1ef1wja3qep4" path="res://Asset/Anime/Particles/Plant/PlanternFog.png" id="6_ird0c"]
+[ext_resource type="Texture2D" uid="uid://b5p1wn2rf5udt" path="res://Asset/Anime/Particles/Plant/LanternShineCoffee.png" id="7_m8ice"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/HybridPark/PlanternCoffee/Scene/TowerDefensePlantPlanternCoffeeComponentSet.tres" id="ComponentSet"]
+
+[sub_resource type="CanvasItemMaterial" id="HaloMaterial"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="LightGradient"]
+offsets = PackedFloat32Array(0, 0.346154, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.952991, 0.952991, 0.952991, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="LightTexture"]
+gradient = SubResource("LightGradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.8)
+
+[sub_resource type="CanvasItemMaterial" id="ShineMaterial"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="ShineScaleCurve"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 1.00105), 0.0, 0.0, 0, 0, Vector2(0.251004, 0.778695), 0.0, 0.0, 0, 0, Vector2(0.497992, 1.08297), 0.0, 0.0, 0, 0, Vector2(0.748996, 0.778695), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="ShineScaleTexture"]
+curve = SubResource("ShineScaleCurve")
+
+[sub_resource type="Curve" id="ShineAlphaCurve"]
+_data = [Vector2(0, 0.116147), 0.0, 0.0, 0, 0, Vector2(0.24291497, 0.503028), 0.0, 0.0, 0, 0, Vector2(0.49392715, 0.3701741), 0.0, 0.0, 0, 0, Vector2(0.74089074, 0.51778954), 0.0, 0.0, 0, 0, Vector2(1, 0.106941), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="ShineAlphaTexture"]
+curve = SubResource("ShineAlphaCurve")
+
+[sub_resource type="ParticleProcessMaterial" id="ShineProcessMaterial"]
+particle_flag_disable_z = true
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("ShineScaleTexture")
+alpha_curve = SubResource("ShineAlphaTexture")
+
+[node name="TowerDefensePlantPlanternCoffee" node_paths=PackedStringArray("sprite") instance=ExtResource("1_1vh88")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_acl3n")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_280uv")
+sprite = NodePath("SpriteGroup/TransformPoint/PlanternCoffee")
+
+[node name="ShadowSprite" parent="."]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup"]
+position = Vector2(-0.5, 40)
+
+[node name="LanternShineCoffee" type="Sprite2D" parent="SpriteGroup/TransformPoint"]
+z_index = -4
+material = SubResource("HaloMaterial")
+position = Vector2(0.5, -46)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_m8ice")
+
+[node name="LanternShineParticle" type="GPUParticles2D" parent="SpriteGroup/TransformPoint"]
+z_index = -4
+material = SubResource("ShineMaterial")
+position = Vector2(0.5, -46)
+amount = 32
+lifetime = 4.0
+texture = ExtResource("7_m8ice")
+process_material = SubResource("ShineProcessMaterial")
+
+[node name="PlanternCoffee" parent="SpriteGroup/TransformPoint" instance=ExtResource("4_z2yo0")]
+position = Vector2(0.5, -46)
+
+[node name="PlanternFog" parent="SpriteGroup" instance=ExtResource("5_1bmbr")]
+z_index = -5
+texture = ExtResource("6_ird0c")
+
+[node name="Light" type="PointLight2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(1.35156, 1.35156)
+color = Color(0.552941, 1, 1, 1)
+energy = 0.35
+texture = SubResource("LightTexture")

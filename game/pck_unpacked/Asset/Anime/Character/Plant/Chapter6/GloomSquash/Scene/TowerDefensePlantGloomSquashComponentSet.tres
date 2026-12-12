@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bg6tvtybqm6nc"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_fxjr2"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" uid="uid://c7bj6jhddxvlh" path="res://Script/Component/TowerDefense/Character/SquashComponent/Definitions/GloomSquashDefinition.tres" id="3_squash"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_14vfx"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Attack_AabbShape2DResourceScript"]
+
+[sub_resource type="RectangleShape2D" id="Attack0_RectangleShape2D_e14jy"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack"]
+script = ExtResource("Attack_AabbShape2DResourceScript")
+Geometry = SubResource("Attack0_RectangleShape2D_e14jy")
+LocalTransform = Transform2D(1, 0, 0, 1, -1.5, -0.5)
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+emptyTargetRetryInterval = 0.1
+checkShapeResources = Array[ExtResource("Attack_AabbShape2DResourceScript")]([SubResource("Attack0_AabbShape2DResource_attack")])
+spritePath = NodePath("SpriteGroup/TransformPoint/GloomSquash")
+attackIntervalBase = 2.0
+attackInterval = 2.0
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter6.gloomsquash.scene.towerdefenseplantgloomsquash.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="Attack1_RectangleShape2D_gwp7e"]
+size = Vector2(224, 34)
+
+[sub_resource type="Resource" id="Attack1_AabbShape2DResource_attack2_check"]
+script = ExtResource("Attack_AabbShape2DResourceScript")
+Geometry = SubResource("Attack1_RectangleShape2D_gwp7e")
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Attack_AabbShape2DResourceScript")]([SubResource("Attack1_AabbShape2DResource_attack2_check")])
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter6.gloomsquash.scene.towerdefenseplantgloomsquash.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_fxjr2")]([ExtResource("3_squash"), SubResource("Attack0_Definition"), SubResource("Attack1_Definition")])

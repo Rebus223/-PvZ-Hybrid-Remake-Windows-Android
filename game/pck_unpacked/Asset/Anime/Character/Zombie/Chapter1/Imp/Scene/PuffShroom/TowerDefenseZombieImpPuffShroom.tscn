@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://btmufhbyqo0g8"]
+
+[ext_resource type="PackedScene" uid="uid://s74hf6v6x5r7" path="res://Prefab/TowerDefense/Character/TowerDefenseZombieImpBase.tscn" id="1_u3w5r"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Scene/PuffShroom/TowerDefenseZombieImpPuffShroomComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://bqry3k75y6tf5" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Scene/PuffShroom/TowerDefenseZombieImpPuffShroom.cs" id="2_5oxug"]
+[ext_resource type="Resource" uid="uid://bns8c68ke63pl" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Config/TowerDefenseZombieImpPuffShroom.tres" id="3_5t46x"]
+[ext_resource type="Resource" uid="uid://b1i34e3ocmogl" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/DamagePoint/Config/ZombieImpDamagePointArm.tres" id="4_syn7c"]
+[ext_resource type="Resource" uid="uid://dh77v1ckvfdxu" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/DamagePoint/Config/ZombieImpPlantDamagePointHead.tres" id="5_5t46x"]
+[ext_resource type="Resource" uid="uid://58r0tjmwweja" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Armor/Config/ZombieImpArmorBlackHelmet.tres" id="5_047gw"]
+[ext_resource type="Resource" uid="uid://qgfffnlxkr4m" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Armor/Config/ZombieImpArmorBucket.tres" id="6_ao4pj"]
+[ext_resource type="Resource" uid="uid://cmjaxhp5g71q5" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Armor/Config/ZombieImpArmorCone.tres" id="7_pub78"]
+[ext_resource type="Resource" uid="uid://cs3au7yvdnjpi" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Armor/Config/ZombieImpArmorHelmet.tres" id="9_lggx6"]
+[ext_resource type="Resource" uid="uid://dnbxvkk0ikxie" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Armor/Config/ZombieImpArmorSpecialHelmet.tres" id="10_jp40a"]
+[ext_resource type="PackedScene" uid="uid://b4vwgdjbt7w0t" path="res://Asset/Anime/Character/Zombie/Chapter1/Imp/Sprite/PuffShroom/ZombieImpPuffShroom.tscn" id="11_8l4kt"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="15_whkb6"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="16_6va51"]
+[node name="TowerDefenseZombieImpPuffShroom" unique_id=537231166 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_u3w5r")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_5oxug")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Puff"
+groan = ""
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = 10.0
+invisible = false
+idleAnimeClip = "Walk"
+config = ExtResource("3_5t46x")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot")
+damagePartClip = "particles"
+damagePart = {
+"Arm": ExtResource("4_syn7c"),
+"BlackHelmet": ExtResource("5_047gw"),
+"Bucket": ExtResource("6_ao4pj"),
+"Cone": ExtResource("7_pub78"),
+"Head": ExtResource("5_5t46x"),
+"Helmet": ExtResource("9_lggx6"),
+"SpecialHelmet": ExtResource("10_jp40a")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieImpPuffShroom/HeadSlot")
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 40)
+scale = Vector2(0.906977, 0.944445)
+
+[node name="ZombieImpPuffShroom" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=496655966 instance=ExtResource("11_8l4kt")]
+position = Vector2(-12, -36)
+clip = "Walk"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, false, false, false, true, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieImpPuffShroom" index="0" unique_id=764864368]
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false])
+followParentSpriteLayerId = 12
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieImpPuffShroom/Head" index="0" unique_id=1806445380]
+position = Vector2(-1.2055264, 24.152214)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieImpPuffShroom" index="2" unique_id=1679610570]
+drawLayerId = -2
+position = Vector2(6.4547253, -15.031733)
+rotation = 0.4430813
+scale = Vector2(0.99757415, 0.99757415)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieImpPuffShroom" index="3" unique_id=1448527260]
+position = Vector2(9.895769, 19.44387)
+rotation = -0.3465023
+scale = Vector2(1.0541911, 1.0182121)
+skew = 0.048170686
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieImpPuffShroom" index="4" unique_id=1776460655]
+position = Vector2(-52.668167, 10)
+
+[editable path="SpriteGroup/TransformPoint/ZombieImpPuffShroom"]

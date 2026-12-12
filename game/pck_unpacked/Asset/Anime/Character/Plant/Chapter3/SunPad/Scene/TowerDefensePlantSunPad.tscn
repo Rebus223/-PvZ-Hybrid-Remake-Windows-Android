@@ -1,0 +1,87 @@
+[gd_scene format=4 uid="uid://23uajo7uduh"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_riwpg"]
+[ext_resource type="Script" uid="uid://dnvl506qu2dh0" path="res://Asset/Anime/Character/Plant/Chapter3/SunPad/Scene/TowerDefensePlantSunPad.cs" id="2_faxfu"]
+[ext_resource type="Resource" uid="uid://behwvr0ykkyko" path="res://Asset/Anime/Character/Plant/Chapter3/SunPad/Config/TowerDefensePlantSunPad.tres" id="3_lgprf"]
+[ext_resource type="PackedScene" uid="uid://brri0hbooo2oy" path="res://Asset/Anime/Character/Plant/Chapter3/SunPad/SunPad.tscn" id="4_8q8wa"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="4_en1pb"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_ihv7f"]
+[ext_resource type="Script" uid="uid://bqyxask6qffq7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffFireHit.cs" id="5_tr5a7"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="6_lb7dt"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/SunPad/Scene/TowerDefensePlantSunPadComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_pxscr"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="10_8y0rx"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="11_en1pb"]
+
+[sub_resource type="Resource" id="Resource_nwny8"]
+script = ExtResource("5_tr5a7")
+metadata/_custom_type_script = "uid://bqyxask6qffq7"
+
+[sub_resource type="Resource" id="Resource_cko82"]
+script = ExtResource("6_lb7dt")
+buffList = Array[ExtResource("4_en1pb")]([SubResource("Resource_nwny8")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_tr5a7"]
+script = ExtResource("10_8y0rx")
+num = 40.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.sun_pad"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+eventList = Array[ExtResource("9_pxscr")]([SubResource("Resource_tr5a7")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("11_en1pb")
+
+[sub_resource type="Resource" id="PeriodicComponentSet"]
+script = ExtResource("PeriodicComponentSetScript")
+ParentSet = ExtResource("ComponentSet")
+Components = Array[Resource]([SubResource("PeriodicDefinition")])
+
+[node name="TowerDefensePlantSunPad" node_paths=PackedStringArray("sprite") instance=ExtResource("1_riwpg")]
+ComponentSet = SubResource("PeriodicComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_faxfu")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+allEventList = Array[ExtResource("9_pxscr")]([SubResource("Resource_cko82")])
+produceInterval = 25.0
+sunNum = 25
+config = ExtResource("3_lgprf")
+sprite = NodePath("SpriteGroup/TransformPoint/SunPad")
+Custom = Array[String]([])
+itemLayer = 2
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-1.5, 50)
+
+[node name="SunPad" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_8q8wa")]
+position = Vector2(1.5, -50)
+offset = Vector2(-40, -20.838247)
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SunPad" index="0"]
+script = ExtResource("5_ihv7f")
+followSlotId = 3
+useScale = false
+Layer = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SunPad/PotSlot" index="0"]
+position = Vector2(41.35, 10.1448)
+
+[node name="ShadowSprite" parent="." index="3"]
+z_index = -10
+position = Vector2(0, 24)
+scale = Vector2(0.821918, 0.77551)
+texture = null

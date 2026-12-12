@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://lqdq8ur3uaud"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_trkta"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_77rgb"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="9_bomyv"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("4_77rgb")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+explodeOnce = false
+explodeEvent = Array[ExtResource("3_trkta")]([SubResource("Resource_hs6c2")])
+explodeEffect = ExtResource("9_bomyv")
+explodeShape = SubResource("ExplodePreviewShape")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.gravebomber.scene.towerdefenseplantgravebomber.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

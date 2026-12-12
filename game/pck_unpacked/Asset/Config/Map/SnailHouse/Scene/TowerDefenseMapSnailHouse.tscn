@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c0jpk5ikoxxv7"]
+
+[ext_resource type="Script" uid="uid://bkfsui7bbgg6c" path="res://Asset/Config/Map/SnailHouse/Scene/TowerDefenseMapSnailHouse.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://dsttny2fw8fnu" path="res://Asset/Config/Map/MagicGarden/Scene/Day/TowerDefenseMapMagicGardenDayGradient.tres" id="2_gradient"]
+[ext_resource type="Texture2D" uid="uid://dntsvt5jdmtqg" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/SnailHouse/SnailHouse.jpg" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://bbbiwhq1ib7vi" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Stripe.png" id="4_stripe"]
+[ext_resource type="Texture2D" uid="uid://dtq11ld07tap6" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/SnailHouse/SnailHouseInterior.png" id="5_floor"]
+[ext_resource type="Texture2D" uid="uid://db4mbw0na5jgx" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/SnailHouse/SnailHouseMask.png" id="6_door"]
+
+[node name="TowerDefenseMapSnailHouse" type="Node2D" node_paths=PackedStringArray("stripe")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_map")
+stripe = NodePath("Stripe")
+canvasModulateGradient = ExtResource("2_gradient")
+enterRoomRevealNodeNames = "Interior,Mask"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Interior" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 248)
+texture = ExtResource("5_floor")
+centered = false
+
+[node name="EnterRoomLayer" type="CanvasLayer" parent="."]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Mask" type="Sprite2D" parent="EnterRoomLayer"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 124)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_door")
+centered = false
+
+[node name="Stripe" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(488, 128)
+scale = Vector2(2, 4.0239044)
+texture = ExtResource("4_stripe")
+centered = false

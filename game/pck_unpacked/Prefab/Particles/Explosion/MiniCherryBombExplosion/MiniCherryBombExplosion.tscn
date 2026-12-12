@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bg73hxmb25bhs"]
+
+[ext_resource type="Material" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tres" id="1_main"]
+[ext_resource type="Script" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="2_once"]
+[ext_resource type="Texture2D" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="3_cloud"]
+[ext_resource type="Material" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosionSide.tres" id="4_side"]
+[ext_resource type="Texture2D" path="res://Asset/Anime/Particles/Explosion/ExplosionPowie.png" id="5_powie"]
+
+[node name="MiniCherryBombExplosion" type="GPUParticles2D"]
+scale = Vector2(0.45, 0.45)
+emitting = false
+amount = 18
+texture = ExtResource("3_cloud")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("1_main")
+script = ExtResource("2_once")
+
+[node name="Side" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 8
+texture = ExtResource("3_cloud")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("4_side")
+
+[node name="Powie" type="Sprite2D" parent="Side"]
+texture = ExtResource("5_powie")

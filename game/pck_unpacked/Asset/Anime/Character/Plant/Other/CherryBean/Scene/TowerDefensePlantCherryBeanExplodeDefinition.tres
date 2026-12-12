@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://beblqifqgbuj7"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_ga8q3"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="8_bg8ml"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="9_honkf"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("8_bg8ml")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/CherryBean")
+explodeAnimeClips = ""
+reload = false
+explodeOnce = false
+explodeEvent = Array[ExtResource("7_ga8q3")]([SubResource("Resource_hs6c2")])
+explodeEffect = ExtResource("9_honkf")
+explodeShape = SubResource("ExplodePreviewShape")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.cherrybean.scene.towerdefenseplantcherrybean.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

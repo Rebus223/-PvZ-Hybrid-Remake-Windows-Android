@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bbkqcmfisx7yb"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_dgl5c"]
+[ext_resource type="Script" uid="uid://bab4avfxke1nd" path="res://Asset/Anime/Character/Item/MegaFire/Scene/TowerDefenseItemMegaFire.cs" id="2_kd06c"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_7sxkv"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="4_pqbs5"]
+[ext_resource type="Resource" uid="uid://p7khuqrl3g3j" path="res://Asset/Anime/Character/Item/MegaFire/Config/TowerDefenseItemMegaFire.tres" id="5_48bfa"]
+[ext_resource type="Script" uid="uid://bqyxask6qffq7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffFireHit.cs" id="5_jbcxu"]
+[ext_resource type="PackedScene" uid="uid://dty16unawpwvn" path="res://Asset/Anime/Character/Item/MegaFire/MegaFire.tscn" id="6_dda7c"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="6_pp4ge"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/MegaFire/Scene/TowerDefenseItemMegaFireComponentSet.tres" id="RoleComponentSet"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseItemComponentSet.tres" id="PeriodicParentSet"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="10_sbumq"]
+[ext_resource type="PackedScene" uid="uid://cqk5e8gyrn284" path="res://Prefab/Particles/Splats/MegaFireSplats/MegaFireSplats.tscn" id="11_4fmm2"]
+
+[sub_resource type="Resource" id="Resource_1l2cn"]
+script = ExtResource("5_jbcxu")
+metadata/_custom_type_script = "uid://bqyxask6qffq7"
+
+[sub_resource type="Resource" id="Resource_8oy6t"]
+script = ExtResource("6_pp4ge")
+buffList = Array[ExtResource("4_pqbs5")]([SubResource("Resource_1l2cn")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_01uum"]
+script = ExtResource("10_sbumq")
+num = 80.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Gradient" id="Gradient_vpdpe"]
+offsets = PackedFloat32Array(0, 0.346154, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.952991, 0.952991, 0.952991, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pp4ge"]
+gradient = SubResource("Gradient_vpdpe")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.8)
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.item_mega_fire"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+eventList = Array[ExtResource("3_7sxkv")]([SubResource("Resource_01uum")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("11_4fmm2")
+
+[sub_resource type="Resource" id="PeriodicComponentSet"]
+script = ExtResource("PeriodicComponentSetScript")
+ParentSet = ExtResource("RoleComponentSet")
+Components = Array[Resource]([SubResource("PeriodicDefinition")])
+
+[node name="TowerDefenseItemMegaFire" unique_id=2020639735 node_paths=PackedStringArray("sprite") instance=ExtResource("1_dgl5c")]
+ComponentSet = SubResource("PeriodicComponentSet")
+z_index = -5
+script = ExtResource("2_kd06c")
+allEventList = Array[ExtResource("3_7sxkv")]([SubResource("Resource_8oy6t")])
+invisible = false
+config = ExtResource("5_48bfa")
+sprite = NodePath("SpriteGroup/TransformPoint/MegaFire")
+damagePartClip = "particles"
+itemLayer = 10
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(12, 36)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="MegaFire" parent="SpriteGroup/TransformPoint" index="0" unique_id=1634956998 instance=ExtResource("6_dda7c")]
+position = Vector2(0, -37)
+trueFrameRate = 180.0
+
+[node name="Light" type="PointLight2D" parent="." index="7" unique_id=2122647643]
+unique_name_in_owner = true
+visible = false
+energy = 0.35
+texture = SubResource("GradientTexture2D_pp4ge")
+
+[editable path="SpriteGroup/TransformPoint/MegaFire"]

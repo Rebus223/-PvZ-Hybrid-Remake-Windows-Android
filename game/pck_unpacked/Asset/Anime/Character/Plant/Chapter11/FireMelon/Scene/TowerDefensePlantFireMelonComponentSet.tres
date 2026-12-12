@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://lgbqvjvjojus"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_kyh7l"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_55i5f"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="3_qs65n"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_qm6bh"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="5_nykbi"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="6_mc9yd"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="7_amo5u"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_35n3z"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="9_401ai"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="10_76p11"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="11_im0c8"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="12_le4pg"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="13_3gzc4"]
+
+[sub_resource type="SegmentShape2D" id="Resource_97duw"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="Resource_wu76p"]
+script = ExtResource("11_im0c8")
+Geometry = SubResource("Resource_97duw")
+
+[sub_resource type="Resource" id="Resource_5k4o0"]
+script = ExtResource("12_le4pg")
+projectileName = &"FireMelon"
+baseDamage = 160.0
+damageFlags = 14
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_rj29b"]
+script = ExtResource("9_401ai")
+projectileData = SubResource("Resource_5k4o0")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_s95nd"]
+script = ExtResource("8_35n3z")
+projectile = SubResource("Resource_rj29b")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_0nzeg"]
+script = ExtResource("10_76p11")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_2r59v"]
+script = ExtResource("6_mc9yd")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/FireMelon/BasketSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/FireMelon")
+checkShapeResources = Array[ExtResource("11_im0c8")]([SubResource("Resource_wu76p")])
+fireAnimeTimeScale = 2.0
+fireIntervalBase = 3.0
+fireInterval = 3.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("8_35n3z")]([SubResource("Resource_s95nd")])
+fireProjectileList = Array[ExtResource("10_76p11")]([SubResource("Resource_0nzeg")])
+checkHeight = false
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter11.firemelon"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("7_amo5u")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("5_nykbi")
+ParentSet = ExtResource("13_3gzc4")
+Components = Array[ExtResource("1_kyh7l")]([SubResource("Resource_2r59v")])

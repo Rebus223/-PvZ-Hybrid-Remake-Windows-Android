@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c1l6a03d7fk2u"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_ij5kv"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="2_m0147"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_hxdpv"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="4_sq4c2"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_bafjb"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="5_i1pq2"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_cwfh2"]
+[ext_resource type="Resource" uid="uid://dtd6veng1dssb" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/Scene/TowerDefensePlantWildMinePotatoComponentDefinition.tres" id="7_1mi4l"]
+[ext_resource type="Resource" uid="uid://dhr4ahpuy2ag6" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/Scene/TowerDefensePlantWildMineExplodeDefinition.tres" id="8_urlxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwyob"]
+size = Vector2(70, 49.5)
+
+[sub_resource type="Resource" id="Resource_eotpn"]
+script = ExtResource("6_cwfh2")
+Geometry = SubResource("RectangleShape2D_qwyob")
+LocalTransform = Transform2D(1, 0, 0, 1, -1, 0.75)
+
+[sub_resource type="Resource" id="Resource_h8jfv"]
+script = ExtResource("4_sq4c2")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("6_cwfh2")]([SubResource("Resource_eotpn")])
+checkLine = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter10.wildmine.scene.towerdefenseplantwildmine.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_i1pq2")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("2_m0147")
+ParentSet = ExtResource("3_hxdpv")
+Components = Array[ExtResource("1_ij5kv")]([ExtResource("7_1mi4l"), SubResource("Resource_h8jfv"), ExtResource("8_urlxe")])

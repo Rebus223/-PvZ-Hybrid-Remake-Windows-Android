@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bc0qdgo1p1xac"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_def"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" uid="uid://dxnpa4bcatjml" path="res://Asset/Anime/Character/Plant/Other/MagnetshroomS/Scene/TowerDefensePlantMagnetshroomSMagnetDefinition.tres" id="3_magnet"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="4_0mwg3"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_bnfml"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="6_ac3a8"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="7_lu8ik"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/MagnetshroomS/AdobeAnimateSlot/Marker2D")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.other.magnetshrooms"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_def")]([ExtResource("3_magnet"), SubResource("FireDefinition")])

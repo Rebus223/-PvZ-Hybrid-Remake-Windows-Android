@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cbn22x6y72jsj"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_0g8c2"]
+[ext_resource type="Script" uid="uid://cubgqxx22nj2i" path="res://Asset/Anime/Character/Plant/Other/SWC/Scene/TowerDefensePlantSWC.cs" id="2_oq71l"]
+[ext_resource type="Resource" uid="uid://hwea0gxbngtk" path="res://Asset/Anime/Character/Plant/Other/SWC/Config/TowerDefensePlantSWC.tres" id="3_664mc"]
+[ext_resource type="PackedScene" uid="uid://ciuh15dvo71hb" path="res://Asset/Anime/Character/Plant/Other/SWC/SWC.tscn" id="4_c686c"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_nlviy"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_0gtkl"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_uu1vp"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/SWC/Scene/TowerDefensePlantSWCComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantSWC" unique_id=1103907929 node_paths=PackedStringArray("sprite") instance=ExtResource("1_0g8c2")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_oq71l")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+projectileName = "Spike"
+config = ExtResource("3_664mc")
+sprite = NodePath("SpriteGroup/TransformPoint/SWC")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 47)
+scale = Vector2(0.821918, 0.77551)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-8, 43.5)
+
+[node name="SWC" parent="SpriteGroup/TransformPoint" index="0" unique_id=1275436636 instance=ExtResource("4_c686c")]
+position = Vector2(8, -43.5)
+clip = "Idle"
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SWC" index="0" unique_id=297775065]
+script = ExtResource("6_nlviy")
+followSlotId = 9
+drawLayerId = 9
+offset = Vector2(60, 15)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SWC/AdobeAnimateSlot" index="0" unique_id=1147487645]
+position = Vector2(-44.570663, -3.6141415)

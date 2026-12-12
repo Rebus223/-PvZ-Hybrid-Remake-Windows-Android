@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cxvenrq6wn2iy"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_es5bi"]
+[ext_resource type="Script" uid="uid://cfvy4har6ore" path="res://Asset/Anime/Character/Plant/Chapter5/ThreePeaterG/Scene/TowerDefensePlantThreePeaterG.cs" id="2_vbtir"]
+[ext_resource type="Resource" uid="uid://b5404pxsiqexg" path="res://Asset/Anime/Character/Plant/Chapter5/ThreePeaterG/Config/TowerDefensePlantThreePeaterG.tres" id="3_jgswi"]
+[ext_resource type="PackedScene" uid="uid://80nto4r5v8pm" path="res://Asset/Anime/Character/Plant/Chapter5/ThreePeaterG/ThreePeaterG.tscn" id="4_husl6"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_uaq18"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_lncfv"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter5/ThreePeaterG/Scene/TowerDefensePlantThreePeaterGComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantThreePeaterG" unique_id=969244969 node_paths=PackedStringArray("sprite") instance=ExtResource("1_es5bi")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_vbtir")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+idleAnimeClip = "BodyIdle"
+config = ExtResource("3_jgswi")
+sprite = NodePath("SpriteGroup/TransformPoint/ThreePeaterG")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3, 38)
+
+[node name="ThreePeaterG" parent="SpriteGroup/TransformPoint" index="0" unique_id=1460521996 instance=ExtResource("4_husl6")]
+position = Vector2(-3, -38)
+Animation/LayerVisible/Garlic_stink = false
+Animation/LayerVisible/ThreePeater_head2_blink = false
+Animation/LayerVisible/ThreePeater_head2_leaf1 = false
+Animation/LayerVisible/ThreePeater_head3_blink = false
+Animation/LayerVisible/ThreePeater_head3_leaf1 = false
+Animation/LayerVisible/anim_face2 = false
+Animation/LayerVisible/anim_face3 = false
+Animation/LayerVisible/tip2 = false
+Animation/LayerVisible/tip3 = false
+
+[node name="Head3" parent="SpriteGroup/TransformPoint/ThreePeaterG" index="0" unique_id=1310287428]
+Animation/LayerVisible/Garlic_stink = false
+Animation/LayerVisible/ThreePeater_head2_blink = false
+Animation/LayerVisible/ThreePeater_head2_leaf1 = false
+Animation/LayerVisible/ThreePeater_head3_blink = false
+Animation/LayerVisible/ThreePeater_head3_leaf1 = false
+Animation/LayerVisible/anim_face2 = false
+Animation/LayerVisible/anim_face3 = false
+Animation/LayerVisible/tip2 = false
+Animation/LayerVisible/tip3 = false
+
+[node name="Head2" parent="SpriteGroup/TransformPoint/ThreePeaterG" index="1" unique_id=388714343]
+Animation/LayerVisible/Garlic_stink = false
+Animation/LayerVisible/ThreePeater_head2_leaf1 = false
+Animation/LayerVisible/ThreePeater_head3_blink = false
+Animation/LayerVisible/ThreePeater_head3_leaf1 = false
+Animation/LayerVisible/anim_face3 = false
+Animation/LayerVisible/tip3 = false
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ThreePeaterG/Head2" index="0" unique_id=1571410389]
+position = Vector2(20.751642, -4.024082)
+
+[node name="Head1" parent="SpriteGroup/TransformPoint/ThreePeaterG" index="2" unique_id=1217408383]
+Animation/LayerVisible/Garlic_stink = false
+Animation/LayerVisible/ThreePeater_head2_blink = false
+Animation/LayerVisible/ThreePeater_head2_leaf1 = false
+Animation/LayerVisible/anim_face2 = false
+Animation/LayerVisible/tip2 = false
+Animation/LayerVisible/tip3 = false
+
+[editable path="SpriteGroup/TransformPoint/ThreePeaterG"]

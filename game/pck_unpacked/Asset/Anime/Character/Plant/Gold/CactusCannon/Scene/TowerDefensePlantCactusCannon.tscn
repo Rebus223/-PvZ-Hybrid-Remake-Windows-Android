@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://8cxs4x0gviyf"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_hwvx5"]
+[ext_resource type="Script" uid="uid://doqt7h5t4urta" path="res://Asset/Anime/Character/Plant/Gold/CactusCannon/Scene/TowerDefensePlantCactusCannon.cs" id="2_ogdwo"]
+[ext_resource type="Resource" uid="uid://wxuq8lby80go" path="res://Asset/Anime/Character/Plant/Gold/CactusCannon/Config/TowerDefensePlantCactusCannon.tres" id="3_vti0f"]
+[ext_resource type="Resource" uid="uid://bcudtx5opq3k3" path="res://Asset/Anime/Character/Plant/Gold/CactusCannon/Scene/TowerDefensePlantCactusCannonComponentSet.tres" id="4_slyl6"]
+[ext_resource type="PackedScene" uid="uid://bn57xrrs0kpml" path="res://Asset/Anime/Character/Plant/Gold/CactusCannon/CactusCannon.tscn" id="5_0yea2"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_124x33_At_39_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="3_d4w8x"]
+
+[node name="TowerDefensePlantCactusCannon" unique_id=760722027 node_paths=PackedStringArray("sprite") instance=ExtResource("1_hwvx5")]
+script = ExtResource("2_ogdwo")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+showHealthOffset = Vector2(39, 0)
+ComponentSet = ExtResource("4_slyl6")
+config = ExtResource("3_vti0f")
+sprite = NodePath("SpriteGroup/TransformPoint/CactusCannon")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(36.5, 48)
+scale = Vector2(1.8488373, 1)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(48, 35.5)
+
+[node name="CactusCannon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1715097704 instance=ExtResource("5_0yea2")]
+position = Vector2(-48, -35.5)
+
+[node name="MainSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CactusCannon" unique_id=2120089556]
+position = Vector2(121.623375, -35.988537)
+rotation = 0.28014725
+scale = Vector2(0.79993284, 0.79993284)
+script = ExtResource("3_d4w8x")
+followSlotId = 15
+drawLayerId = 16
+offset = Vector2(226, 12)
+
+[node name="MainMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/CactusCannon/MainSlot" unique_id=1032080017]
+unique_name_in_owner = true
+position = Vector2(-0.7797394, 1.819252)
+
+[node name="MouthSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CactusCannon/DroneRoot/Drone" unique_id=1133356742]
+position = Vector2(6.928421, -81.551155)
+scale = Vector2(0.79122525, 0.8106452)
+script = ExtResource("3_d4w8x")
+followSlotId = 3
+drawLayerId = 3
+offset = Vector2(55, 26)
+
+[node name="DroneMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/CactusCannon/DroneRoot/Drone/MouthSlot" unique_id=139715393]
+unique_name_in_owner = true
+position = Vector2(4.727977, 5.969269)
+
+[editable path="SpriteGroup/TransformPoint/CactusCannon"]

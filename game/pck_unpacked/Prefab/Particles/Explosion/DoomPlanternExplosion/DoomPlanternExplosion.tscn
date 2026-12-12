@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://qcyhcbpjkgv5"]
+
+[ext_resource type="Material" uid="uid://cq1kblss8pcgo" path="res://Prefab/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionStem.tres" id="Resource_y1nis"]
+[ext_resource type="Material" uid="uid://c5nxsw4o4fchn" path="res://Prefab/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionBase.tres" id="Resource_b4727"]
+[ext_resource type="Texture2D" uid="uid://b5r2gal205egj" path="res://Asset/Anime/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionStem.png" id="Resource_o13fe"]
+[ext_resource type="Texture2D" uid="uid://bm2dbjlbpiohc" path="res://Asset/Anime/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionBase.png" id="Resource_7hy1c"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="Resource_5c7eo"]
+[ext_resource type="Material" uid="uid://jmglvvb6wntg" path="res://Prefab/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionTop.tres" id="Resource_7fedi"]
+[ext_resource type="Texture2D" uid="uid://buoog8aei8lyf" path="res://Asset/Anime/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionTop.png" id="Resource_5k57j"]
+[ext_resource type="Material" uid="uid://m2m8l6rxsry5" path="res://Prefab/Particles/Explosion/DoomPlanternExplosion/DoomPlanternExplosionTopBig.tres" id="Resource_145q2"]
+[ext_resource type="Texture2D" uid="uid://bf1i618luj3xt" path="res://Asset/Anime/Particles/Explosion/DoomPlanternExplosion/DoomPlantern.png" id="Resource_bjvj2"]
+[ext_resource type="Script" uid="uid://bqmg0cppaywlr" path="res://Extends/Sprite2D/Sprite2DEffect.cs" id="Resource_hxxqj"]
+
+[sub_resource type="CanvasItemMaterial" id="Resource_7ik5t"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[node name="DoomPlanternExplosionStem" type="GPUParticles2D"]
+emitting = false
+amount = 1
+texture = ExtResource("Resource_o13fe")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = ExtResource("Resource_y1nis")
+script = ExtResource("Resource_5c7eo")
+
+[node name="DoomPlanternExplosionBase" type="GPUParticles2D" parent="."]
+material = SubResource("Resource_7ik5t")
+position = Vector2(0.285716, 0.714287)
+emitting = false
+amount = 1
+texture = ExtResource("Resource_7hy1c")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = ExtResource("Resource_b4727")
+
+[node name="DoomPlanternExplosionTop" type="GPUParticles2D" parent="."]
+position = Vector2(3.66667, -167.667)
+emitting = false
+amount = 16
+texture = ExtResource("Resource_5k57j")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_7fedi")
+
+[node name="DoomPlanternExplosionTop3" type="GPUParticles2D" parent="."]
+position = Vector2(-101.333, -203.667)
+emitting = false
+texture = ExtResource("Resource_5k57j")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_145q2")
+
+[node name="DoomPlanternExplosionTop4" type="GPUParticles2D" parent="."]
+position = Vector2(98.6667, -220.667)
+emitting = false
+texture = ExtResource("Resource_5k57j")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_145q2")
+
+[node name="DoomPlanternExplosionTop2" type="GPUParticles2D" parent="."]
+position = Vector2(-9.33333, -258.667)
+emitting = false
+amount = 32
+texture = ExtResource("Resource_5k57j")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_145q2")
+
+[node name="Doom" type="Sprite2D" parent="."]
+position = Vector2(5.33333, -57.3333)
+texture = ExtResource("Resource_bjvj2")
+offset = Vector2(-0.580338, 1.43322)
+script = ExtResource("Resource_hxxqj")
+shake = true

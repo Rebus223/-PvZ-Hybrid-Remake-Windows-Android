@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://c03q1fq4f0wf1"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_msmuj"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_puc67"]
+[ext_resource type="Script" uid="uid://by428072rtkq3" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventCraterCreate.cs" id="5_sfgkj"]
+[ext_resource type="PackedScene" uid="uid://bgrs063lpcf7a" path="res://Prefab/Particles/Explosion/TabooDoomShroomExplosion/TabooDoomShroomExplosion.tscn" id="10_vb0fs"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("4_puc67")
+num = 100000.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_koon0"]
+script = ExtResource("5_sfgkj")
+metadata/_custom_type_script = "uid://by428072rtkq3"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(400, 490)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/TabooDoomShroom")
+explodeAnimeTimeScale = 2.0
+explodeAudio = "ExplodeDoomShroom"
+explodeEvent = Array[ExtResource("3_msmuj")]([SubResource("Resource_hs6c2"), SubResource("Resource_koon0")])
+explodeEffect = ExtResource("10_vb0fs")
+explodeShape = SubResource("ExplodePreviewShape")
+explodeRange = Vector2(3.5, 3.5)
+screenColorBlinkUse = true
+craterCreateUse = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.chapter2.taboodoomshroom.scene.towerdefenseplanttaboodoomshroom.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

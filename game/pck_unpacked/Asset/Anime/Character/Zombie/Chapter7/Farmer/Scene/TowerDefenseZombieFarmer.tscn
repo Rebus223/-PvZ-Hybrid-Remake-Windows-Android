@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bgcretxiyapy5"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_64smf"]
+[ext_resource type="Script" uid="uid://dbw5i8gq1pbvm" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/Scene/TowerDefenseZombieFarmer.cs" id="2_ovgvq"]
+[ext_resource type="Resource" uid="uid://8m82y256citr" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/Config/TowerDefenseZombieFarmer.tres" id="3_v6ctv"]
+[ext_resource type="Resource" uid="uid://uvhjh3judbpl" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/DamagePoint/Config/ZombieFarmerDamagePointArm.tres" id="4_22gin"]
+[ext_resource type="Resource" uid="uid://m8sifonxknij" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/Armor/Config/ZombieFarmerArmorHat.tres" id="5_xqrga"]
+[ext_resource type="Resource" uid="uid://blu3m8e333cr" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/DamagePoint/Config/ZombieFarmerDamagePointHead.tres" id="6_5dys0"]
+[ext_resource type="PackedScene" uid="uid://cf57k7wf74i48" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/ZombieFarmer.tscn" id="7_770nw"]
+[ext_resource type="Resource" uid="uid://sol0aejh38gx" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/Armor/Config/ZombieFarmerArmorCone.tres" id="7_t5x37"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="9_60myx"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter7/Farmer/Scene/TowerDefenseZombieFarmerStateMachine.tres" id="state_machine"]
+
+[node name="TowerDefenseZombieFarmer" unique_id=1383326017 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_64smf")]
+script = ExtResource("2_ovgvq")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+spawnList = Array[String](["ZombieNormalPeaShooterSingle", "ZombieNormalSnowPea", "ZombieNormalSunflower", "ZombieNormalWallnut"])
+spawnTime = 10.0
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieFarmer/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 20.0
+config = ExtResource("3_v6ctv")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieFarmer")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieFarmer/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_22gin"),
+"Cone": ExtResource("7_t5x37"),
+"HatFarmer": ExtResource("5_xqrga"),
+"Head": ExtResource("6_5dys0")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieFarmer/ArmSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieFarmer/HatSlot"),
+"HatFarmer": NodePath("SpriteGroup/TransformPoint/ZombieFarmer/HatSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieFarmer/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieFarmer" parent="SpriteGroup/TransformPoint" index="0" unique_id=1822556584 instance=ExtResource("7_770nw")]
+position = Vector2(-12, -33)
+Animation/LayerVisible/anim_cap = false
+Animation/LayerVisible/anim_cap1 = false
+Animation/LayerVisible/anim_cap2 = false
+Animation/LayerVisible/anim_cap3 = false
+Animation/MediaReplace/Zombie_farmer_hat.png  = "res://Asset/AtlasSource/Armor/Texture/Character/Armor/Cone/ZombieCone1.png"
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieFarmer" index="0" unique_id=1696571383]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieFarmer" index="1" unique_id=609777607]
+drawLayerId = -2
+position = Vector2(-15.1263275, -45.424347)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieFarmer" index="2" unique_id=1898284269]
+position = Vector2(3.865076, 2.1142054)
+rotation = -0.05267989
+scale = Vector2(0.7997555, 0.7997555)
+
+[node name="HatSlot" parent="SpriteGroup/TransformPoint/ZombieFarmer" index="3" unique_id=1072365388]
+position = Vector2(-15.276329, -63.520226)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieFarmer" index="4" unique_id=1814973803]
+position = Vector2(-2.8690987, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=120382807 instance=ExtResource("9_60myx")]
+visible = false
+position = Vector2(-5, -37)
+trueFrameRate = 180.0
+
+[editable path="SpriteGroup/TransformPoint/ZombieFarmer"]

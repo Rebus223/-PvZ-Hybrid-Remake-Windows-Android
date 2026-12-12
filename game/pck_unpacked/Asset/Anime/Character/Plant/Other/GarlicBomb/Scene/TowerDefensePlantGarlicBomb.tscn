@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://clwipl0781y7k"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_q12wv"]
+[ext_resource type="Script" uid="uid://c3gv1neef1wo" path="res://Asset/Anime/Character/Plant/Other/GarlicBomb/Scene/TowerDefensePlantGarlicBomb.cs" id="2_y26vb"]
+[ext_resource type="Resource" uid="uid://cfiwgifyu0xda" path="res://Asset/Anime/Character/Plant/Other/GarlicBomb/Config/TowerDefensePlantGarlicBomb.tres" id="3_nv5rb"]
+[ext_resource type="PackedScene" uid="uid://bvpy3cgfusn2s" path="res://Asset/Anime/Character/Plant/Other/GarlicBomb/GarlicBomb.tscn" id="4_gsok5"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/GarlicBomb/Scene/TowerDefensePlantGarlicBombComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_ann7f"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="8_i6atj"]
+[ext_resource type="Script" uid="uid://cn7y3781yd18v" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventGarlic.cs" id="9_o1keh"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="10_adqk7"]
+[ext_resource type="Script" uid="uid://d1fie66tskvhk" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffPoisoning.cs" id="11_j7ekq"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="12_npgbm"]
+[ext_resource type="PackedScene" uid="uid://cnke816ftult6" path="res://Prefab/Particles/Explosion/GarlicBombExplosion/GarlicBombExplosion.tscn" id="13_nymjs"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("8_i6atj")
+num = 500.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_8mk8l"]
+script = ExtResource("9_o1keh")
+metadata/_custom_type_script = "uid://cn7y3781yd18v"
+
+[sub_resource type="Resource" id="Resource_j2wlh"]
+script = ExtResource("11_j7ekq")
+time = 10.0
+metadata/_custom_type_script = "uid://d1fie66tskvhk"
+
+[sub_resource type="Resource" id="Resource_jirpn"]
+script = ExtResource("12_npgbm")
+buffList = Array[ExtResource("10_adqk7")]([SubResource("Resource_j2wlh")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[node name="TowerDefensePlantGarlicBomb" unique_id=2078914697 node_paths=PackedStringArray("sprite") instance=ExtResource("1_q12wv")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_y26vb")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_nv5rb")
+sprite = NodePath("SpriteGroup/TransformPoint/GarlicBomb")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2" unique_id=1006029617]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+use_parent_material = true
+position = Vector2(2, 29)
+
+[node name="GarlicBomb" parent="SpriteGroup/TransformPoint" index="0" unique_id=1472996017 instance=ExtResource("4_gsok5")]
+position = Vector2(-2, -29)
+offset = Vector2(-39.297176, -39.908348)
+Animation/Clip = "Explode"

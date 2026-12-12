@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileConfig" format=3 uid="uid://df3r6u8xjs68m"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_p8xxc"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="2_vhq2g"]
+[ext_resource type="Script" uid="uid://bk3bi1tbywdrl" path="res://Resource/TowerDefense/Projectile/TowerDefenseProjectileConfig.cs" id="3_3cycn"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="3_erap3"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="4_b4y1m"]
+[ext_resource type="Script" uid="uid://bpobxkjerypff" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventForzen.cs" id="5_wt3vd"]
+[ext_resource type="Script" uid="uid://c55feeuvm3ss" path="res://Resource/TowerDefense/Character/Event/Condition/TowerDefenseCharacterEventConditionRandom.cs" id="6_lhfy5"]
+[ext_resource type="PackedScene" uid="uid://cqowt7y2nvjvw" path="res://Asset/Config/Projectile/Melon/Sprite/WinterMelonX/ProjectileWinterMelonX.tscn" id="7_40h21"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="7_erap3"]
+[ext_resource type="PackedScene" uid="uid://ldr70fn2xr1h" path="res://Prefab/Particles/Splats/WinterMelonXSplats/TowerDefenseEffectParticlesWinterMelonXSplats.tscn" id="9_bxgl6"]
+
+[sub_resource type="Resource" id="Resource_84nba"]
+script = ExtResource("3_erap3")
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="Resource_m1xpu"]
+script = ExtResource("4_b4y1m")
+buffList = Array[ExtResource("2_vhq2g")]([SubResource("Resource_84nba")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_mlbvk"]
+script = ExtResource("5_wt3vd")
+time = 5.0
+metadata/_custom_type_script = "uid://bpobxkjerypff"
+
+[sub_resource type="Resource" id="Resource_p7a5e"]
+script = ExtResource("6_lhfy5")
+eventList = Array[ExtResource("1_p8xxc")]([SubResource("Resource_mlbvk")])
+percentage = 0.1
+metadata/_custom_type_script = "uid://c55feeuvm3ss"
+
+[resource]
+script = ExtResource("3_3cycn")
+name = "WinterMelonX"
+baseDamage = 100.0
+projectileScene = ExtResource("7_40h21")
+splatAudio = "MelonImpact"
+splatScene = ExtResource("9_bxgl6")
+hitCharacterEventList = Array[ExtResource("1_p8xxc")]([SubResource("Resource_m1xpu"), SubResource("Resource_p7a5e")])
+hitFrozenScale = 3.0
+rotateScale = 5.0
+hitBody = true
+useRange = true
+rangeSize = Vector2(0.5, 1)
+hitPesontage = 0.5
+damageFlags = 138
+fireMethodFlags = 2
+collisionFlags = 43
+catapultHeight = 600.0

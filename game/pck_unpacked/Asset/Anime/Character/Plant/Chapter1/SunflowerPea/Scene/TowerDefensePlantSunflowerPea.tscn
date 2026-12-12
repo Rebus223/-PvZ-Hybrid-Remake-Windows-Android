@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dk8idm88ij8e6"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ofg8y"]
+[ext_resource type="Script" uid="uid://cbgp4jxleoif" path="res://Asset/Anime/Character/Plant/Chapter1/SunflowerPea/Scene/TowerDefensePlantSunflowerPea.cs" id="2_gb0hc"]
+[ext_resource type="PackedScene" uid="uid://cpmorpmk3064d" path="res://Asset/Anime/Character/Plant/Chapter1/SunflowerPea/SunflowerPea.tscn" id="2_np105"]
+[ext_resource type="Resource" uid="uid://dwa6qa7tplv2v" path="res://Asset/Anime/Character/Plant/Chapter1/SunflowerPea/Config/TowerDefensePlantSunflowerPea.tres" id="3_config"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_4yyfa"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/SunflowerPea/Scene/TowerDefensePlantSunflowerPeaComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="10_47nxs"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="11_5ydjf"]
+
+[node name="TowerDefensePlantSunflowerPea" unique_id=1460449994 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_ofg8y")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_gb0hc")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Pea"
+produceInterval = 25.0
+sunNum = 25
+idleAnimeClip = "BodyIdle"
+config = ExtResource("3_config")
+sprite = NodePath("SpriteGroup/TransformPoint/SunflowerPea")
+headSlot = NodePath("SpriteGroup/TransformPoint/SunflowerPea/SunflowerSlot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(5, 38)
+
+[node name="SunflowerPea" parent="SpriteGroup/TransformPoint" index="0" unique_id=1023619869 instance=ExtResource("2_np105")]
+position = Vector2(-5, -38)
+trueFrameRate = 180.0
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SunflowerPea" index="0" unique_id=1004435392]
+script = ExtResource("5_4yyfa")
+followSlotId = 14
+drawLayerId = 14
+offset = Vector2(25, 30)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Head" parent="SpriteGroup/TransformPoint/SunflowerPea" index="1" unique_id=1286391140]
+trueFrameRate = 180.0
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SunflowerPea/Head" index="0" unique_id=2133731212]
+position = Vector2(26.87, -18.76)
+
+[node name="SunflowerSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SunflowerPea" index="3" unique_id=1797594345]
+script = ExtResource("5_4yyfa")
+followSlotId = 21
+drawLayerId = -2
+offset = Vector2(30.8, 18.775)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SunflowerPea/SunflowerSlot" index="0" unique_id=2036846051]
+
+[editable path="SpriteGroup/TransformPoint/SunflowerPea"]

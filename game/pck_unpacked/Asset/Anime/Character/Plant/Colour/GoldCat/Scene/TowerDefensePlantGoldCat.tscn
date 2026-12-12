@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c5c8bxt7y4grs"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_7hggk"]
+[ext_resource type="Script" uid="uid://bkti0h1qvaroh" path="res://Asset/Anime/Character/Plant/Colour/GoldCat/Scene/TowerDefensePlantGoldCat.cs" id="2_bftqr"]
+[ext_resource type="Resource" uid="uid://6v2rj58yfcxf" path="res://Asset/Anime/Character/Plant/Colour/GoldCat/Config/TowerDefensePlantGoldCat.tres" id="3_tfapi"]
+[ext_resource type="PackedScene" uid="uid://dvrkig848ospl" path="res://Asset/Anime/Character/Plant/Colour/GoldCat/GoldCat.tscn" id="4_8blcx"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_kry60"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_v8ll8"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_cwcpn"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Colour/GoldCat/Scene/TowerDefensePlantGoldCatComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantGoldCat" unique_id=1579871605 node_paths=PackedStringArray("sprite") instance=ExtResource("1_7hggk")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_bftqr")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "CoinGold"
+config = ExtResource("3_tfapi")
+sprite = NodePath("SpriteGroup/TransformPoint/GoldCat")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(1, 47)
+scale = Vector2(0.821918, 0.77551)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 35.5)
+
+[node name="GoldCat" parent="SpriteGroup/TransformPoint" index="0" unique_id=1187376579 instance=ExtResource("4_8blcx")]
+position = Vector2(-1, -34.5)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="MouseSlot" type="Node2D" parent="SpriteGroup/TransformPoint/GoldCat" index="0" unique_id=347826906]
+script = ExtResource("6_kry60")
+followSlotId = 6
+drawLayerId = 6
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/GoldCat/MouseSlot" index="0" unique_id=494723715]
+position = Vector2(13.121559, 11.108223)

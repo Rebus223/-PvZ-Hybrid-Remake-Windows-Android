@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bp2q48txehchq"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_0hnxf"]
+[ext_resource type="Script" uid="uid://cby47olf3i54u" path="res://Asset/Anime/Character/Plant/Chapter8/SunFlagbean/Scene/TowerDefensePlantSunFlagbean.cs" id="2_kl5fh"]
+[ext_resource type="Resource" uid="uid://dwnf268etvm1d" path="res://Asset/Anime/Character/Plant/Chapter8/SunFlagbean/Config/TowerDefensePlantSunFlagbean.tres" id="3_y2uj4"]
+[ext_resource type="PackedScene" uid="uid://da6k5f5gvlnrb" path="res://Asset/Anime/Character/Plant/Chapter8/SunFlagbean/SunFlagbean.tscn" id="4_ls2l0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter8/SunFlagbean/Scene/TowerDefensePlantSunFlagbeanComponentSet.tres" id="ExplodeComponentSet"]
+
+[node name="TowerDefensePlantSunFlagbean" unique_id=1219512726 node_paths=PackedStringArray("sprite") instance=ExtResource("1_0hnxf")]
+showHealthOffset = Vector2(0, -30)
+ComponentSet = ExtResource("ExplodeComponentSet")
+z_index = -9
+script = ExtResource("2_kl5fh")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_y2uj4")
+sprite = NodePath("SpriteGroup/TransformPoint/SunFlagbean")
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1.5, -7)
+
+[node name="SunFlagbean" parent="SpriteGroup/TransformPoint" index="0" unique_id=365456987 instance=ExtResource("4_ls2l0")]
+position = Vector2(-1.5, 7)

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dcpa0r5qvm4js"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_rghki"]
+[ext_resource type="Script" uid="uid://cjmfh1c35fg6o" path="res://Asset/Anime/Character/Plant/Chapter1/PuffPot/Scene/TowerDefensePlantPuffPot.cs" id="2_mkfwq"]
+[ext_resource type="Resource" uid="uid://dpdb18o241kul" path="res://Asset/Anime/Character/Plant/Chapter1/PuffPot/Config/TowerDefensePlantPuffPot.tres" id="3_06ttd"]
+[ext_resource type="PackedScene" uid="uid://cr5jh3j46437d" path="res://Asset/Anime/Character/Plant/Chapter1/PuffPot/PuffPot.tscn" id="3_iorl0"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_06ttd"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/PuffPot/Scene/TowerDefensePlantPuffPotComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="11_mys7h"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_y6pnu"]
+[ext_resource type="Texture2D" uid="uid://b5fatcmdsnbal" path="res://Asset/Texture/Character/Effect/PotShadow.png" id="PotShadowTexture"]
+
+[node name="TowerDefensePlantPuffPot" unique_id=570145202 node_paths=PackedStringArray("sprite") instance=ExtResource("1_rghki")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_mkfwq")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Puff"
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_06ttd")
+sprite = NodePath("SpriteGroup/TransformPoint/PuffPot")
+Custom = Array[String]([])
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 70)
+scale = Vector2(0.821918, 0.77551)
+texture = ExtResource("PotShadowTexture")
+offset = Vector2(0, -24.5)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2, 52.5)
+
+[node name="PuffPot" parent="SpriteGroup/TransformPoint" index="0" unique_id=794804504 instance=ExtResource("3_iorl0")]
+position = Vector2(-2, -54.5)
+trueFrameRate = 180.0
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PuffPot" index="0" unique_id=1233149097]
+script = ExtResource("5_06ttd")
+followSlotId = 9
+useScale = false
+Layer = 9
+drawLayerId = 9
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PuffPot/PotSlot" index="0" unique_id=671302878]
+position = Vector2(32, 0)
+
+[node name="TipSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PuffPot" index="1" unique_id=1059547617]
+script = ExtResource("5_06ttd")
+followSlotId = 4
+useRotate = false
+useSkew = false
+Layer = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PuffPot/TipSlot" index="0" unique_id=1958231497]
+position = Vector2(7.73339, 11.5587)

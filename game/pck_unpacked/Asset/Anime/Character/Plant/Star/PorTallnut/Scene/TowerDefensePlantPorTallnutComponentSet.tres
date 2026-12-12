@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://ctqdbe5b224lu"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_rb8ua"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/PorTallnut/Scene/ComponentDefinition/TowerDefensePlantPorTallnutMousePressComponentDefinition.tres" id="3_mouse_press"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_58x3w"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_gy0fn"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+useParentHitBox = true
+checkIntreval = 1
+checkLine = true
+checkGravestone = false
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.star.portallnut.scene.towerdefenseplantportallnut.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_rb8ua")]([ExtResource("3_mouse_press"), SubResource("Attack0_Definition")])

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c71jksu6ruutv"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_x5vmr"]
+[ext_resource type="Script" uid="uid://cghdgwf4bcxx7" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentDefinition.cs" id="DefinitionScript"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="EventBase"]
+[ext_resource type="Script" uid="uid://ce1i8olrvxerv" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHitBack.cs" id="HitBackEventScript"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="HurtEventScript"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/SnowBall/Scene/ComponentDefinition/TowerDefenseItemSnowBallMousePressComponentDefinition.tres" id="MousePress"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/SnowBall/Scene/TowerDefenseItemSnowBallMoveComponentDefinition.tres" id="Move"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseItemWaterEnvironmentComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+[ext_resource type="Resource" uid="uid://dfm5r4mn8aoo6" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentStateMachine.tres" id="StateMachine"]
+
+[sub_resource type="Resource" id="HurtEvent"]
+script = ExtResource("HurtEventScript")
+num = 200.0
+damageFlags = 131
+
+[sub_resource type="Resource" id="HitBackEvent"]
+script = ExtResource("HitBackEventScript")
+length = 0.25
+
+[sub_resource type="Resource" id="BowlingDefinition"]
+script = ExtResource("DefinitionScript")
+rollXVelocityMax = -300.0
+rollXVelocityMin = -400.0
+selfRotateUse = false
+useParentHitBox = true
+hitEvent = Array[ExtResource("EventBase")]([SubResource("HurtEvent"), SubResource("HitBackEvent")])
+hitLineUse = true
+hitLineBackUse = true
+edgeReboundUse = true
+fallCoinUse = false
+spritePath = NodePath("SpriteGroup/TransformPoint/ItemSnowBall")
+ComponentTypeId = "BowlingComponent"
+DefinitionId = "builtin.component.bowling.item.snow_ball"
+InstanceId = "character.bowling"
+WireIndex = 0
+InitiallyAlive = false
+StateMachineDefinition = ExtResource("StateMachine")
+LegacyNodeNames = Array[StringName]([&"BowlingComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_x5vmr")]([ExtResource("MousePress"), ExtResource("Move"), SubResource("BowlingDefinition")])

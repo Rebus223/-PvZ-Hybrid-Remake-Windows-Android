@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c1ofr5y10am8m"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_mpo4m"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="2_mpo4m"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="3_mpo4m"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_mpo4m"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="5_mpo4m"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="6_mpo4m"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="7_mpo4m"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_mpo4m"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="9_mpo4m"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="10_mpo4m"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="11_mpo4m"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="12_mpo4m"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="13_mpo4m"]
+[ext_resource type="Resource" uid="uid://w42j7er3isld" path="res://Script/Component/TowerDefense/Character/SlotComponent/Definitions/LilyPadMagicSlotComponentDefinition.tres" id="extra_908uk"]
+
+[sub_resource type="Resource" id="14_mpo4m"]
+script = ExtResource("11_mpo4m")
+
+[sub_resource type="Resource" id="15_mpo4m"]
+script = ExtResource("12_mpo4m")
+projectileName = &"MagicShock"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="16_mpo4m"]
+script = ExtResource("9_mpo4m")
+projectileData = SubResource("15_mpo4m")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="17_mpo4m"]
+script = ExtResource("8_mpo4m")
+projectile = SubResource("16_mpo4m")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="18_mpo4m"]
+script = ExtResource("10_mpo4m")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="19_mpo4m"]
+script = ExtResource("6_mpo4m")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/LilyPadMagic/PotSlot/FireMarker")])
+spritePath = NodePath("SpriteGroup/TransformPoint/LilyPadMagic")
+checkRayResources = Array[ExtResource("11_mpo4m")]([SubResource("14_mpo4m")])
+fireAudioName = "ProjectilePuff"
+fireAnimeTimeScale = 2.0
+fireDirect = true
+fireIntervalBase = 5.0
+fireInterval = 5.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("8_mpo4m")]([SubResource("17_mpo4m")])
+fireProjectileList = Array[ExtResource("10_mpo4m")]([SubResource("18_mpo4m")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter10.lilypadmagic"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("7_mpo4m")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("5_mpo4m")
+ParentSet = ExtResource("13_mpo4m")
+Components = Array[ExtResource("1_mpo4m")]([SubResource("19_mpo4m"), ExtResource("extra_908uk")])

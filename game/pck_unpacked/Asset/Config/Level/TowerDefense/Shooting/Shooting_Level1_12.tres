@@ -1,0 +1,1210 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://1gcchnvp1eg8"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Shooting/Shooting_Level1_12.json" id="1_gwtv5"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="2_btftk"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="3_yahov"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="4_c3q4y"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="5_a74bj"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_68in0"]
+[ext_resource type="Script" uid="uid://b33l7l1ecdbk2" path="res://Resource/TowerDefense/Character/Override/Property/TowerDefenseCharacterPropertyChangeConfig.cs" id="7_arq44"]
+[ext_resource type="Script" uid="uid://6sg1n152234o" path="res://Resource/TowerDefense/Character/Override/TowerDefenseCharacterOverride.cs" id="8_4tyry"]
+[ext_resource type="Script" uid="uid://c7j5bti5h1mnm" path="res://Registry/Behavior/Card/Action/CardActionBehaviorDefinition.cs" id="9_yvpqs"]
+[ext_resource type="Script" uid="uid://brkchxrnnlcqf" path="res://Registry/Behavior/Card/Action/CardActionBehaviorDelete.cs" id="10_btftk"]
+[ext_resource type="Script" uid="uid://bs4450j4g7ip6" path="res://Registry/Battle/Feature/PacketBank/Resource/Packet/Override/TowerDefensePacketOverride.cs" id="11_yahov"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="12_c3q4y"]
+[ext_resource type="Script" uid="uid://b3bhhocoa2t5u" path="res://Registry/Behavior/Card/Action/CardActionBehaviorChangePacket.cs" id="13_a74bj"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="14_blj4t"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="15_jyeki"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="16_1w3ch"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="17_10wng"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="18_upvq8"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="19_1dixi"]
+
+[sub_resource type="Resource" id="Resource_68in0"]
+script = ExtResource("3_yahov")
+
+[sub_resource type="Resource" id="Resource_arq44"]
+script = ExtResource("5_a74bj")
+
+[sub_resource type="Resource" id="Resource_4tyry"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.4
+
+[sub_resource type="Resource" id="Resource_yvpqs"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_btftk"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_4tyry"), SubResource("Resource_yvpqs")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_yahov"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.2
+
+[sub_resource type="Resource" id="Resource_c3q4y"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 3.0
+
+[sub_resource type="Resource" id="Resource_a74bj"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_yahov"), SubResource("Resource_c3q4y")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_6ouh1"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.1
+
+[sub_resource type="Resource" id="Resource_kahct"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 4.0
+
+[sub_resource type="Resource" id="Resource_rhnb3"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_6ouh1"), SubResource("Resource_kahct")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_rblc0"]
+script = ExtResource("10_btftk")
+
+[sub_resource type="Resource" id="Resource_4sprv"]
+script = ExtResource("11_yahov")
+cost = 1500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_rblc0")])
+plantCover = Array[String](["PlantCorntrop"])
+characterOverride = SubResource("Resource_rhnb3")
+
+[sub_resource type="Resource" id="Resource_hedqq"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCorntrop"
+override = SubResource("Resource_4sprv")
+
+[sub_resource type="Resource" id="Resource_a3vdk"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_hedqq")
+
+[sub_resource type="Resource" id="Resource_0h5ni"]
+script = ExtResource("11_yahov")
+cost = 1000
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_a3vdk")])
+plantCover = Array[String](["PlantCorntrop"])
+characterOverride = SubResource("Resource_a74bj")
+
+[sub_resource type="Resource" id="Resource_blj4t"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCorntrop"
+override = SubResource("Resource_0h5ni")
+
+[sub_resource type="Resource" id="Resource_jyeki"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_blj4t")
+
+[sub_resource type="Resource" id="Resource_1w3ch"]
+script = ExtResource("11_yahov")
+cost = 500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_jyeki")])
+plantCover = Array[String](["PlantCorntrop"])
+characterOverride = SubResource("Resource_btftk")
+
+[sub_resource type="Resource" id="Resource_10wng"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCorntrop"
+override = SubResource("Resource_1w3ch")
+
+[sub_resource type="Resource" id="Resource_upvq8"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.4
+
+[sub_resource type="Resource" id="Resource_1dixi"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_guolr"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_upvq8"), SubResource("Resource_1dixi")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_hss50"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.2
+
+[sub_resource type="Resource" id="Resource_gy3fa"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 3.0
+
+[sub_resource type="Resource" id="Resource_3756m"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_hss50"), SubResource("Resource_gy3fa")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_pft7c"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.1
+
+[sub_resource type="Resource" id="Resource_8jxel"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 4.0
+
+[sub_resource type="Resource" id="Resource_0vm03"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_pft7c"), SubResource("Resource_8jxel")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_xhcf6"]
+script = ExtResource("10_btftk")
+
+[sub_resource type="Resource" id="Resource_5axeg"]
+script = ExtResource("11_yahov")
+cost = 1500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_xhcf6")])
+plantCover = Array[String](["PlantCaltropSnow"])
+characterOverride = SubResource("Resource_0vm03")
+
+[sub_resource type="Resource" id="Resource_spc6j"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCaltropSnow"
+override = SubResource("Resource_5axeg")
+
+[sub_resource type="Resource" id="Resource_nlrnc"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_spc6j")
+
+[sub_resource type="Resource" id="Resource_a0qam"]
+script = ExtResource("11_yahov")
+cost = 1000
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_nlrnc")])
+plantCover = Array[String](["PlantCaltropSnow"])
+characterOverride = SubResource("Resource_3756m")
+
+[sub_resource type="Resource" id="Resource_u4itr"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCaltropSnow"
+override = SubResource("Resource_a0qam")
+
+[sub_resource type="Resource" id="Resource_26kvf"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_u4itr")
+
+[sub_resource type="Resource" id="Resource_an5yh"]
+script = ExtResource("11_yahov")
+cost = 500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_26kvf")])
+plantCover = Array[String](["PlantCaltropSnow"])
+characterOverride = SubResource("Resource_guolr")
+
+[sub_resource type="Resource" id="Resource_luho2"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCaltropSnow"
+override = SubResource("Resource_an5yh")
+
+[sub_resource type="Resource" id="Resource_ktmd7"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.4
+
+[sub_resource type="Resource" id="Resource_0t100"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_54vs6"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_ktmd7"), SubResource("Resource_0t100")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_7u3ed"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.2
+
+[sub_resource type="Resource" id="Resource_64vi6"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 3.0
+
+[sub_resource type="Resource" id="Resource_0yjxg"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_7u3ed"), SubResource("Resource_64vi6")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_bgssm"]
+script = ExtResource("7_arq44")
+propertyName = "fireInterval"
+value = 0.1
+
+[sub_resource type="Resource" id="Resource_kbvfd"]
+script = ExtResource("7_arq44")
+propertyName = "fireNum"
+value = 4.0
+
+[sub_resource type="Resource" id="Resource_uqxg7"]
+script = ExtResource("8_4tyry")
+propertyChange = Array[ExtResource("7_arq44")]([SubResource("Resource_bgssm"), SubResource("Resource_kbvfd")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_0oijs"]
+script = ExtResource("10_btftk")
+
+[sub_resource type="Resource" id="Resource_f6ba7"]
+script = ExtResource("11_yahov")
+cost = 1500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_0oijs")])
+plantCover = Array[String](["PlantStarCaltrop"])
+characterOverride = SubResource("Resource_uqxg7")
+
+[sub_resource type="Resource" id="Resource_vto83"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantStarCaltrop"
+override = SubResource("Resource_f6ba7")
+
+[sub_resource type="Resource" id="Resource_57a8t"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_vto83")
+
+[sub_resource type="Resource" id="Resource_io5lc"]
+script = ExtResource("11_yahov")
+cost = 1000
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_57a8t")])
+plantCover = Array[String](["PlantStarCaltrop"])
+characterOverride = SubResource("Resource_0yjxg")
+
+[sub_resource type="Resource" id="Resource_mcef2"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantStarCaltrop"
+override = SubResource("Resource_io5lc")
+
+[sub_resource type="Resource" id="Resource_b1yqh"]
+script = ExtResource("13_a74bj")
+levelPacketConfig = SubResource("Resource_mcef2")
+
+[sub_resource type="Resource" id="Resource_m6abv"]
+script = ExtResource("11_yahov")
+cost = 500
+useSucceededActions = Array[ExtResource("9_yvpqs")]([SubResource("Resource_b1yqh")])
+plantCover = Array[String](["PlantStarCaltrop"])
+characterOverride = SubResource("Resource_54vs6")
+
+[sub_resource type="Resource" id="Resource_fkc3n"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantStarCaltrop"
+override = SubResource("Resource_m6abv")
+
+[sub_resource type="Resource" id="Resource_pakkl"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantCactusBlover"
+
+[sub_resource type="Resource" id="Resource_5v3q1"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantJalapeno"
+
+[sub_resource type="Resource" id="Resource_qxwta"]
+script = ExtResource("12_c3q4y")
+packetName = "PlantSnowBlover"
+
+[sub_resource type="Resource" id="Resource_n7qub"]
+script = ExtResource("16_1w3ch")
+
+[sub_resource type="Resource" id="Resource_r2fks"]
+script = ExtResource("18_upvq8")
+flagWaveInterval = 5
+dynamic = Array[ExtResource("17_10wng")]([])
+
+[resource]
+script = ExtResource("15_jyeki")
+data = ExtResource("1_gwtv5")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "FireMode"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventInit": [],
+"EventReady": [],
+"EventStart": []
+},
+&"Map": {
+"MapName": "TreasureIslandFrontLawn"
+},
+&"Mower": {},
+&"PacketBank": {
+"PacketBankName": "GeneralPlant"
+},
+&"PacketPick": {},
+&"PreSpawn": {
+"Packet": [{
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.5
+}]
+},
+"GridPos": [1.0, 2.0],
+"Name": "PlantCorntrop"
+}, {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.5
+}]
+},
+"GridPos": [1.0, 3.0],
+"Name": "PlantCaltropSnow"
+}, {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.5
+}]
+},
+"GridPos": [1.0, 4.0],
+"Name": "PlantStarCaltrop"
+}]
+},
+&"Progress": {},
+&"SeedBank": {
+"Method": "Preset",
+"Packet": [{
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.4
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}]
+},
+"Cost": 500.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.2
+}, {
+"PropertyName": "fireNum",
+"Value": 3.0
+}]
+},
+"Cost": 1000.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.1
+}, {
+"PropertyName": "fireNum",
+"Value": 4.0
+}]
+},
+"Cost": 1500.0,
+"EventPlant": [{
+"EventName": "Delete"
+}],
+"PlantCover": ["PlantCorntrop"]
+},
+"PacketName": "PlantCorntrop"
+}
+}],
+"PlantCover": ["PlantCorntrop"]
+},
+"PacketName": "PlantCorntrop"
+}
+}],
+"PlantCover": ["PlantCorntrop"]
+},
+"PacketName": "PlantCorntrop"
+}, {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.4
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}]
+},
+"Cost": 500.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.2
+}, {
+"PropertyName": "fireNum",
+"Value": 3.0
+}]
+},
+"Cost": 1000.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.1
+}, {
+"PropertyName": "fireNum",
+"Value": 4.0
+}]
+},
+"Cost": 1500.0,
+"EventPlant": [{
+"EventName": "Delete"
+}],
+"PlantCover": ["PlantCaltropSnow"]
+},
+"PacketName": "PlantCaltropSnow"
+}
+}],
+"PlantCover": ["PlantCaltropSnow"]
+},
+"PacketName": "PlantCaltropSnow"
+}
+}],
+"PlantCover": ["PlantCaltropSnow"]
+},
+"PacketName": "PlantCaltropSnow"
+}, {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.4
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}]
+},
+"Cost": 500.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.2
+}, {
+"PropertyName": "fireNum",
+"Value": 3.0
+}]
+},
+"Cost": 1000.0,
+"EventPlant": [{
+"EventName": "ChangePacket",
+"Value": {
+"Override": {
+"CharacterOverride": {
+"CanMowerMove": true,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.1
+}, {
+"PropertyName": "fireNum",
+"Value": 4.0
+}]
+},
+"Cost": 1500.0,
+"EventPlant": [{
+"EventName": "Delete"
+}],
+"PlantCover": ["PlantStarCaltrop"]
+},
+"PacketName": "PlantStarCaltrop"
+}
+}],
+"PlantCover": ["PlantStarCaltrop"]
+},
+"PacketName": "PlantStarCaltrop"
+}
+}],
+"PlantCover": ["PlantStarCaltrop"]
+},
+"PacketName": "PlantStarCaltrop"
+}, "PlantCactusBlover", "PlantJalapeno", "PlantSnowBlover"]
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 0.0,
+"MovingMethod": "Land",
+"Open": true,
+"SpawnInterval": 12.0,
+"SpawnNum": 50.0
+},
+&"Wave": {
+"BeginCol": 20.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 9.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.15,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {
+"DieEvent": [{
+"EventName": "SunCreate",
+"Value": {
+"ByCamp": false,
+"FromPacket": false,
+"Num": 50.0
+}
+}]
+},
+"Wave": [{
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormal"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalSquash"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalSquash"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSleeper"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 9.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 11.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 12.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 13.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 11.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 13.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDiamond"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 14.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombiePolevaulter"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 14.0,
+"Zombie": "ZombieNormal"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormalCone"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieNormalBucket"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieNormalPeaShooterSingle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieNormalSquash"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieSleeper"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolevaulter"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDiamond"
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"MowerUse": true
+}
+map = ""
+backgroundMusic = ""
+firstRewardValue = "2000"
+packetBankMethod = 2
+sunManager = SubResource("Resource_n7qub")
+fogManager = SubResource("Resource_68in0")
+lookStarManager = SubResource("Resource_arq44")
+waveManager = SubResource("Resource_r2fks")
+packetBankList = [SubResource("Resource_10wng"), SubResource("Resource_luho2"), SubResource("Resource_fkc3n"), SubResource("Resource_pakkl"), SubResource("Resource_5v3q1"), SubResource("Resource_qxwta")]
+name = "Shooting_Level1_12"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "Заросли шипов"
+levelNumber = 12
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cosimajodxbfl"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_oc48d"]
+[ext_resource type="Script" uid="uid://c1nk4hd32wmdj" path="res://Asset/Anime/Character/Plant/Chapter10/LilyPadMagic/Scene/TowerDefensePlantLilyPadMagic.cs" id="2_oc48d"]
+[ext_resource type="Resource" uid="uid://deakva17ka6un" path="res://Asset/Anime/Character/Plant/Chapter10/LilyPadMagic/Config/TowerDefensePlantLilyPadMagic.tres" id="3_oc48d"]
+[ext_resource type="PackedScene" uid="uid://c7ows1t27buy7" path="res://Asset/Anime/Character/Plant/Chapter10/LilyPadMagic/LilyPadMagic.tscn" id="4_oc48d"]
+[ext_resource type="Resource" uid="uid://c1ofr5y10am8m" path="res://Asset/Anime/Character/Plant/Chapter10/LilyPadMagic/Scene/TowerDefensePlantLilyPadMagicComponentSet.tres" id="5_oc48d"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_oc48d"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_oc48d"]
+
+[node name="TowerDefensePlantLilyPadMagic" unique_id=1319871664 node_paths=PackedStringArray("sprite") instance=ExtResource("1_oc48d")]
+z_index = -13
+script = ExtResource("2_oc48d")
+HitBoxDefinition = ExtResource("6_oc48d")
+ComponentSet = ExtResource("5_oc48d")
+config = ExtResource("3_oc48d")
+sprite = NodePath("SpriteGroup/TransformPoint/LilyPadMagic")
+showHealthOffset = Vector2(0, 30)
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 54.5)
+
+[node name="LilyPadMagic" parent="SpriteGroup/TransformPoint" index="0" unique_id=774280703 instance=ExtResource("4_oc48d")]
+position = Vector2(0, -54.5)
+layerVisible = Array[bool]([true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/LilyPadMagic" index="0" unique_id=453282540]
+position = Vector2(-40.35, -14.5)
+script = ExtResource("7_oc48d")
+followSlotId = 1
+drawLayerId = 1
+useScale = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/LilyPadMagic/PotSlot" index="0" unique_id=1642374955]
+position = Vector2(40.35, 30.144798)
+
+[node name="SupportMarker" type="Marker2D" parent="." index="4" unique_id=1593482697]

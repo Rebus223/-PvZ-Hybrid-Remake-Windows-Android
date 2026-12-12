@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cyixoksycg4b"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_mcxqc"]
+[ext_resource type="Script" uid="uid://bh712s0pdp6mw" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/Scene/TowerDefenseZombieAlien.cs" id="2_fjsvd"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="3_b0jpq"]
+[ext_resource type="Resource" uid="uid://chi8kjv4t7ous" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/Config/TowerDefenseZombieAlien.tres" id="4_qlcp4"]
+[ext_resource type="Resource" uid="uid://bjkbwbv8iyxbu" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/DamagePoint/Config/ZombieAlienDamagePointArm.tres" id="5_tbmo6"]
+[ext_resource type="Resource" uid="uid://bacocj56au4pa" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/DamagePoint/Config/ZombieAlienDamagePointHead.tres" id="6_a4pg8"]
+[ext_resource type="PackedScene" uid="uid://bemqtktya031u" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/ZombieAlien.tscn" id="7_c1yw3"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="8_cjfwa"]
+[ext_resource type="Resource" uid="uid://cuq0qmt5hct05" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/Scene/TowerDefenseZombieAlienStateMachine.tres" id="11_stm"]
+[ext_resource type="Resource" uid="uid://cxj3o5j7h8ql5" path="res://Asset/Anime/Character/Zombie/Challenge/Alien/Scene/TowerDefenseZombieAlienComponentSet.tres" id="12_set"]
+
+[node name="TowerDefenseZombieAlien" unique_id=1383326017 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_mcxqc")]
+ComponentSet = ExtResource("12_set")
+script = ExtResource("2_fjsvd")
+walkSpeedScale = 2.0
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieAlien/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 35.0
+HitBoxDefinition = ExtResource("3_b0jpq")
+MainStateMachineDefinition = ExtResource("11_stm")
+config = ExtResource("4_qlcp4")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieAlien")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieAlien/HeadSlot")
+damagePart = {
+"Arm": ExtResource("5_tbmo6"),
+"Head": ExtResource("6_a4pg8")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieAlien/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieAlien/HeadSlot")
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(10, 32)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieAlien" parent="SpriteGroup/TransformPoint" index="0" unique_id=1822556584 instance=ExtResource("7_c1yw3")]
+position = Vector2(-12, -33)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieAlien" index="0" unique_id=1696571383]
+position = Vector2(-18.778877, -50.113766)
+rotation = -0.043846466
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieAlien" index="1" unique_id=609777607]
+position = Vector2(-30.54249, -61.978817)
+rotation = -0.06951949
+scale = Vector2(0.79966265, 0.79966265)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieAlien" index="2" unique_id=1898284269]
+position = Vector2(23.454437, -13.186842)
+rotation = -0.0587565
+scale = Vector2(0.7995197, 0.850317)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieAlien" index="3" unique_id=1814973803]
+position = Vector2(-2.8690987, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=120382807 instance=ExtResource("8_cjfwa")]
+visible = false
+position = Vector2(-5, -52)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[editable path="SpriteGroup/TransformPoint/ZombieAlien"]

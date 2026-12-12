@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cgnqtngoowvch"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_5n1hr"]
+[ext_resource type="Script" uid="uid://cab076h6pye8j" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicYeti/Scene/TowerDefenseZombieMagicYeti.cs" id="2_k3qt5"]
+[ext_resource type="Resource" uid="uid://b0cyk8nssw5u4" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicYeti/Config/TowerDefenseZombieMagicYeti.tres" id="3_d1uhh"]
+[ext_resource type="Resource" uid="uid://di7vehyj46mpe" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicYeti/DamagePoint/Config/ZombieMagicYetiDamagePointHead.tres" id="6_46e5p"]
+[ext_resource type="Resource" uid="uid://1pfevs3xogcw" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicYeti/Scene/TowerDefenseZombieMagicYetiStateMachine.tres" id="7_state"]
+[ext_resource type="PackedScene" uid="uid://qvovyiiw1es7" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicYeti/ZombieMagicYeti.tscn" id="9_6002o"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="water"]
+
+[node name="TowerDefenseZombieMagicYeti" unique_id=1758679974 node_paths=PackedStringArray("waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_5n1hr")]
+script = ExtResource("2_k3qt5")
+walkSpeedScale = 0.25
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("7_state")
+config = ExtResource("3_d1uhh")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieMagicYeti")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieMagicYeti/HeadSlot")
+damagePart = {
+"Head": ExtResource("6_46e5p")
+}
+damagePartSlot = {
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieMagicYeti/HeadSlot")
+}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(6, 38)
+scale = Vector2(1.25, 1.25)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieMagicYeti" parent="SpriteGroup/TransformPoint" index="0" unique_id=2020338469 instance=ExtResource("9_6002o")]
+position = Vector2(-12, -45)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1600000006 instance=ExtResource("water")]
+visible = false
+position = Vector2(-12, -49)
+scale = Vector2(1.2, 1)
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])

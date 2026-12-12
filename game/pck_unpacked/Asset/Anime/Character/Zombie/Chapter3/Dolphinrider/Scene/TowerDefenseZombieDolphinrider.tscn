@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c8qfmeeswnfoh"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_ryyua"]
+[ext_resource type="Script" uid="uid://cekkqxnju2eet" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Scene/TowerDefenseZombieDolphinrider.cs" id="2_a223a"]
+[ext_resource type="Resource" uid="uid://h0ikl2ullv57" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Config/TowerDefenseZombieDolphinrider.tres" id="3_3q4xs"]
+[ext_resource type="Resource" uid="uid://b3ubc70a7n1db" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/DamagePoint/Config/ZombieDolphinriderDamagePointArm.tres" id="4_3q4xs"]
+[ext_resource type="PackedScene" uid="uid://b3qti1abse28p" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Sprite/Base/ZombieDolphinrider.tscn" id="4_uhlpn"]
+[ext_resource type="Resource" uid="uid://cmpwkc62dhvit" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/DamagePoint/Config/ZombieDolphinriderDamagePointHead.tres" id="5_e1slq"]
+[ext_resource type="Resource" uid="uid://hpapb5s2884t" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Armor/Config/ZombieDolphinriderArmorHelmet.tres" id="6_s12qd"]
+[ext_resource type="Resource" uid="uid://ryoresff6mb5" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Armor/Config/ZombieDolphinriderArmorBlackHelmet.tres" id="7_uats4"]
+[ext_resource type="Resource" uid="uid://c1ghmtt3o6mxh" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Armor/Config/ZombieDolphinriderArmorSpecialHelmet.tres" id="8_57g1i"]
+[ext_resource type="Resource" uid="uid://cwxymwrx4flcy" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Armor/Config/ZombieDolphinriderArmorCone.tres" id="9_57g1i"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Scene/TowerDefenseZombieDolphinriderStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/Dolphinrider/Scene/TowerDefenseZombieDolphinriderComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieDolphinrider" unique_id=1041736648 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_ryyua")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_a223a")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+walkSpeedScale = 1.5
+inSwimAnimeClipScale = 0.5
+useAttackDps = false
+walkAnimeClip = "DolphinWalk"
+inSwimAnimeClip = "JumpInWater"
+swimAnimeClip = "SwimWalk"
+attackAnimeClip = "DolphinAttack"
+attackWaterAnimeClip = "SwimEat"
+dieAnimeClip = "DolphinDeath"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = -10.0
+config = ExtResource("3_3q4xs")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_3q4xs"),
+"BlackHelmet": ExtResource("7_uats4"),
+"Cone": ExtResource("9_57g1i"),
+"Head": ExtResource("5_e1slq"),
+"Helmet": ExtResource("6_s12qd"),
+"SpecialHelmet": ExtResource("8_57g1i")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieDolphinrider/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDolphinrider" parent="SpriteGroup/TransformPoint" index="0" unique_id=1800874834 instance=ExtResource("4_uhlpn")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinrider" index="0"]
+drawLayerId = -2
+position = Vector2(-21.670948, -46.037994)
+rotation = -0.012609525
+scale = Vector2(0.7999319, 0.7999319)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinrider" index="1"]
+position = Vector2(21.461746, -11.214046)
+rotation = -0.01065749
+scale = Vector2(0.7999041, 0.7999041)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinrider" index="2"]
+position = Vector2(-64.16, 18)
+
+[editable path="SpriteGroup/TransformPoint/ZombieDolphinrider"]

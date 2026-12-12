@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://brpd665868u17"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_rmkvj"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_c2n56"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_xqd2d"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="9_8blu3"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="10_aepxm"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="11_cewlf"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AabbShape2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_357b0"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_aepxm"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="AabbShape2DResource_robot_upper"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("SegmentShape2D_aepxm")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -70)
+
+[sub_resource type="Resource" id="AabbShape2DResource_robot_center"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("SegmentShape2D_aepxm")
+
+[sub_resource type="Resource" id="AabbShape2DResource_robot_lower"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("SegmentShape2D_aepxm")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, 70)
+
+[sub_resource type="Resource" id="Resource_553ad"]
+script = ExtResource("script_357b0")
+projectileName = &"Melon"
+damageFlags = 10
+fireMethodFlags = 2
+
+[sub_resource type="Resource" id="Resource_rbnt0"]
+script = ExtResource("10_aepxm")
+projectileData = SubResource("Resource_553ad")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_8blu3"]
+script = ExtResource("9_8blu3")
+projectile = SubResource("Resource_rbnt0")
+useParentCollision = false
+collisionFlags = 43
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_cewlf"]
+script = ExtResource("11_cewlf")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Robot/ProjectileSlot3/Marker2D3")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Robot")
+checkShapeResources = Array[ExtResource("AabbShape2DResource")]([SubResource("AabbShape2DResource_robot_upper"), SubResource("AabbShape2DResource_robot_center"), SubResource("AabbShape2DResource_robot_lower")])
+fireEventName = "melon_fire"
+fireAnimeClipsArray = Array[String](["FireA", "FireB"])
+fireAnimeClips = "FireB"
+fireAnimeTimeScale = 6.0
+fireIntervalBase = 3.0
+fireInterval = 2.0
+fireNum = 6
+fireCheckList = Array[ExtResource("9_8blu3")]([SubResource("Resource_8blu3")])
+fireProjectileList = Array[ExtResource("11_cewlf")]([SubResource("Resource_cewlf")])
+checkHeight = false
+randomChoose = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.star.robot.scene.towerdefenseplantrobot.2"
+InstanceId = "character.fire.1"
+WireIndex = 1
+InitiallyAlive = false
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent2"])

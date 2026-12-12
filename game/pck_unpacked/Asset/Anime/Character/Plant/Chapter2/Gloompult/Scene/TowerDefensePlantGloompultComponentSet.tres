@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bpal3w84l01ir"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_gy4jr"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_y5rld"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="7_v3sl0"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_fw8qk"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_11_rf23f"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_12_ll8u3"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_13_q7any"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Fire_AabbShape2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_e2dbb"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="RectangleShape2D" id="Attack0_RectangleShape2D_e14jy"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack"]
+script = ExtResource("Fire_AabbShape2DResource")
+Geometry = SubResource("Attack0_RectangleShape2D_e14jy")
+LocalTransform = Transform2D(1, 0, 0, 1, -1.5, -0.5)
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+emptyTargetRetryInterval = 0.1
+checkShapeResources = Array[ExtResource("Fire_AabbShape2DResource")]([SubResource("Attack0_AabbShape2DResource_attack")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Gloompult")
+attackAnimeTimeScale = 0.75
+attackIntervalBase = 3.0
+attackInterval = 3.0
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter2.gloompult.scene.towerdefenseplantgloompult.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="SegmentShape2D" id="Fire_SegmentShape2D_mig1w"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="Fire_AabbShape2DResource_fire_check"]
+script = ExtResource("Fire_AabbShape2DResource")
+Geometry = SubResource("Fire_SegmentShape2D_mig1w")
+
+[sub_resource type="Resource" id="Fire_Resource_d3307"]
+script = ExtResource("Fire_script_e2dbb")
+projectileName = &"Gloom"
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Fire_Resource_q8fkf"]
+script = ExtResource("Fire_12_ll8u3")
+projectileData = SubResource("Fire_Resource_d3307")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_ihtg6"]
+script = ExtResource("Fire_11_rf23f")
+projectile = SubResource("Fire_Resource_q8fkf")
+useParentCollision = false
+collisionFlags = 43
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_iq6de"]
+script = ExtResource("Fire_13_q7any")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Gloompult/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Gloompult")
+checkShapeResources = Array[ExtResource("Fire_AabbShape2DResource")]([SubResource("Fire_AabbShape2DResource_fire_check")])
+fireAnimeTimeScale = 4.0
+fireInterval = 3.0
+fireCheckList = Array[ExtResource("Fire_11_rf23f")]([SubResource("Fire_Resource_ihtg6")])
+fireProjectileList = Array[ExtResource("Fire_13_q7any")]([SubResource("Fire_Resource_iq6de")])
+checkHeight = false
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter2.gloompult"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_gy4jr")]([SubResource("Attack0_Definition"), SubResource("FireDefinition")])

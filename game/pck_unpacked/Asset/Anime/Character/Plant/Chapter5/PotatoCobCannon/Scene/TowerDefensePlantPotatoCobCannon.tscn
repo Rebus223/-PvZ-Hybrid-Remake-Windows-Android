@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b5ogbd2rl1evo"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter5/PotatoCobCannon/Scene/TowerDefensePlantPotatoCobCannonComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ralx7"]
+[ext_resource type="Script" uid="uid://dqgfvein0bsoi" path="res://Asset/Anime/Character/Plant/Chapter5/PotatoCobCannon/Scene/TowerDefensePlantPotatoCobCannon.cs" id="2_72xxq"]
+[ext_resource type="Resource" uid="uid://ckl6add415goe" path="res://Asset/Anime/Character/Plant/Chapter5/PotatoCobCannon/Config/TowerDefensePlantPotatoCobCannon.tres" id="3_7jqx2"]
+[ext_resource type="Texture2D" uid="uid://c07s22oke4426" path="res://Asset/Texture/Character/Effect/CobCannonTarget.png" id="4_ecsyo"]
+[ext_resource type="Texture2D" uid="uid://cey3yw134v57f" path="res://Asset/Config/Projectile/PotatoCobCannonCob/PotatoCobCannonCob/PotatoCobCannonCob.png" id="5_8plcb"]
+[ext_resource type="PackedScene" uid="uid://bohqe0sll7yhn" path="res://Asset/Anime/Character/Plant/Chapter5/PotatoCobCannon/PotatoCobCannon.tscn" id="6_fklwn"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="10_kf782"]
+
+[node name="TowerDefensePlantPotatoCobCannon" unique_id=1914587403 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ralx7")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_72xxq")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+restTime = 30.0
+config = ExtResource("3_7jqx2")
+sprite = NodePath("SpriteGroup/TransformPoint/PotatoCobCannon")
+
+[node name="CobCannonTarget" type="Sprite2D" parent="." index="0" unique_id=1711920377]
+visible = false
+z_index = 2048
+position = Vector2(81, 0)
+texture = ExtResource("4_ecsyo")
+
+[node name="PumpkinCannonCob" type="Sprite2D" parent="." index="1" unique_id=1307829338]
+visible = false
+position = Vector2(-37.182377, -7.222992)
+scale = Vector2(0.646341, 0.63523674)
+texture = ExtResource("5_8plcb")
+centered = false
+
+[node name="ShadowSprite" parent="." index="2" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2.5, 44.5)
+
+[node name="PotatoCobCannon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1128723220 instance=ExtResource("6_fklwn")]
+position = Vector2(-2.5, -44.5)
+trueFrameRate = 180.0
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PotatoCobCannon" index="0" unique_id=1815139906]
+unique_name_in_owner = true
+script = ExtResource("10_kf782")
+followSlotId = 9
+Layer = 9
+drawLayerId = 9
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

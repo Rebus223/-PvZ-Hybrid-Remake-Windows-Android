@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b43yno6d2fu1m"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_154x33_At_26_n1.tres" id="1_3l3sr"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_g3mnh"]
+[ext_resource type="Script" uid="uid://b7whcgifb748v" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniFB/Scene/TowerDefenseZombieZamboniFB.cs" id="3_32tol"]
+[ext_resource type="Resource" uid="uid://dj4dcns0dukf7" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniFB/Config/TowerDefenseZombieZamboniFB.tres" id="4_ugkoc"]
+[ext_resource type="PackedScene" uid="uid://bqqu5nrwc4gf4" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniFB/ZombieZamboniFB.tscn" id="5_bb8x8"]
+[ext_resource type="PackedScene" uid="uid://c64t5qco6f0gu" path="res://Prefab/Particles/Smoke/ZamboniSmoke/ZamboniSmoke.tscn" id="6_a855k"]
+
+[ext_resource type="Resource" uid="uid://dib4a76y0gcvf" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniFB/Scene/TowerDefenseZombieZamboniFBComponentSet.tres" id="7_j0b03"]
+[ext_resource type="Resource" uid="uid://hvypbad05jta" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniFB/Scene/TowerDefenseZombieZamboniFBStateMachine.tres" id="8_fbstm"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieZamboniFB" unique_id=1120911688 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("2_g3mnh")]
+ComponentSet = ExtResource("7_j0b03")
+MainStateMachineDefinition = ExtResource("8_fbstm")
+script = ExtResource("3_32tol")
+HitBoxDefinition = ExtResource("1_3l3sr")
+walkAnimeClip = "Drive"
+swimAnimeClip = "Drive"
+attackAnimeClip = "Drive"
+dieAnimeClip = "Wheelie1"
+dieWaterAnimeClip = "Wheelie1"
+idleAnimeClip = "Drive"
+sleepAnimeClip = "Drive"
+config = ExtResource("4_ugkoc")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieZamboniFB")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieZamboniFB/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieZamboniFB" parent="SpriteGroup/TransformPoint" index="0" unique_id=2008266069 instance=ExtResource("5_bb8x8")]
+position = Vector2(16, -34)
+offset = Vector2(-7, -91)
+Animation/MediaReplace/Zombie_zamboni_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Challenge/ZamboniFB/DamagePoint/Zombie_zamboni_1.png"
+Animation/MediaReplace/Zombie_zamboniFB_2.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Challenge/ZamboniFB/DamagePoint/Zombie_zamboniFB_2.png"
+[node name="IceCapMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieZamboniFB" index="0" unique_id=1987568520]
+unique_name_in_owner = true
+position = Vector2(40, 53)
+
+[node name="ZamboniSmoke" parent="SpriteGroup/TransformPoint" index="1" unique_id=522777376 instance=ExtResource("6_a855k")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-55, -42)
+
+[node name="ShadowSprite" parent="." index="3" unique_id=1970894107]
+position = Vector2(17, 45)
+scale = Vector2(3.02326, 1.44444)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieZamboniFB"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 19
+drawLayerId = -2
+offset = Vector2(25, 22)

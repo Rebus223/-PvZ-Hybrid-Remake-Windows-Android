@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c4ktneih00rlt"]
+
+[ext_resource type="Texture2D" uid="uid://dv5x6ax2qiod0" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="Resource_a9nr5"]
+[ext_resource type="Material" uid="uid://ds3j5ye82407s" path="res://Prefab/Particles/Explosion/GargantuarAirshipExplosion/GargantuarAirshipExplosion.tres" id="Resource_f1kdc"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="Resource_6qzco"]
+[ext_resource type="Texture2D" path="res://Prefab/Particles/Explosion/GargantuarAirshipExplosion/ZombieGargantuarAirshipBreakPart.png" id="Resource_ji9oz"]
+[ext_resource type="Material" uid="uid://dxe6h0t6ppjxg" path="res://Prefab/Particles/Explosion/GargantuarAirshipExplosion/GargantuarAirshipExplosionPart.tres" id="Resource_ccll2"]
+
+[sub_resource type="CanvasItemMaterial" id="Resource_3jg1r"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[node name="GargantuarAirshipExplosion" type="GPUParticles2D"]
+emitting = false
+amount = 12
+texture = ExtResource("Resource_a9nr5")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_f1kdc")
+script = ExtResource("Resource_6qzco")
+
+[node name="GargantuarAirshipExplosionPart" type="GPUParticles2D" parent="."]
+material = SubResource("Resource_3jg1r")
+emitting = false
+amount = 16
+texture = ExtResource("Resource_ji9oz")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("Resource_ccll2")

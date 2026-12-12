@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cvtqelrmq7eng"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_csvvl"]
+[ext_resource type="Script" uid="uid://yckl5ocggqka" path="res://Asset/Anime/Character/Plant/Chapter3/Snowwood/Scene/TowerDefensePlantSnowwood.cs" id="2_p10oo"]
+[ext_resource type="Resource" uid="uid://drph1bmnpilhu" path="res://Asset/Anime/Character/Plant/Chapter3/Snowwood/Config/TowerDefensePlantSnowwood.tres" id="3_1mfki"]
+[ext_resource type="PackedScene" uid="uid://pwdnk442d1p" path="res://Asset/Anime/Character/Plant/Chapter3/Snowwood/Snowwood.tscn" id="3_4acj0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/Snowwood/Scene/TowerDefensePlantSnowwoodComponentSet.tres" id="ComponentSet"]
+
+[sub_resource type="Gradient" id="Gradient_7kd5i"]
+offsets = PackedFloat32Array(0, 0.346154, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.952991, 0.952991, 0.952991, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7kd5i"]
+gradient = SubResource("Gradient_7kd5i")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.8)
+
+[node name="TowerDefensePlantSnowwood" unique_id=1824957477 node_paths=PackedStringArray("sprite") instance=ExtResource("1_csvvl")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_p10oo")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_1mfki")
+sprite = NodePath("SpriteGroup/TransformPoint/Snowwood")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2.5, 38)
+
+[node name="Snowwood" parent="SpriteGroup/TransformPoint" index="0" unique_id=1715123898 instance=ExtResource("3_4acj0")]
+position = Vector2(-2.5, -38)
+trueFrameRate = 180.0
+
+[node name="Light" type="PointLight2D" parent="." index="7" unique_id=1306264315]
+unique_name_in_owner = true
+visible = false
+color = Color(0.545098, 1, 1, 1)
+energy = 0.35
+texture = SubResource("GradientTexture2D_7kd5i")

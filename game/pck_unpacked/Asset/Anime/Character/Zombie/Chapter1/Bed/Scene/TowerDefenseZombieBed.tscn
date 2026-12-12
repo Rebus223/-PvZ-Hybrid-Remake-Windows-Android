@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bsbisgdorksa3"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_141p25x33_At_54p375_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_2jrof"]
+[ext_resource type="Script" uid="uid://clte5wqbnjyam" path="res://Asset/Anime/Character/Zombie/Chapter1/Bed/Scene/TowerDefenseZombieBed.cs" id="2_qd3yp"]
+[ext_resource type="Resource" uid="uid://b8ufb2kf1g5e8" path="res://Asset/Anime/Character/Zombie/Chapter1/Bed/Config/TowerDefenseZombieBed.tres" id="3_cip0l"]
+[ext_resource type="PackedScene" uid="uid://dq0aaq0458aqe" path="res://Asset/Anime/Character/Zombie/Chapter1/Bed/ZombieBed.tscn" id="7_o70na"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Bed/Scene/TowerDefenseZombieBedComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieBed" unique_id=2032182751 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_2jrof")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_qd3yp")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkSpeedScale = 0.25
+walkAnimeClip = "Idle"
+attackAnimeClip = "Idle"
+config = ExtResource("3_cip0l")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBed")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBed/HeadSlot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(59.5, 37.2)
+scale = Vector2(3.33721, 1.26667)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBed" parent="SpriteGroup/TransformPoint" index="0" unique_id=884411270 instance=ExtResource("7_o70na")]
+position = Vector2(-12, -33)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieBed" index="0" unique_id=2065088629]
+position = Vector2(-44.992462, -9.199997)
+scale = Vector2(1.000412, 1.000412)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieBed"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 9
+drawLayerId = -2
+offset = Vector2(25, 23)

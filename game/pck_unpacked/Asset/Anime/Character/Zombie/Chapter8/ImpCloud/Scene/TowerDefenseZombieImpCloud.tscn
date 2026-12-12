@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://63w8n148qluh"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_3fv5l"]
+[ext_resource type="Script" uid="uid://bgxrs1l1odrj2" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/Scene/TowerDefenseZombieImpCloud.cs" id="2_tehhn"]
+[ext_resource type="Resource" uid="uid://c1it6772envfp" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/Config/TowerDefenseZombieImpCloud.tres" id="3_v32n2"]
+[ext_resource type="Resource" uid="uid://dj316atyo3qci" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/DamagePoint/Config/ZombieImpCloudDamagePointArm.tres" id="4_8p1pe"]
+[ext_resource type="Resource" uid="uid://dy4r7huc55lpn" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/DamagePoint/Config/ZombieImpCloudDamagePointHead.tres" id="8_jii5s"]
+[ext_resource type="PackedScene" uid="uid://csds4e7ibk87a" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/ZombieImpCloud.tscn" id="11_llkx7"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/Scene/TowerDefenseZombieImpCloudComponentSet.tres" id="component_set"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter8/ImpCloud/Scene/TowerDefenseZombieImpCloudStateMachine.tres" id="state_machine"]
+
+[node name="TowerDefenseZombieImpCloud" unique_id=28680171 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_3fv5l")]
+ComponentSet = ExtResource("component_set")
+script = ExtResource("2_tehhn")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+config = ExtResource("3_v32n2")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieImpCloud")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieImpCloud/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_8p1pe"),
+"Head": ExtResource("8_jii5s")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieImpCloud/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieImpCloud/HeadSlot")
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(6.000001, 42)
+scale = Vector2(1.0697676, 1.1666667)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieImpCloud" parent="SpriteGroup/TransformPoint" index="0" unique_id=697165537 instance=ExtResource("11_llkx7")]
+position = Vector2(-12, -33)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieImpCloud" index="0" unique_id=1346737099]
+drawLayerId = -2
+position = Vector2(-6.310753, -120.136986)
+rotation = 0.16031373
+scale = Vector2(0.99898285, 0.99898285)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieImpCloud" index="1" unique_id=242922573]
+position = Vector2(0.5524378, -90.06696)
+rotation = -0.40544847
+scale = Vector2(1.053945, 1.0179777)
+skew = 0.04816878
+
+
+[editable path="SpriteGroup/TransformPoint/ZombieImpCloud"]

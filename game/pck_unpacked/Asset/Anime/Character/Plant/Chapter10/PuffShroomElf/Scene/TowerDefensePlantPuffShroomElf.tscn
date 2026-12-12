@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://63db5j37npmh"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_efhx0"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_5f37b"]
+[ext_resource type="Script" uid="uid://c23n40av8rflf" path="res://Asset/Anime/Character/Plant/Chapter10/PuffShroomElf/Scene/TowerDefensePlantPuffShroomElf.cs" id="3_40icn"]
+[ext_resource type="Resource" uid="uid://cjqdojet3p647" path="res://Asset/Anime/Character/Plant/Chapter10/PuffShroomElf/Config/TowerDefensePlantPuffShroomElf.tres" id="4_gl4b7"]
+[ext_resource type="PackedScene" uid="uid://ctwpjtbuj6bga" path="res://Asset/Anime/Character/Plant/Chapter10/PuffShroomElf/PuffShroomElf.tscn" id="5_w5aw4"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_i1hh3"]
+[ext_resource type="Resource" uid="uid://bcap0xny2g35v" path="res://Asset/Anime/Character/Plant/Chapter10/PuffShroomElf/Scene/TowerDefensePlantPuffShroomElfComponentSet.tres" id="7_d7v4x"]
+
+[node name="TowerDefensePlantPuffShroomElf" unique_id=706137141 node_paths=PackedStringArray("sprite") instance=ExtResource("2_5f37b")]
+script = ExtResource("3_40icn")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "PuffShroomElfPuff"
+HitBoxDefinition = ExtResource("1_efhx0")
+ComponentSet = ExtResource("7_d7v4x")
+sleepAnimeClip = "Sleep"
+config = ExtResource("4_gl4b7")
+sprite = NodePath("SpriteGroup/TransformPoint/PuffShroomElf")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 45)
+scale = Vector2(0.5257826, 0.6400957)
+offset = Vector2(0, -18)
+
+[node name="BackEffectNode" parent="." index="1" unique_id=1929493585]
+visible = false
+
+[node name="SpriteGroup" parent="." index="2" unique_id=1006029617]
+position = Vector2(0, 3)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(0, 38.5)
+
+[node name="PuffShroomElf" parent="SpriteGroup/TransformPoint" index="0" unique_id=1767463505 instance=ExtResource("5_w5aw4")]
+position = Vector2(-4.5, -23)
+
+[node name="PuffShroomElfSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PuffShroomElf" index="0" unique_id=292214396]
+position = Vector2(9.400002, 9.512665)
+script = ExtResource("6_i1hh3")
+followSlotId = 7
+drawLayerId = 7
+useScale = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PuffShroomElf/PuffShroomElfSlot" index="0" unique_id=521617901]
+position = Vector2(3.5999985, 5.606098)

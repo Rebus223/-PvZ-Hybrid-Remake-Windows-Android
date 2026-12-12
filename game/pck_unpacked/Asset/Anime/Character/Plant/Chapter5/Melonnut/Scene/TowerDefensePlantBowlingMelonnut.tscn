@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bq68g7n10mqvw"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter5/Melonnut/Scene/TowerDefensePlantBowlingMelonnutComponentSet.tres" id="ComponentSet"]
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_8e4pd"]
+[ext_resource type="Script" uid="uid://r3ignxn3sy65" path="res://Asset/Anime/Character/Plant/Chapter5/Melonnut/Scene/TowerDefensePlantBowlingMelonnut.cs" id="2_yu3k0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_tc22a"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="4_2h730"]
+[ext_resource type="Resource" uid="uid://25sxjm5us0i4" path="res://Asset/Anime/Character/Plant/Chapter5/Melonnut/Config/TowerDefensePlantMelonnutBowling.tres" id="6_ruioo"]
+[ext_resource type="PackedScene" uid="uid://dvig8iatt0a7i" path="res://Asset/Anime/Character/Plant/Chapter5/Melonnut/Melonnut.tscn" id="7_e1t3c"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_6kwwq"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_jebor"]
+
+[sub_resource type="Resource" id="Resource_yfdda"]
+script = ExtResource("4_2h730")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[node name="TowerDefensePlantBowlingIcenut" unique_id=1545566614 node_paths=PackedStringArray("sprite") instance=ExtResource("1_8e4pd")]
+ComponentSet = ExtResource("ComponentSet")
+z_index = -15
+script = ExtResource("2_yu3k0")
+config = ExtResource("6_ruioo")
+sprite = NodePath("SpriteGroup/TransformPoint/Melonnut")
+PreviewDamagePointPersontage = 1.0
+Custom = Array[String]([])
+itemLayer = 0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(1.5, 34.5)
+
+[node name="Melonnut" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1725676624 instance=ExtResource("7_e1t3c")]
+position = Vector2(-2.5, -35.5)
+trueFrameRate = 180.0
+Animation/Clip = "Roll"
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Melonnut" index="0" unique_id=2018156071]
+script = ExtResource("8_6kwwq")
+followSlotId = 2
+useScale = false
+useSkew = false
+Layer = 2
+drawLayerId = 2
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/Melonnut/AdobeAnimateSlot" index="0" unique_id=344025444]
+position = Vector2(36.00311, 34.520767)

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dg2qcupx0sxr7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_5vf3s"]
+[ext_resource type="Script" uid="uid://bh6xecpl6pqoo" path="res://Asset/Anime/Character/Plant/Star/GiftMachine/Scene/TowerDefensePlantGiftMachine.cs" id="2_g6se3"]
+[ext_resource type="Resource" uid="uid://dtf6tep4ysw4c" path="res://Asset/Anime/Character/Plant/Star/GiftMachine/Config/TowerDefensePlantGiftMachine.tres" id="3_oyfr3"]
+[ext_resource type="PackedScene" uid="uid://cf5h0omp2ar7x" path="res://Asset/Anime/Character/Plant/Star/GiftMachine/GiftMachine.tscn" id="4_76x0l"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_lt7n3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/GiftMachine/Scene/TowerDefensePlantGiftMachineStateMachine.tres" id="state_machine"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/GiftMachine/Scene/TowerDefensePlantGiftMachineComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantMariGoldMagnet" unique_id=773252184 node_paths=PackedStringArray("sprite") instance=ExtResource("1_5vf3s")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_g6se3")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+config = ExtResource("3_oyfr3")
+sprite = NodePath("SpriteGroup/TransformPoint/MariGoldMagnet")
+PreviewDamagePointPersontage = 1.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3.5, 47)
+
+[node name="MariGoldMagnet" parent="SpriteGroup/TransformPoint" index="0" unique_id=1155473962 instance=ExtResource("4_76x0l")]
+position = Vector2(-3.5, -47)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/MariGoldMagnet" index="0" unique_id=1279487374]
+script = ExtResource("6_lt7n3")
+followSlotId = 19
+Layer = 19
+drawLayerId = 19
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/MariGoldMagnet/AdobeAnimateSlot" index="0" unique_id=755822239]
+position = Vector2(82.48799, 40.850338)

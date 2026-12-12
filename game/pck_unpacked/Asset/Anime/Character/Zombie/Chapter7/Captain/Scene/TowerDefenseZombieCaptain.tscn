@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bf2vw18d57ph5"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_xwwhr"]
+[ext_resource type="Script" uid="uid://ybffpxl5wugy" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Scene/TowerDefenseZombieCaptain.cs" id="2_qrcum"]
+[ext_resource type="Resource" uid="uid://cuhwn14rmmvnf" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Config/TowerDefenseZombieCaptain.tres" id="3_63hl0"]
+[ext_resource type="Resource" uid="uid://dyyhpaoxjgqi" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/DamagePoint/Config/ZombieCaptainDamagePointArm.tres" id="4_a115n"]
+[ext_resource type="Resource" uid="uid://bqqvel0ivmqyk" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/DamagePoint/Config/ZombieCaptainDamagePointHead.tres" id="5_c8t4j"]
+[ext_resource type="Resource" uid="uid://cqbywh2k6pev3" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Armor/Config/ZombieCaptainArmorBlackHelmet.tres" id="6_ooeqp"]
+[ext_resource type="PackedScene" uid="uid://dyjat4vqupyw6" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/ZombieCaptain.tscn" id="6_xlm6f"]
+[ext_resource type="Resource" uid="uid://bcjeah4xy3nps" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Armor/Config/ZombieCaptainArmorBucket.tres" id="7_jp2re"]
+[ext_resource type="Resource" uid="uid://cqlh24byddx2y" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Armor/Config/ZombieCaptainArmorHelmet.tres" id="8_ad4hd"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="8_jwxj1"]
+[ext_resource type="Resource" uid="uid://cm1aoyvwdfnvo" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Armor/Config/ZombieCaptainArmorSpecialHelmet.tres" id="9_tup6n"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Scene/TowerDefenseZombieCaptainStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter7/Captain/Scene/TowerDefenseZombieCaptainComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieCaptain" unique_id=1383326017 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_xwwhr")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_qrcum")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+spawnTime = 15.0
+walkSpeedScale = 2.0
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieCaptain/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+garlicReplace = "Zombie_crew_head.png"
+waterHeight = 20.0
+config = ExtResource("3_63hl0")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieCaptain")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_a115n"),
+"BlackHelmet": ExtResource("6_ooeqp"),
+"Bucket": ExtResource("7_jp2re"),
+"Head": ExtResource("5_c8t4j"),
+"Helmet": ExtResource("8_ad4hd"),
+"SpecialHelmet": ExtResource("9_tup6n")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieCaptain/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieCaptain" parent="SpriteGroup/TransformPoint" index="0" unique_id=1822556584 instance=ExtResource("6_xlm6f")]
+position = Vector2(-12, -33)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieCaptain" index="0" unique_id=1696571383]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieCaptain" index="1" unique_id=609777607]
+drawLayerId = -2
+position = Vector2(-14.7968025, -45.75387)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieCaptain" index="2" unique_id=1898284269]
+position = Vector2(8.48265, -9.009862)
+rotation = -0.13014314
+scale = Vector2(0.6999959, 0.6999959)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieCaptain" index="3" unique_id=1814973803]
+position = Vector2(-2.8690987, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=120382807 instance=ExtResource("8_jwxj1")]
+visible = false
+position = Vector2(-5, -37)
+trueFrameRate = 180.0
+
+[editable path="SpriteGroup/TransformPoint/ZombieCaptain"]

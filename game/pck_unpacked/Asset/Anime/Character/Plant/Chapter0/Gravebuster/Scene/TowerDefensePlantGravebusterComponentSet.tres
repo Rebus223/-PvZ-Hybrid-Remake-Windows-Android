@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://dvw82fny82u3b"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_1e2d0"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://6cqr7b7rr8t8" path="res://Script/Component/TowerDefense/Character/GravebusterComponent/GravebusterComponentDefinition.cs" id="3_definition"]
+[ext_resource type="Resource" uid="uid://c2lo6qp35dna7" path="res://Script/Component/TowerDefense/Character/GravebusterComponent/GravebusterComponentStateMachine.tres" id="4_state_machine"]
+
+[sub_resource type="Resource" id="GravebusterComponentDefinition"]
+script = ExtResource("3_definition")
+spritePath = NodePath("SpriteGroup/TransformPoint/GraveMine")
+landStartPositionY = -73.0
+consumeEndPositionY = -33.0
+ComponentTypeId = "GravebusterComponent"
+DefinitionId = "plant.gravebuster.gravebuster"
+InstanceId = "character.gravebuster"
+WireIndex = 0
+StateMachineDefinition = ExtResource("4_state_machine")
+LegacyNodeNames = Array[StringName]([&"GravebusterComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_1e2d0")]([SubResource("GravebusterComponentDefinition")])

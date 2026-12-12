@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d3supermapscn"]
+
+[ext_resource type="Script" uid="uid://b3t7f5je5epsh" path="res://Asset/Config/Map/Frontlawn/Scene/DayBig/TowerDefenseMapFrontlawnBig.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://d3supermapgrd" path="res://Asset/Config/Map/Frontlawn/Scene/DaySuperBig/TowerDefenseMapFrontlawnSuperBigGradient.tres" id="2_gradient"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Frontlawn/FrontlawnSuperBig.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://bbbiwhq1ib7vi" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Stripe.png" id="4_stripe"]
+[ext_resource type="Texture2D" uid="uid://j3ifp3elg8ak" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Frontlawn/FrontlawnFloor.png" id="5_floor"]
+[ext_resource type="Texture2D" uid="uid://bsr0qehg7lbyy" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Frontlawn/FrontlawnDoor.png" id="6_door"]
+
+[node name="TowerDefenseMapFrontlawnSuperBig" type="Node2D" node_paths=PackedStringArray("stripe")]
+script = ExtResource("1_map")
+stripe = NodePath("Stripe")
+canvasModulateGradient = ExtResource("2_gradient")
+enterRoomTargetY = 675.0
+
+[node name="FrontlawnSuperBig" type="Sprite2D" parent="."]
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Stripe" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(500, 76)
+scale = Vector2(2, 4.47809)
+texture = ExtResource("4_stripe")
+centered = false
+
+[node name="FrontlawnFloor" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(101, 596)
+scale = Vector2(1, 0.99857143)
+texture = ExtResource("5_floor")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="FrontlawnDoor" type="Sprite2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(101, 597)
+scale = Vector2(1, 0.99857143)
+texture = ExtResource("6_door")

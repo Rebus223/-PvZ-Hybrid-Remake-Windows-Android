@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b2ouu61coau3v"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_x0zyc"]
+[ext_resource type="Script" uid="uid://bbr8gmw3r03ij" path="res://Asset/Anime/Character/Zombie/Challenge/BalloonImp/Scene/TowerDefenseZombieBalloonImp.cs" id="2_kl46v"]
+[ext_resource type="Resource" uid="uid://dfufqthly4crp" path="res://Asset/Anime/Character/Zombie/Challenge/BalloonImp/Config/TowerDefenseZombieBalloonImp.tres" id="3_focgo"]
+[ext_resource type="PackedScene" uid="uid://c0p5apmu21bve" path="res://Asset/Anime/Character/Zombie/Challenge/BalloonImp/ZombieBalloonImp.tscn" id="4_fvylu"]
+[ext_resource type="Resource" uid="uid://ce2bevy5qqo30" path="res://Asset/Anime/Character/Zombie/Chapter1/Balloon/Scene/TowerDefenseZombieBalloonStateMachine.tres" id="5_x99hg"]
+[ext_resource type="Resource" uid="uid://bs6hhtxa6f6tq" path="res://Asset/Anime/Character/Zombie/Challenge/BalloonImp/DamagePoint/Config/ZombieBalloonImpDamagePointArm.tres" id="6_987yj"]
+[ext_resource type="Resource" uid="uid://bld325hyrbgic" path="res://Asset/Anime/Character/Zombie/Challenge/BalloonImp/DamagePoint/Config/ZombieBalloonImpDamagePointHead.tres" id="7_kyt8w"]
+[ext_resource type="PackedScene" uid="uid://cfgdfuopusvnr" path="res://Asset/Anime/Character/Zombie/Duckytube/ZombieDuckytube.tscn" id="Duckytube"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="WaterLine"]
+
+[node name="TowerDefenseZombieBalloonImp" node_paths=PackedStringArray("sprite", "headSlot", "duckytobeSprite", "waterLineSprite") instance=ExtResource("1_x0zyc")]
+script = ExtResource("2_kl46v")
+MainStateMachineDefinition = ExtResource("5_x99hg")
+config = ExtResource("3_focgo")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBalloonImp")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBalloonImp/HeadSlot")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieBalloonImp/ZombieDuckytube")
+waterLineSprite = NodePath("ZombieWaterLine")
+waterHeight = 10.0
+walkSpeedScale = 1.5
+groan = ""
+currentArmor = Array[String](["Balloon"])
+damagePart = {"Arm": ExtResource("6_987yj"), "Head": ExtResource("7_kyt8w")}
+damagePartSlot = {"Arm": NodePath("SpriteGroup/TransformPoint/ZombieBalloonImp/ArmSlot"), "Head": NodePath("SpriteGroup/TransformPoint/ZombieBalloonImp/HeadSlot")}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+scale = Vector2(0.84, 0.84)
+
+[node name="ZombieBalloonImp" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_fvylu")]
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieBalloonImp" node_paths=PackedStringArray("parentSprite") instance=ExtResource("Duckytube")]
+visible = false
+scale = Vector2(0.81227235, 0.8049965)
+offset = Vector2(-2.6482804, 40.889496)
+offsetRotate = -0.18924726
+parentSprite = NodePath("..")
+followParentSpriteLayerId = 10
+insertLayerId = 13
+
+[node name="ZombieWaterLine" parent="." instance=ExtResource("WaterLine")]
+visible = false
+position = Vector2(25.6, 16)
+
+[editable path="SpriteGroup/TransformPoint/ZombieBalloonImp"]
+

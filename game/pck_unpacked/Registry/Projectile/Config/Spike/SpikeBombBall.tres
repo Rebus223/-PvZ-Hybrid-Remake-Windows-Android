@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://b4hqadpdp8vnj"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="1_olhfr"]
+[ext_resource type="PackedScene" uid="uid://ds1s1u26jyrq4" path="res://Asset/Config/Projectile/Spike/Sprite/SpikeBombBall/SpikeBombBall.tscn" id="2_p79iy"]
+[ext_resource type="PackedScene" uid="uid://br7muxuvxx77s" path="res://Asset/Anime/Splat/Spike/SpikeSplats.tscn" id="1_qlnvz"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_evbase"]
+[ext_resource type="Script" uid="uid://bxk04fuc8cdul" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSpikeballAttach.cs" id="4_attach"]
+
+[sub_resource type="Resource" id="5_attachres"]
+script = ExtResource("4_attach")
+
+[resource]
+script = ExtResource("1_olhfr")
+name = "SpikeBombBall"
+baseDamage = 100.0
+projectileScene = ExtResource("2_p79iy")
+rotateFollowVelocity = true
+size = Vector2(26, 26)
+splatScene = ExtResource("1_qlnvz")
+hitTargetEventList = Array[ExtResource("3_evbase")]([SubResource("5_attachres")])
+hitSameCampZombie = true
+stopOnVehicle = true

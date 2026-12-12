@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bwfqhl67cgmvi"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n0p25_n25_NotMonitorable.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_d1qrq"]
+[ext_resource type="Script" uid="uid://dnksmm85kxpa4" path="res://Asset/Anime/Character/Item/Spikeball/Scene/TowerDefenseItemSpikeball.cs" id="2_a2pur"]
+[ext_resource type="Resource" uid="uid://sdgb1ptklvuu" path="res://Asset/Anime/Character/Item/Spikeball/Config/TowerDefenseItemSpikeball.tres" id="3_ot1gs"]
+[ext_resource type="PackedScene" uid="uid://db3u8t35uhx4t" path="res://Asset/Anime/Character/Item/Spikeball/Spikeball.tscn" id="4_sapeq"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/Spikeball/Scene/TowerDefenseItemSpikeballComponentSet.tres" id="AttackComponentSet"]
+
+[node name="TowerDefenseItemSpikeball" unique_id=239006865 node_paths=PackedStringArray("sprite") instance=ExtResource("1_d1qrq")]
+ComponentSet = ExtResource("AttackComponentSet")
+z_index = -8
+script = ExtResource("2_a2pur")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+attack = 20.0
+fireInterval = 1.5
+invisible = false
+config = ExtResource("3_ot1gs")
+sprite = NodePath("SpriteGroup/TransformPoint/ItemSpikeball")
+camp = 1
+damagePartClip = "particles"
+itemLayer = 8
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 30)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="ItemSpikeball" parent="SpriteGroup/TransformPoint" index="0" unique_id=757804339 instance=ExtResource("4_sapeq")]
+position = Vector2(0, -68)
+Animation/LayerVisible/AnimeClips = true
+
+[editable path="SpriteGroup/TransformPoint/ItemSpikeball"]

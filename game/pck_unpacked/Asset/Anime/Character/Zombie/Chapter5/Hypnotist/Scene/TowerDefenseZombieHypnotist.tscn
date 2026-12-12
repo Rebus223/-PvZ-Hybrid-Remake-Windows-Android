@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cv453qlm5cac1"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_56x38_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_7rqwe"]
+[ext_resource type="Script" uid="uid://c30wph1kaabx" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/Scene/TowerDefenseZombieHypnotist.cs" id="2_6j0gh"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_h4lby"]
+[ext_resource type="Resource" uid="uid://ek0wrb78rceg" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/Config/TowerDefenseZombieHypnotist.tres" id="3_ia08q"]
+[ext_resource type="Shader" uid="uid://br5iva3fmqfl1" path="res://Asset/Anime/Character/Zombie/Chapter5/Bungi/BungiCord.gdshader" id="4_84v7d"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="4_paiot"]
+[ext_resource type="Script" uid="uid://drqmuf5lddjue" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffSleep.cs" id="5_5kaop"]
+[ext_resource type="Texture2D" uid="uid://cvtmjjavvcrbc" path="res://Asset/Anime/Character/Zombie/Chapter5/Bungi/BungeeCord.png" id="5_h4lby"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="6_dgv3x"]
+[ext_resource type="PackedScene" uid="uid://dsq4y6nboo0kv" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/ZombieHypnotist.tscn" id="6_paiot"]
+[ext_resource type="Texture2D" uid="uid://eqixfgca5lof" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/HypnoTarget.png" id="8_dgv3x"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/Scene/TowerDefenseZombieHypnotistStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/Hypnotist/Scene/TowerDefenseZombieHypnotistComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_tqmuv"]
+script = ExtResource("5_5kaop")
+time = 25.0
+metadata/_custom_type_script = "uid://drqmuf5lddjue"
+
+[sub_resource type="Resource" id="Resource_fkjgd"]
+script = ExtResource("6_dgv3x")
+buffList = Array[ExtResource("4_paiot")]([SubResource("Resource_tqmuv")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_vqtda"]
+script = ExtResource("5_5kaop")
+metadata/_custom_type_script = "uid://drqmuf5lddjue"
+
+[sub_resource type="Resource" id="Resource_mo4oh"]
+script = ExtResource("6_dgv3x")
+buffList = Array[ExtResource("4_paiot")]([SubResource("Resource_vqtda")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8d07x"]
+shader = ExtResource("4_84v7d")
+shader_parameter/_length = 600.0
+
+[node name="TowerDefenseZombieHypnotist" unique_id=1189421615 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_7rqwe")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_6j0gh")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+singleEvent = Array[ExtResource("3_h4lby")]([SubResource("Resource_fkjgd")])
+rangeEvent = Array[ExtResource("3_h4lby")]([SubResource("Resource_mo4oh")])
+waterHeight = 25.0
+config = ExtResource("3_ia08q")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieHypnotist")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieHypnotist/HeadSlot")
+forceLocalRenderDuringZMotion = true
+gravityUse = false
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+
+[node name="Cord" type="Sprite2D" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=507805243]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8d07x")
+position = Vector2(-1, -322)
+scale = Vector2(1, 9)
+texture = ExtResource("5_h4lby")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieHypnotist" parent="SpriteGroup/TransformPoint" index="0" unique_id=2000719119 instance=ExtResource("6_paiot")]
+position = Vector2(-12, -51)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieHypnotist" index="0" unique_id=163155969]
+drawLayerId = -2
+position = Vector2(-0.412426, -39.61841)
+Layer = 20
+
+[node name="BungeeTarget" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=1513420334]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 15)
+texture = ExtResource("8_dgv3x")

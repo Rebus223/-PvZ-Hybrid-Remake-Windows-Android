@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://iua0gcyapaoq"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_ex0h4"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/PotatoComponent/PotatoComponentDiggerZombieDefinition.tres" id="3_potato"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_xnier"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AttackCollisionShapeScript"]
+[ext_resource type="Resource" uid="uid://ckcs8cobc6hw6" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Scene/PotatoMine/TowerDefenseZombieDiggerPotatoMineExplodeDefinition.tres" id="ExplodeDefinition"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter2.digger.scene.potatomine.towerdefensezombiediggerpotatomine.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+InitiallyAlive = false
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="AttackCollisionGeometry_0"]
+size = Vector2(70, 49.5)
+
+[sub_resource type="Resource" id="AttackCollisionShape_0"]
+script = ExtResource("AttackCollisionShapeScript")
+Geometry = SubResource("AttackCollisionGeometry_0")
+LocalTransform = Transform2D(1, 0, 0, 1, -1, 0.75)
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("AttackCollisionShapeScript")]([SubResource("AttackCollisionShape_0")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/Head")
+attackAnimeClipsArray = Array[String]([])
+attackAnimeClips = "Idle"
+attackEventName = ""
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter2.digger.scene.potatomine.towerdefensezombiediggerpotatomine.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_ex0h4")]([ExtResource("3_potato"), ExtResource("ExplodeDefinition"), SubResource("Attack0_Definition"), SubResource("Attack1_Definition")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://c6frl6iulpnsy"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_l4az3"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="2_rvux0"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_eklhp"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="4_tg2p4"]
+
+[sub_resource type="RectangleShape2D" id="Resource_keyub"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="Resource_rsk1t"]
+script = ExtResource("3_eklhp")
+Geometry = SubResource("Resource_keyub")
+
+[resource]
+script = ExtResource("2_rvux0")
+spritePath = NodePath("SpriteGroup/TransformPoint/Remower")
+explodeAnimeTimeScale = 4.0
+explodeMethod = "Line"
+explodeAudio = ""
+explodeShape = SubResource("Resource_rsk1t")
+explodeJalaOffset = Array[int]([0])
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.diamond.remower.scene.towerdefenseplantremower.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("4_tg2p4")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

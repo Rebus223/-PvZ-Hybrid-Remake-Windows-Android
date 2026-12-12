@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://bwrq5tyc61xf4"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_5ogvj"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_pi0m4"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_a4p5i"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_tgu6i"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="18_chkcf"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="19_fpscf"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="20_fpccf"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_ac544"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="Resource" id="Resource_05184"]
+script = ExtResource("script_ac544")
+projectileName = &"PowShroom"
+baseDamage = 1000.0
+collisionFlags = 63
+catapultHeight = 600.0
+
+[sub_resource type="Resource" id="Resource_fps0"]
+script = ExtResource("19_fpscf")
+projectileData = SubResource("Resource_05184")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_chk0"]
+script = ExtResource("18_chkcf")
+projectile = SubResource("Resource_fps0")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_fpc0"]
+script = ExtResource("20_fpccf")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/PowShroom/AdobeAnimateSlot/Marker2D")])
+fireCheckList = Array[ExtResource("18_chkcf")]([SubResource("Resource_chk0")])
+fireProjectileList = Array[ExtResource("20_fpccf")]([SubResource("Resource_fpc0")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter7.pow_shroom"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

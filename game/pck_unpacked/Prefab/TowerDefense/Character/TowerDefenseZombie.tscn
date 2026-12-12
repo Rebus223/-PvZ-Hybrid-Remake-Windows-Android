@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://buhu7tmsbjtc6"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n0p25_n25.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseCharacter.tscn" id="1_q35e6"]
+[ext_resource type="Script" uid="uid://c4xwr6xcvwemp" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.cs" id="2_eejkc"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="4_state_machine"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefenseZombie" unique_id=1665791292 instance=ExtResource("1_q35e6")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, -80)
+z_index = -8
+script = ExtResource("2_eejkc")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("4_state_machine")
+groan = "ZombieMordenGroans"
+walkSpeedScale = 1.0
+inSwimAnimeClipScale = 1.0
+useAttackDps = true
+walkAnimeClip = "Walk"
+inSwimAnimeClip = ""
+swimAnimeClip = "Walk"
+outSwimAnimeClip = ""
+attackAnimeClip = "Eat"
+attackWaterAnimeClip = ""
+dieAnimeClip = "Death"
+dieWaterAnimeClip = "Death"
+waterAnimeFliter = ""
+garlicFliters = Array[String](["anim_head2", "anim_tongue"])
+garlicReplace = "Zombie_head.png"
+waterHeight = 35.0
+camp = 1
+itemLayer = 7
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12, 36)
+scale = Vector2(1.2, 1.2)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 36)

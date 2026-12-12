@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://dupfcqw063faa"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_fwnep"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_embxl"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Resource_ajvcg"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Resource_0vbts"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_wkm7i"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="Resource_0dvjn"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_hajlo"]
+
+[sub_resource type="Resource" id="Resource_oh37m"]
+script = ExtResource("Resource_ajvcg")
+attackType = "Smash"
+useParentHitBox = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.challenge.dolphinriderfb.scene.towerdefensezombiedolphinriderfb.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_0vbts")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="Resource_z4nv8"]
+size = Vector2(85, 76)
+
+[sub_resource type="Resource" id="Resource_u41x1"]
+script = ExtResource("Resource_wkm7i")
+Geometry = SubResource("Resource_z4nv8")
+LocalTransform = Transform2D(1, 0, 0, 1, -18.5, -1)
+
+[sub_resource type="Resource" id="Resource_pwbgf"]
+script = ExtResource("Resource_ajvcg")
+checkShapeResources = Array[ExtResource("Resource_wkm7i")]([SubResource("Resource_u41x1")])
+checkIntreval = 0
+useCheckAreaGridColumn = true
+checkLine = true
+checkTall = true
+checkBowling = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.challenge.dolphinriderfb.scene.towerdefensezombiedolphinriderfb.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Resource_0vbts")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("Resource_hajlo")
+ParentSet = ExtResource("Resource_0dvjn")
+Components = Array[ExtResource("Resource_fwnep")]([SubResource("Resource_oh37m"), SubResource("Resource_pwbgf")])

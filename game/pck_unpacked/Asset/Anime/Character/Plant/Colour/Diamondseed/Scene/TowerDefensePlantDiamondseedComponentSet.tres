@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bngt5qrfa5rsj"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_4bhim"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="3_oltt2"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_jcmws"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="6_wstq6"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_uo3bd"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="ComponentSetScript"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_8_2kdnv"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_9_1y48b"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_10_7akke"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_bef92"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+
+[sub_resource type="Resource" id="Fire_Resource_7a02c"]
+script = ExtResource("Fire_script_bef92")
+projectileName = &"CoinDiamond"
+baseDamage = 1000.0
+collisionFlags = 11
+fireMethodFlags = 32
+catapultHeight = 400.0
+penetrateNum = 10000
+
+[sub_resource type="Resource" id="Fire_Resource_fps0"]
+script = ExtResource("Fire_9_1y48b")
+projectileData = SubResource("Fire_Resource_7a02c")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_cgaug"]
+script = ExtResource("Fire_8_2kdnv")
+projectile = SubResource("Fire_Resource_fps0")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_emuvt"]
+script = ExtResource("Fire_10_7akke")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Diamondseed/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Diamondseed")
+fireAnimeTimeScale = 3.0
+fireIntervalBase = 5.0
+fireInterval = 5.0
+fireCheckList = Array[ExtResource("Fire_8_2kdnv")]([SubResource("Fire_Resource_cgaug")])
+fireProjectileList = Array[ExtResource("Fire_10_7akke")]([SubResource("Fire_Resource_emuvt")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.colour.diamondseed"
+InstanceId = "character.fire"
+WireIndex = 0
+InitiallyAlive = false
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("ComponentSetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_4bhim")]([SubResource("FireDefinition")])

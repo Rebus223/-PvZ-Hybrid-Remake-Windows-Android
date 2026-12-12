@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cq3o02m5ds1jy"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ydwny"]
+[ext_resource type="Script" uid="uid://blcbpfiosaodt" path="res://Asset/Anime/Character/Plant/Chapter0/Marigold/Scene/TowerDefensePlantMarigold.cs" id="2_h30vb"]
+[ext_resource type="Resource" uid="uid://671fxbs5pd4" path="res://Asset/Anime/Character/Plant/Chapter0/Marigold/Config/TowerDefensePlantMarigold.tres" id="3_pu6kl"]
+[ext_resource type="PackedScene" uid="uid://caytpkriqdnt3" path="res://Asset/Anime/Character/Plant/Chapter0/Marigold/Marigold.tscn" id="4_8wf1i"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_docgy"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter0/Marigold/Scene/TowerDefensePlantMarigoldComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantMarigold" unique_id=773252184 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ydwny")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_h30vb")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 25
+produceType = "Sun"
+config = ExtResource("3_pu6kl")
+sprite = NodePath("SpriteGroup/TransformPoint/Marigold")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 38)
+
+[node name="Marigold" parent="SpriteGroup/TransformPoint" index="0" unique_id=1155473962 instance=ExtResource("4_8wf1i")]
+position = Vector2(1, -38)
+timeScale = 0.5
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Marigold" index="0" unique_id=1279487374]
+script = ExtResource("6_docgy")
+followSlotId = 10
+Layer = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Marigold/AdobeAnimateSlot" index="0" unique_id=755822239]
+position = Vector2(29.2062, 23.8581)
+
+[node name="ShadowSprite" parent="." index="3" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)

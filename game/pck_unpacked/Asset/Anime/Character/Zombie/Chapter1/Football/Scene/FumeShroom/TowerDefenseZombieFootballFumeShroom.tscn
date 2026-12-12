@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://ldah20fnc7pg"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_tyd4l"]
+[ext_resource type="Script" uid="uid://bdeetrr0dhav0" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Scene/FumeShroom/TowerDefenseZombieFootballFumeShroom.cs" id="2_haqgq"]
+[ext_resource type="Resource" uid="uid://b5rl8wvksy61j" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Config/TowerDefenseZombieFootballFumeShroom.tres" id="3_tyonn"]
+[ext_resource type="Resource" uid="uid://b8w8htp4yuf7k" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/DamagePoint/Config/ZombieFootballDamagePointArm.tres" id="4_djglg"]
+[ext_resource type="Resource" uid="uid://d0c6qmcgnjnb0" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/DamagePoint/Config/ZombieFootballDamagePointHead.tres" id="6_6axut"]
+[ext_resource type="Resource" uid="uid://dgoild34vd4mw" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Armor/Config/ZombieFootballFumeShroomArmorHelmet.tres" id="6_d07br"]
+[ext_resource type="PackedScene" uid="uid://bxg0vf8osyfib" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Sprite/FumeShroom/ZombieFootballFumeShroom.tscn" id="7_et5nb"]
+[ext_resource type="Resource" uid="uid://bb01ieo87s4co" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Armor/Config/ZombieFootballFumeShroomArmorBlackHelmet.tres" id="7_ktiwv"]
+[ext_resource type="Texture2D" uid="uid://bgqrj8e8qsgw8" path="res://Asset/Config/Projectile/Puff/Sprite/PuffShroom/ProjectilePuffShroomPuff.png" id="9_d07br"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="11_ktiwv"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="12_sssaj"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Scene/FumeShroom/TowerDefenseZombieFootballFumeShroomComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="ButterSlotScript"]
+
+[sub_resource type="Curve" id="Curve_81i8b"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.589744, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4p3xn"]
+curve = SubResource("Curve_81i8b")
+
+[sub_resource type="Curve" id="Curve_ktiwv"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 38.1566), 0.0, 0.0, 0, 0, Vector2(0.535897, 100), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rw0y7"]
+curve = SubResource("Curve_ktiwv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sssaj"]
+lifetime_randomness = 0.38
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 15.0
+flatness = 0.552
+initial_velocity_min = 240.58
+initial_velocity_max = 788.5
+gravity = Vector3(0, 0, 0)
+damping_min = 3.199
+damping_max = 36.884
+damping_curve = SubResource("CurveTexture_rw0y7")
+scale_min = 0.6
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_4p3xn")
+
+[sub_resource type="Resource" id="Resource_y2qf1"]
+script = ExtResource("12_sssaj")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[node name="TowerDefenseZombieFootballFumeShroom" unique_id=598906549 node_paths=PackedStringArray("sprite", "headSlot", "butterSlot") instance=ExtResource("1_tyd4l")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_haqgq")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+walkSpeedScale = 2.0
+swimAnimeClip = "Swim"
+dieWaterAnimeClip = "SwimDeath"
+garlicReplace = "Zombie_football_head.png"
+config = ExtResource("3_tyonn")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/HeadSlot")
+butterSlot = NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/ButterSlot")
+damagePart = {
+"Arm": ExtResource("4_djglg"),
+"BlackHelmet": ExtResource("7_ktiwv"),
+"Head": ExtResource("6_6axut"),
+"Helmet": ExtResource("6_d07br")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/HelmentSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballFumeShroom/HelmentSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieFootballFumeShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=859133807 instance=ExtResource("7_et5nb")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom" index="0" unique_id=795001496]
+
+[node name="FumeShroomHeadSlot" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom/Head" index="0" unique_id=1165499639]
+position = Vector2(-67.95973, -22.968384)
+rotation = 0.0
+scale = Vector2(0.83004594, 0.7702102)
+skew = 0.0
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom/Head/FumeShroomHeadSlot" index="0" unique_id=831794546]
+position = Vector2(94.424805, 38.017673)
+rotation = 0.0001756777
+scale = Vector2(1.269919, 1.2188776)
+skew = -0.00017559528
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom" index="1" unique_id=1859030246]
+drawLayerId = -2
+position = Vector2(-12.879877, -56.400665)
+rotation = -0.024589164
+scale = Vector2(0.7996793, 0.7996793)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom" index="2" unique_id=1454029380]
+position = Vector2(-34.185806, -17.853498)
+rotation = -0.08998307999999999
+scale = Vector2(0.7988563, 0.7988563)
+
+[node name="HelmentSlot" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom" index="3" unique_id=137893895]
+position = Vector2(-8.87006, -60.560112)
+rotation = -0.045898397
+scale = Vector2(0.79957205, 0.79957205)
+
+[node name="FireParticles" type="GPUParticles2D" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="3" unique_id=1587647636]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(-37.972244, -76.09054)
+rotation = -3.124452
+scale = Vector2(1.1482315, -1.0916929)
+skew = -0.027527094
+emitting = false
+amount = 64
+texture = ExtResource("9_d07br")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_sssaj")
+
+[node name="ButterSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieFootballFumeShroom"]
+script = ExtResource("ButterSlotScript")
+followSlotId = 17
+drawLayerId = -2
+offset = Vector2(33.84, -8.7)
+
+[editable path="SpriteGroup/TransformPoint/ZombieFootballFumeShroom"]

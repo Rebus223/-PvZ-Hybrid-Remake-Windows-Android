@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ddf1e0hmly6ql"]
+
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/Zombie/Chapter9/Magnetron/Scene/TowerDefenseZombieMagnetron.cs" id="2"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_154x33_At_26_n1.tres" id="3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter9/Magnetron/Config/TowerDefenseZombieMagnetron.tres" id="4"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Chapter9/Magnetron/ZombieMagnetron.tscn" id="5"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter9/Magnetron/Scene/TowerDefenseZombieMagnetronComponentSet.tres" id="6"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+
+[node name="TowerDefenseZombieMagnetron" node_paths=PackedStringArray("sprite", "pullOriginPath", "frontAnchorPath", "headSlot") instance=ExtResource("1")]
+ComponentSet = ExtResource("6")
+script = ExtResource("2")
+HitBoxDefinition = ExtResource("3")
+walkAnimeClip = "anim_drive"
+swimAnimeClip = "anim_drive"
+attackAnimeClip = "anim_drive"
+dieAnimeClip = "anim_wheelie"
+dieWaterAnimeClip = "anim_wheelie"
+idleAnimeClip = "anim_drive"
+sleepAnimeClip = "anim_drive"
+config = ExtResource("4")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieMagnetron")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieMagnetron/HeadSlot")
+pullOriginPath = NodePath("SpriteGroup/TransformPoint/ZombieMagnetron/PullSlot/PullOrigin")
+frontAnchorPath = NodePath("FrontAnchor")
+PreviewDamagePointPersontage = 1.0
+
+[node name="FrontAnchor" type="Marker2D" parent="."]
+position = Vector2(-30, 0)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieMagnetron" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5")]
+position = Vector2(-12, -33)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(18, 45)
+scale = Vector2(3.1, 1.45)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieMagnetron"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 25
+drawLayerId = -2
+offset = Vector2(25, 23)
+
+[editable path="SpriteGroup/TransformPoint/ZombieMagnetron"]

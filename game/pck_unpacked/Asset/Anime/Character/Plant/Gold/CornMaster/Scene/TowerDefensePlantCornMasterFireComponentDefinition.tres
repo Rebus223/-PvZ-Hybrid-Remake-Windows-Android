@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://car0un4betx3f"]
+
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="1_omxnj"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="2_znwi0"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="3_ncnh7"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="4_gsili"]
+[ext_resource type="Script" uid="uid://6pte6bht2hgs" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeight.cs" id="5_54max"]
+[ext_resource type="Script" uid="uid://bi6p43no6bcyx" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeightItem.cs" id="6_76lnp"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="7_72h5a"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="8_o38s7"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="9_2iucn"]
+
+[sub_resource type="Resource" id="Resource_wti04"]
+script = ExtResource("3_ncnh7")
+projectileName = &"MagicCorn"
+damageFlags = 2
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+overrideCatapultHeight = true
+
+[sub_resource type="Resource" id="Resource_i0i58"]
+script = ExtResource("4_gsili")
+projectileData = SubResource("Resource_wti04")
+
+[sub_resource type="Resource" id="Resource_88qvc"]
+script = ExtResource("6_76lnp")
+projectileResource = SubResource("Resource_i0i58")
+weight = 0.74
+
+[sub_resource type="Resource" id="Resource_nqeav"]
+script = ExtResource("3_ncnh7")
+projectileName = &"MagicButter"
+damageFlags = 2
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+overrideCatapultHeight = true
+
+[sub_resource type="Resource" id="Resource_cagwp"]
+script = ExtResource("4_gsili")
+projectileData = SubResource("Resource_nqeav")
+
+[sub_resource type="Resource" id="Resource_v5bgp"]
+script = ExtResource("6_76lnp")
+projectileResource = SubResource("Resource_cagwp")
+weight = 0.25
+
+[sub_resource type="Resource" id="Resource_f28j6"]
+script = ExtResource("3_ncnh7")
+projectileName = &"MagicCornCannon"
+damageFlags = 2
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+overrideCatapultHeight = true
+rotateFollowVelocity = true
+overrideRotateFollowVelocity = true
+
+[sub_resource type="Resource" id="Resource_lf7g6"]
+script = ExtResource("4_gsili")
+projectileData = SubResource("Resource_f28j6")
+
+[sub_resource type="Resource" id="Resource_7dong"]
+script = ExtResource("6_76lnp")
+projectileResource = SubResource("Resource_lf7g6")
+weight = 0.01
+
+[sub_resource type="Resource" id="Resource_9nfxg"]
+script = ExtResource("5_54max")
+projectileData = SubResource("Resource_wti04")
+projectileWeight = Array[ExtResource("6_76lnp")]([SubResource("Resource_88qvc"), SubResource("Resource_v5bgp"), SubResource("Resource_7dong")])
+
+[sub_resource type="Resource" id="Resource_jgeol"]
+script = ExtResource("7_72h5a")
+projectile = SubResource("Resource_9nfxg")
+
+[sub_resource type="Resource" id="Resource_1ntbf"]
+script = ExtResource("8_o38s7")
+offsetLine = -1
+
+[sub_resource type="Resource" id="Resource_w0zre"]
+script = ExtResource("8_o38s7")
+offsetLine = 0
+
+[sub_resource type="Resource" id="Resource_qwg9j"]
+script = ExtResource("8_o38s7")
+offsetLine = 1
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_83j7b"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="Resource_9an2z"]
+script = ExtResource("9_2iucn")
+Geometry = SubResource("SegmentShape2D_83j7b")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -70)
+
+[sub_resource type="Resource" id="Resource_53hyr"]
+script = ExtResource("9_2iucn")
+Geometry = SubResource("SegmentShape2D_83j7b")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_zmpbg"]
+script = ExtResource("9_2iucn")
+Geometry = SubResource("SegmentShape2D_83j7b")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, 70)
+
+[resource]
+script = ExtResource("1_omxnj")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/CornMaster/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/CornMaster")
+checkShapeResources = Array[ExtResource("9_2iucn")]([SubResource("Resource_9an2z"), SubResource("Resource_53hyr"), SubResource("Resource_zmpbg")])
+checkAllLine = true
+fireAnimeTimeScale = 3.0
+fireIntervalBase = 3.0
+fireInterval = 3.0
+fireCheckList = Array[ExtResource("7_72h5a")]([SubResource("Resource_jgeol")])
+fireProjectileList = Array[ExtResource("8_o38s7")]([SubResource("Resource_1ntbf"), SubResource("Resource_w0zre"), SubResource("Resource_qwg9j")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.cornmaster"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_znwi0")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+readyConfirmProjectile = false

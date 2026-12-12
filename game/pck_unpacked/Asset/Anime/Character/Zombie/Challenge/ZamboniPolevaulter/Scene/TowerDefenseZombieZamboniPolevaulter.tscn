@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d4iqwjljx36h5"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn"  id="1_4pp0y"]
+[ext_resource type="Script" uid="uid://hs8soo8dn34j" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/Scene/TowerDefenseZombieZamboniPolevaulter.cs"  id="2_c3f0l"]
+[ext_resource type="Resource" uid="uid://c2nddpnlkl2eu" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/Config/TowerDefenseZombieZamboniPolevaulter.tres"  id="3_3f1l3"]
+[ext_resource type="PackedScene" uid="uid://cdviorx7oakwd" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/ZombieZamboniPolevaulter.tscn"  id="4_nm8ef"]
+[ext_resource type="Resource" uid="uid://dxuk3kt61fe1g" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/Scene/TowerDefenseZombieZamboniPolevaulterComponentSet.tres"  id="5_q1co0"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_110x85_At_n5_n12.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="Resource" uid="uid://dulo022urc6rc" path="res://Asset/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/Scene/TowerDefenseZombieZamboniPolevaulterStateMachine.tres"  id="7_7rg6n"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+
+[node name="TowerDefenseZombieZamboniPolevaulter" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_4pp0y")]
+script = ExtResource("2_c3f0l")
+config = ExtResource("3_3f1l3")
+MainStateMachineDefinition = ExtResource("7_7rg6n")
+ComponentSet = ExtResource("5_q1co0")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieZamboniPolevaulter")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieZamboniPolevaulter/HeadSlot")
+walkAnimeClip = "Drive"
+swimAnimeClip = "Drive"
+attackAnimeClip = "Drive"
+dieAnimeClip = "Wheelie"
+dieWaterAnimeClip = "Wheelie"
+idleAnimeClip = "Drive"
+sleepAnimeClip = "Drive"
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(0, 14.5)
+
+[node name="ZombieZamboniPolevaulter" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_nm8ef")]
+position = Vector2(0, -30)
+Animation/MediaReplace/Zombie_zamboniPV_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/DamagePoint/Zombie_zamboniPV_1.png"
+Animation/MediaReplace/Zombie_zamboniPV_2.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Challenge/ZamboniPolevaulter/DamagePoint/Zombie_zamboniPV_2.png"
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(17, 45)
+scale = Vector2(3.02326, 1.44444)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieZamboniPolevaulter"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 21
+drawLayerId = -2
+offset = Vector2(25, 23)

@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3 uid="uid://ctai4lml4x0jf"]
+
+[ext_resource type="Script" uid="uid://cf3hfwbb7s15f" path="res://Prefab/GUI/LevelEditor/EventEditor/LevelEditorEventEditor.cs" id="1_b02s6"]
+[ext_resource type="PackedScene" uid="uid://bcy6nhsn5acy7" path="res://Prefab/GUI/LevelEditor/Inspector/LevelEditorInspector.tscn" id="1_lvd4f"]
+[ext_resource type="PackedScene" uid="uid://ckl0f8r55y857" path="res://Prefab/GUI/LevelEditor/EventContianer/LevelEventListContainer.tscn" id="2_hrn5w"]
+[ext_resource type="FontFile" uid="uid://coqskwlqtnypf" path="res://Asset/Font/fzkt.ttf" id="3_ru_font"]
+
+[sub_resource type="Theme" id="Theme_event_ru"]
+default_font = ExtResource("3_ru_font")
+default_font_size = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ua8vl"]
+
+[node name="LevelEditorEventEditor" type="Control"]
+theme = SubResource("Theme_event_ru")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b02s6")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ua8vl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="InitLevelEventListContainer" parent="HSplitContainer/PanelContainer/HBoxContainer" node_paths=PackedStringArray("inspector") instance=ExtResource("2_hrn5w")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_deadzone = 20
+inspector = NodePath("../LevelEditorInspector")
+
+[node name="TextLabel" parent="HSplitContainer/PanelContainer/HBoxContainer/InitLevelEventListContainer/VboxContainer/AddEventButton" index="0"]
+offset_right = 240.0
+text = "Добавить событие"
+
+[node name="VSeparator" type="VSeparator" parent="HSplitContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="ReadyLevelEventListContainer" parent="HSplitContainer/PanelContainer/HBoxContainer" node_paths=PackedStringArray("inspector") instance=ExtResource("2_hrn5w")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_deadzone = 20
+inspector = NodePath("../LevelEditorInspector")
+
+[node name="Label" parent="HSplitContainer/PanelContainer/HBoxContainer/ReadyLevelEventListContainer/VboxContainer" index="0"]
+text = "События подготовки"
+
+[node name="TextLabel" parent="HSplitContainer/PanelContainer/HBoxContainer/ReadyLevelEventListContainer/VboxContainer/AddEventButton" index="0"]
+offset_right = 241.0
+text = "Добавить событие"
+
+[node name="VSeparator2" type="VSeparator" parent="HSplitContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="StartEventListContainer" parent="HSplitContainer/PanelContainer/HBoxContainer" node_paths=PackedStringArray("inspector") instance=ExtResource("2_hrn5w")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_deadzone = 20
+inspector = NodePath("../LevelEditorInspector")
+
+[node name="Label" parent="HSplitContainer/PanelContainer/HBoxContainer/StartEventListContainer/VboxContainer" index="0"]
+text = "События начала"
+
+[node name="TextLabel" parent="HSplitContainer/PanelContainer/HBoxContainer/StartEventListContainer/VboxContainer/AddEventButton" index="0"]
+offset_right = 241.0
+text = "Добавить событие"
+
+[node name="LevelEditorInspector" parent="HSplitContainer/PanelContainer/HBoxContainer" instance=ExtResource("1_lvd4f")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 1
+
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/InitLevelEventListContainer"]
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/InitLevelEventListContainer/VboxContainer/AddEventButton"]
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/ReadyLevelEventListContainer"]
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/ReadyLevelEventListContainer/VboxContainer/AddEventButton"]
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/StartEventListContainer"]
+[editable path="HSplitContainer/PanelContainer/HBoxContainer/StartEventListContainer/VboxContainer/AddEventButton"]

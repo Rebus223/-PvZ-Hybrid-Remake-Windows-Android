@@ -1,0 +1,250 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://dwwwkdiehcime" path="res://Asset/Texture/Loading/LoadingBackground.jpg" id="1_4n37v"]
+[ext_resource type="Script" path="res://Scene/Loading/LoadingDefaultView.cs" id="1_eejks"]
+[ext_resource type="Texture2D" uid="uid://cu4ssnfbcqrcm" path="res://Asset/Texture/Loading/Logo.png" id="2_sa25e"]
+[ext_resource type="PackedScene" uid="uid://bml60wmq62jay" path="res://Prefab/GUI/Button/MainButton.tscn" id="3_a4ej1"]
+[ext_resource type="Texture2D" uid="uid://cdme6687pb8of" path="res://Asset/Texture/GUI/General/Loading/LoadBarDirt.png" id="5_k8k2m"]
+[ext_resource type="Texture2D" uid="uid://c3e4mj33q60gv" path="res://Asset/Texture/GUI/General/Loading/LoadBarGrass.png" id="6_0w6yo"]
+[ext_resource type="PackedScene" uid="uid://dayxpvpvasofr" path="res://Asset/Anime/Effect/LoadBar/LoadBarSprout.tscn" id="8_eejks"]
+[ext_resource type="Texture2D" uid="uid://cc5y8r5ycn0dh" path="res://Asset/Texture/GUI/General/Loading/SodRollCap.png" id="8_ws0km"]
+[ext_resource type="PackedScene" uid="uid://df3x3smb8umy2" path="res://Asset/Anime/Effect/LoadBar/LoadBarZombieHead.tscn" id="10_m6poe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0w6yo"]
+
+[sub_resource type="Animation" id="Animation_sa25e"]
+resource_name = "Enter"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(210, -126), Vector2(210, 44)]
+}
+
+[sub_resource type="Animation" id="Animation_a4ej1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(210, -126)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u37wy"]
+_data = {
+&"Enter": SubResource("Animation_sa25e"),
+&"RESET": SubResource("Animation_a4ej1")
+}
+
+[node name="Loading" type="Control" unique_id=45496842]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eejks")
+StatusLabelPath = NodePath("%LoadLabel")
+OnlineButtonPath = NodePath("HBoxContainer/OnlineButton")
+OfflineButtonPath = NodePath("%OfflineButton")
+
+[node name="LoadingBackground" type="TextureRect" parent="." unique_id=402030730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4n37v")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ClearCacheButton" parent="." unique_id=811409503 instance=ExtResource("3_a4ej1")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 176.0
+offset_bottom = 62.0
+text = "Clear Cache"
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1979821032]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 210.0
+offset_top = -126.0
+offset_right = -231.0
+offset_bottom = 3.0
+grow_horizontal = 2
+pivot_offset = Vector2(3.34, 0)
+texture = ExtResource("2_sa25e")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=991927024]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = 217.0
+offset_right = 148.0
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="OnlineButton" parent="HBoxContainer" unique_id=971855214 instance=ExtResource("3_a4ej1")]
+visible = false
+layout_mode = 2
+text = "Онлайн-игра"
+
+[node name="OfflineButton" parent="HBoxContainer" unique_id=969785683 instance=ExtResource("3_a4ej1")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Начать игру"
+
+[node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=188841255]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -83.0
+offset_right = 156.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 26)
+max_value = 1.0
+step = 0.0
+texture_under = ExtResource("5_k8k2m")
+texture_progress = ExtResource("6_0w6yo")
+texture_progress_offset = Vector2(-2, -18)
+
+[node name="StartButton" type="Button" parent="ProgressBar" unique_id=609206526]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.455
+anchor_top = 1.585
+anchor_right = 0.455
+anchor_bottom = 1.585
+offset_left = -142.055
+offset_top = -78.005
+offset_right = 160.945
+offset_bottom = -40.005
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.917022, 0.71834, 0.235452, 1)
+theme_override_colors/font_hover_color = Color(0.861358, 0.354674, 1.92523e-07, 1)
+theme_override_colors/font_disabled_color = Color(0.917647, 0.717647, 0.235294, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0w6yo")
+disabled = true
+text = "Загрузка..."
+flat = true
+
+[node name="LoadLabel" type="Label" parent="ProgressBar" unique_id=1347172923]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.681
+anchor_top = -0.851
+anchor_right = 0.681
+offset_left = -348.601
+offset_top = 98.103
+offset_right = 187.399
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.280086, 1, 0.254727, 1)
+theme_override_constants/outline_size = 5
+text = "1111111111"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadBarSprout" parent="ProgressBar" unique_id=1381652998 instance=ExtResource("8_eejks")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(22, -27)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false])
+
+[node name="LoadBarSprout2" parent="ProgressBar" unique_id=1714465009 instance=ExtResource("8_eejks")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(83, -26)
+scale = Vector2(-1, 1)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false])
+
+[node name="LoadBarSprout3" parent="ProgressBar" unique_id=1335245185 instance=ExtResource("8_eejks")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(146, -23)
+scale = Vector2(1.1, 1.1)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false])
+
+[node name="LoadBarSprout4" parent="ProgressBar" unique_id=9210843 instance=ExtResource("8_eejks")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(206, -24)
+scale = Vector2(-1, 1)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false])
+
+[node name="LoadBarZombieHead" parent="ProgressBar" unique_id=251034377 instance=ExtResource("10_m6poe")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(251, -24)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false])
+
+[node name="SodRollCap" type="Sprite2D" parent="ProgressBar" unique_id=2090825965]
+unique_name_in_owner = true
+position = Vector2(0, -25)
+texture = ExtResource("8_ws0km")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1446668556]
+libraries/ = SubResource("AnimationLibrary_u37wy")
+autoplay = &"Enter"

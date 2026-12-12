@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://bntk4r6hmmq66"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="1_v1lgr"]
+[ext_resource type="PackedScene" uid="uid://dg3p5megxxmbi" path="res://Registry/Projectile/Config/HypnoPult/Sprite/HypnoPultSelfAttack/ProjectileHypnoPultSelfAttack.tscn" id="2_9c7xv"]
+[ext_resource type="PackedScene" path="res://Prefab/Particles/Splats/HypnoPultSplats/HypnoPultSplats.tscn" id="3_abmmn"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_vwip5"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="5_addbuff"]
+[ext_resource type="Script" uid="uid://duy2n0ykhx2q5" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffSelfAttack.cs" id="6_selfattack"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="7_buffconfig"]
+
+[sub_resource type="Resource" id="Resource_selfattack"]
+script = ExtResource("6_selfattack")
+time = 5.0
+metadata/_custom_type_script = "uid://duy2n0ykhx2q5"
+
+[sub_resource type="Resource" id="Resource_addbuff"]
+script = ExtResource("5_addbuff")
+buffList = Array[ExtResource("7_buffconfig")]([SubResource("Resource_selfattack")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("1_v1lgr")
+name = "HypnoPultSelfAttack"
+baseDamage = 50.0
+projectileScene = ExtResource("2_9c7xv")
+splatScene = ExtResource("3_abmmn")
+rotateScale = 5.0
+hitTargetEventList = Array[ExtResource("4_vwip5")]([SubResource("Resource_addbuff")])

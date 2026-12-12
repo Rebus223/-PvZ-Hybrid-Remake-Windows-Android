@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dhg85w3f4dln"]
+
+[ext_resource type="Material" uid="uid://clyqhtufyhqxy" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionStem.tres" id="1_0myxe"]
+[ext_resource type="Material" uid="uid://c6rmqlw4mrnpb" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionBase.tres" id="1_xckby"]
+[ext_resource type="Texture2D" uid="uid://5f7ye8ar3we8" path="res://Asset/Anime/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionStem.png" id="2_3pcym"]
+[ext_resource type="Texture2D" uid="uid://cfxkbckymfpq2" path="res://Asset/Anime/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionBase.png" id="2_u413k"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="3_t2pka"]
+[ext_resource type="Material" uid="uid://bspgsggnglc0t" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionTop.tres" id="4_6yb3t"]
+[ext_resource type="Texture2D" uid="uid://b5oks6b81t45e" path="res://Asset/Anime/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionTop.png" id="7_iuya0"]
+[ext_resource type="Material" uid="uid://c5ni2a3doaf44" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosionTopBig.tres" id="8_5pmn0"]
+[ext_resource type="Texture2D" path="res://Prefab/Particles/Explosion/ScaredyDoomExplosion/DoomScaredy.png" id="9_mqkiq"]
+[ext_resource type="Script" uid="uid://bqmg0cppaywlr" path="res://Extends/Sprite2D/Sprite2DEffect.cs" id="10_73j3q"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kqsqt"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[node name="DoomShroomExplosionStem" type="GPUParticles2D"]
+emitting = false
+amount = 1
+texture = ExtResource("2_3pcym")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = ExtResource("1_0myxe")
+script = ExtResource("3_t2pka")
+
+[node name="DoomShroomExplosionBase" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_kqsqt")
+position = Vector2(0.285716, 0.714287)
+emitting = false
+amount = 1
+texture = ExtResource("2_u413k")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = ExtResource("1_xckby")
+
+[node name="DoomShroomExplosionTop" type="GPUParticles2D" parent="."]
+position = Vector2(3.66667, -167.667)
+emitting = false
+amount = 16
+texture = ExtResource("7_iuya0")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("4_6yb3t")
+
+[node name="DoomShroomExplosionTop3" type="GPUParticles2D" parent="."]
+position = Vector2(-101.333, -203.667)
+emitting = false
+texture = ExtResource("7_iuya0")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("8_5pmn0")
+
+[node name="DoomShroomExplosionTop4" type="GPUParticles2D" parent="."]
+position = Vector2(98.6667, -220.667)
+emitting = false
+texture = ExtResource("7_iuya0")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("8_5pmn0")
+
+[node name="DoomShroomExplosionTop2" type="GPUParticles2D" parent="."]
+position = Vector2(-9.33333, -258.667)
+emitting = false
+amount = 32
+texture = ExtResource("7_iuya0")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("8_5pmn0")
+
+[node name="Doom" type="Sprite2D" parent="."]
+position = Vector2(5.33333, -57.3333)
+texture = ExtResource("9_mqkiq")
+offset = Vector2(-0.580338, 1.43322)
+script = ExtResource("10_73j3q")
+shake = true

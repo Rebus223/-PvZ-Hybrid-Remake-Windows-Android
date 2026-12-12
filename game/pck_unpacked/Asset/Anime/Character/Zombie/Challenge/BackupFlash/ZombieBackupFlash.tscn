@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://drsn04qnqq6o2"]
+
+[ext_resource type="Script" uid="uid://dsllmwohf1rth" path="res://Extends/AdobeAnimateSprite/AdobeAnimateSpriteBase.cs" id="1_d0br8"]
+[ext_resource type="Resource" uid="uid://5ymp007kw8ve" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/ZombieBackupFlash.tres" id="2_54nji"]
+[ext_resource type="PackedScene" uid="uid://cfgdfuopusvnr" path="res://Asset/Anime/Character/Zombie/Duckytube/ZombieDuckytube.tscn" id="3_howz9"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="4_bekq7"]
+
+[node name="ZombieBackupFlash" type="Node2D"]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_d0br8")
+flashAnimeData = ExtResource("2_54nji")
+useMultiMesh = true
+offset = Vector2(-40, -80)
+useTween = false
+Animation/LayerVisible/_ground = false
+Animation/LayerVisible/AnimeClips = false
+Animation/Clip = "Walk"
+metadata/_custom_type_script = "uid://dsllmwohf1rth"
+
+insertLayerId = -1
+[node name="ZombieDuckytube" parent="." node_paths=PackedStringArray("parentSprite") instance=ExtResource("3_howz9")]
+insertLayerId = 12
+visible = false
+position = Vector2(-0.8001213, -91.91472)
+rotation = -0.0002067852
+scale = Vector2(1.25, 1.25)
+offset = Vector2(-15, 55)
+offsetRotate = -0.455
+parentSprite = NodePath("..")
+Layer = 12
+
+[node name="HeadSlot" type="Node2D" parent="."]
+script = ExtResource("4_bekq7")
+followSlotId = 15
+offset = Vector2(25, 30)
+Layer = 15
+drawLayerId = -2
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="ArmSlot" type="Node2D" parent="."]
+script = ExtResource("4_bekq7")
+followSlotId = 18
+offset = Vector2(10, 20)
+Layer = 18
+drawLayerId = 18
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="GroundSlot" type="Node2D" parent="."]
+script = ExtResource("4_bekq7")
+followSlotId = 0
+Layer = 0
+drawLayerId = 0
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cv5trc7c6na41"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_bwgau"]
+[ext_resource type="Script" uid="uid://qk70rpkk81y5" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Scene/DoomTanglekelp/TowerDefenseZombieSnorkleDoomTanglekelp.cs" id="2_w6gbb"]
+[ext_resource type="Resource" uid="uid://biss5y8gsya7d" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Config/TowerDefenseZombieSnorkleDoomTanglekelp.tres" id="3_0ruv1"]
+[ext_resource type="Resource" uid="uid://co537d8wk2trx" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/DamagePoint/Config/ZombieSnorkleDamagePointArm.tres" id="4_ok033"]
+[ext_resource type="Resource" uid="uid://dswwhb2lomp7n" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorBlackHelmet.tres" id="5_45ah0"]
+[ext_resource type="Resource" uid="uid://csk4e2hffpd8y" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/DamagePoint/Config/ZombieSnorkleDamagePointHead.tres" id="6_mrdb5"]
+[ext_resource type="Resource" uid="uid://dat20ya1dcy8c" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorHelmet.tres" id="7_bg3ja"]
+[ext_resource type="Resource" uid="uid://d2ou8b5l3dpji" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorSpecialHelmet.tres" id="8_mkvql"]
+[ext_resource type="PackedScene" uid="uid://w7p8u72yv1b6" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Sprite/DoomTanglekelp/ZombieSnorkleDoomTanglekelp.tscn" id="9_rkrpu"]
+[ext_resource type="PackedScene" uid="uid://dy8ohvmyh2j1k" path="res://Asset/Anime/Character/Plant/Chapter0/Tanglekelp/TanglekelpGrab.tscn" id="10_41eb6"]
+[ext_resource type="Resource" uid="uid://crocuvqf0kkmv" path="res://Asset/Anime/Character/Plant/Chapter3/DoomTanglekelp/DoomTanglekelp.tres" id="12_jceqq"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="14_ct2a2"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="15_55ug3"]
+[ext_resource type="PackedScene" uid="uid://0hfxonqijrv0" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosion.tscn" id="16_6g6fk"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Scene/DoomTanglekelp/TowerDefenseZombieSnorkleDoomTanglekelpComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_rtuxn"]
+script = ExtResource("15_55ug3")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefenseZombieSnorkleDoomTanglekelp" unique_id=351134899 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_bwgau")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_w6gbb")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkSpeedScale = 1.5
+inSwimAnimeClip = "Jump"
+swimAnimeClip = "Swim"
+attackWaterAnimeClip = "SwimEat"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = -5.0
+config = ExtResource("3_0ruv1")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_ok033"),
+"BlackHelmet": ExtResource("5_45ah0"),
+"Head": ExtResource("6_mrdb5"),
+"Helmet": ExtResource("7_bg3ja"),
+"SpecialHelmet": ExtResource("8_mkvql")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp/HeadSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieSnorkleDoomTanglekelp" parent="SpriteGroup/TransformPoint" index="0" unique_id=1355872680 instance=ExtResource("9_rkrpu")]
+position = Vector2(-12, -33)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp" index="0" unique_id=42789994]
+clip = "IdleNoWater"
+layerVisible = Array[bool]([true, false, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, true, false, true, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+followParentSpriteLayerId = 12
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp" index="1" unique_id=434785775]
+drawLayerId = -2
+position = Vector2(-17.821915, -46.58113)
+rotation = -0.23688804
+scale = Vector2(0.7969367, 0.79851365)
+skew = 0.0029883385
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieSnorkleDoomTanglekelp" index="2" unique_id=1753800985]
+position = Vector2(17.094252, -0.6703148)
+rotation = -0.3700719
+scale = Vector2(0.7979666, 0.7979666)
+
+[node name="TanglekelpGrab" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=27916467 instance=ExtResource("10_41eb6")]
+visible = false
+position = Vector2(12, 33)
+flashAnimeData = ExtResource("12_jceqq")
+trueFrameRate = 180.0
+clip = "Grab"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])

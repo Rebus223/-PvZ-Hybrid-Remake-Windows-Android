@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqeuuu3vqsldv"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_vvdmz"]
+[ext_resource type="Script" uid="uid://nqki1ch3lrw6" path="res://Asset/Anime/Character/Plant/Other/PresentPumpkin/Scene/TowerDefensePlantPresentPumpkin.cs" id="2_qpa5h"]
+[ext_resource type="Resource" uid="uid://pu8usrrps2pd" path="res://Asset/Anime/Character/Plant/Other/PresentPumpkin/Config/TowerDefensePlantPresentPumpkin.tres" id="3_smk45"]
+[ext_resource type="PackedScene" uid="uid://qry0tnddk6b2" path="res://Asset/Anime/Character/Plant/Other/PresentPumpkin/PresentPumpkin.tscn" id="4_x4ass"]
+[ext_resource type="Resource" uid="uid://bn4v70v1d5iy1" path="res://Asset/Anime/Character/Plant/Other/PresentPumpkin/Scene/TowerDefensePlantPresentPumpkinComponentSet.tres" id="5_s28dw"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_hiokv"]
+
+[node name="TowerDefensePlantPresentPumpkin" node_paths=PackedStringArray("sprite") instance=ExtResource("1_vvdmz")]
+ComponentSet = ExtResource("5_s28dw")
+z_index = -10
+script = ExtResource("2_qpa5h")
+HitBoxDefinition = ExtResource("6_hiokv")
+config = ExtResource("3_smk45")
+sprite = NodePath("SpriteGroup/TransformPoint/PresentPumpkin")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2.5, 49)
+
+[node name="PresentPumpkin" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_x4ass")]
+position = Vector2(-2.5, -76)

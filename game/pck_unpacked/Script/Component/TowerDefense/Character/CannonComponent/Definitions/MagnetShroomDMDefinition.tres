@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CannonComponentDefinition" format=3 uid="uid://brhxvyxeehnwj"]
+
+[ext_resource type="Script" uid="uid://d3fmni7lxh6ds" path="res://Script/Component/TowerDefense/Character/CannonComponent/CannonComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="2_bk348"]
+[ext_resource type="Resource" uid="uid://46ujlqoyppkf" path="res://Script/Component/TowerDefense/Character/CannonComponent/CannonComponentStateMachine.tres" id="2_state"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_k5xyy"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="3_projectile"]
+
+[sub_resource type="Resource" id="Projectile"]
+script = ExtResource("3_projectile")
+projectileName = &"DoomBall"
+baseDamage = 0.0
+damageFlags = 7
+collisionFlags = 63
+fireMethodFlags = 32
+catapultHeight = 400.0
+penetrateNum = 10000
+
+[resource]
+script = ExtResource("1_definition")
+projectileSlotPath = NodePath("SpriteGroup/TransformPoint/MagnetShroomDM/ProjectileSlot")
+projectileNodePath = NodePath("SpriteGroup/DoomBallProjectile")
+projectileData = SubResource("Projectile")
+projectileLineMarkerPath = NodePath("SpriteGroup/TransformPoint/MagnetShroomDM/AdobeAnimateSlot/Marker2D")
+spritePath = NodePath("SpriteGroup/TransformPoint/MagnetShroomDM")
+disableRestTimeout = true
+markerProjectileStraightMove = true
+fireReadyEventName = ""
+restAnimeClips = "ArmedIdle"
+fireAnimeClips = "ArmedShooting"
+fireAnimeTimeScale = 3.0
+ComponentTypeId = "CannonComponent"
+InitiallyAlive = false
+DefinitionId = "builtin.component.cannon.magnet_shroom_dm"
+InstanceId = "character.cannon"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state")
+LegacyNodeNames = Array[StringName]([&"CannonComponent"])

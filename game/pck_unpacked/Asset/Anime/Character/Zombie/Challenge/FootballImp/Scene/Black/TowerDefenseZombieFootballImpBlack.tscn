@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dkmkmqd4p06yy"]
+
+[ext_resource type="PackedScene" uid="uid://s74hf6v6x5r7" path="res://Prefab/TowerDefense/Character/TowerDefenseZombieImpBase.tscn" id="1_clcat"]
+[ext_resource type="Script" uid="uid://24okxrc2o3bu" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Scene/Black/TowerDefenseZombieFootballImpBlack.cs" id="2_kqoe2"]
+[ext_resource type="Resource" uid="uid://b0vahh30geu10" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Config/TowerDefenseZombieFootballImpBlack.tres" id="3_clcat"]
+[ext_resource type="Resource" uid="uid://dq6kv14syg3p" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/DamagePoint/Config/ZombieFootballImpDamagePointArm.tres" id="4_d8lac"]
+[ext_resource type="Resource" uid="uid://crlv02gdxiwii" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/DamagePoint/Config/ZombieFootballImpDamagePointHead.tres" id="5_6kk1i"]
+[ext_resource type="Resource" uid="uid://oa7v6ap4aj5v" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Armor/Config/ZombieFootballImpArmorBlackHelmet.tres" id="6_4ijxd"]
+[ext_resource type="Resource" uid="uid://brstjb5gvrmul" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Armor/Config/ZombieFootballImpArmorHelmet.tres" id="7_4xile"]
+[ext_resource type="PackedScene" uid="uid://bxspjti42ka84" path="res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Sprite/Black/ZombieFootballImpBlack.tscn" id="8_n1fwo"]
+[node name="TowerDefenseZombieFootballImpBlack" unique_id=200970129 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_clcat")]
+script = ExtResource("2_kqoe2")
+groan = ""
+waterHeight = 10.0
+invisible = false
+idleAnimeClip = "Walk"
+config = ExtResource("3_clcat")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack/HeadSlot")
+damagePartClip = "0"
+damagePart = {
+"Arm": ExtResource("4_d8lac"),
+"BlackHelmet": ExtResource("6_4ijxd"),
+"Head": ExtResource("5_6kk1i"),
+"Helmet": ExtResource("7_4xile")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack/HelmetSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballImpBlack/HelmetSlot")
+}
+currentArmor = Array[String](["BlackHelmet"])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 40)
+scale = Vector2(0.906977, 0.944445)
+
+[node name="ZombieFootballImpBlack" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=2048511694 instance=ExtResource("8_n1fwo")]
+unique_name_in_owner = true
+position = Vector2(-12, -36)
+clip = "Walk"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "res://Asset/AtlasSource/Armor/Texture/Character/Armor/BlackHelmet/ZombieBlackHelmet1.png", "res://Asset/Anime/Character/Zombie/Challenge/FootballGargantuar/Sprite/Black/Zombie_football_impR_arm1.png", "", "res://Asset/Anime/Character/Zombie/Challenge/FootballGargantuar/Sprite/Black/Zombie_football_impR_body1.png", "", "", "", "", "", "", "", "res://Asset/Anime/Character/Zombie/Challenge/FootballImp/Zombie_imp_redhead.png", ""])
+mediaReplaceUse = Array[bool]([false, true, true, false, true, false, false, false, false, false, false, false, true, false])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieFootballImpBlack" index="0" unique_id=1118988935]
+drawLayerId = -2
+position = Vector2(2.627966, -11.609245)
+rotation = 0.21615121
+scale = Vector2(0.99847335, 0.99847335)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieFootballImpBlack" index="1" unique_id=1612712697]
+position = Vector2(12.872008, 18.16881)
+rotation = -0.29282132
+scale = Vector2(1.0537635, 1.0178185)
+skew = 0.04820299
+
+[node name="HelmetSlot" parent="SpriteGroup/TransformPoint/ZombieFootballImpBlack" index="2" unique_id=679771215]
+position = Vector2(1.5907192, -13.656549)
+rotation = 0.19333185
+scale = Vector2(0.68981606, 0.64518607)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieFootballImpBlack" index="3" unique_id=984416916]
+position = Vector2(-85.05257, 10)
+
+[editable path="SpriteGroup/TransformPoint/ZombieFootballImpBlack"]

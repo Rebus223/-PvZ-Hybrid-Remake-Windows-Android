@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bex2dbu74eed3"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_5z3eg"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="2_5zqiw"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="3_1szf6"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_wnauv"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_k3xxc"]
+[ext_resource type="Script" uid="uid://b4x4km2q7wapr" path="res://Script/Component/TowerDefense/Character/GargantuarSmashComponent/GargantuarSmashComponentDefinition.cs" id="4_v5slm"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="5_m2mwd"]
+[ext_resource type="Script" uid="uid://ccpgsyt10e5yd" path="res://Script/Component/TowerDefense/Character/CharacterTimerComponent/CharacterTimerComponentDefinition.cs" id="6_q9ng9"]
+
+[sub_resource type="Resource" id="Resource_uwskj"]
+script = ExtResource("4_v5slm")
+ComponentTypeId = "GargantuarSmashComponent"
+DefinitionId = "builtin.component.gargantuar_airship.smash"
+InstanceId = "character.gargantuar_smash"
+
+[sub_resource type="Resource" id="Resource_bljud"]
+script = ExtResource("5_m2mwd")
+attackType = "Smash"
+useParentHitBox = true
+checkLine = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.gargantuar_airship.attack"
+InstanceId = "character.attack.0"
+WireIndex = 0
+
+[sub_resource type="Resource" id="Resource_5pmcf"]
+script = ExtResource("6_q9ng9")
+timerDictionary = {
+"Release": 8.0
+}
+ComponentTypeId = "CharacterTimerComponent"
+DefinitionId = "builtin.component.gargantuar_airship.timer"
+InstanceId = "character.timer"
+
+[resource]
+script = ExtResource("1_5z3eg")
+ParentSet = ExtResource("3_1szf6")
+Components = Array[ExtResource("2_5zqiw")]([SubResource("Resource_uwskj"), SubResource("Resource_bljud"), SubResource("Resource_5pmcf")])

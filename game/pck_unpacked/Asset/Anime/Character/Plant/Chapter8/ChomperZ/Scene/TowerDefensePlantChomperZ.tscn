@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dtmpgcr1rctl6"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_kfj4j"]
+[ext_resource type="Script" uid="uid://bvify872d0mod" path="res://Asset/Anime/Character/Plant/Chapter8/ChomperZ/Scene/TowerDefensePlantChomperZ.cs" id="2_sli6e"]
+[ext_resource type="Resource" uid="uid://cwd58absll2ak" path="res://Asset/Anime/Character/Plant/Chapter8/ChomperZ/Config/TowerDefensePlantChomperZ.tres" id="3_bqlak"]
+[ext_resource type="PackedScene" uid="uid://cqr0icfys3kvr" path="res://Asset/Anime/Character/Plant/Chapter8/ChomperZ/ChomperZ.tscn" id="4_mvdgp"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter8/ChomperZ/Scene/TowerDefensePlantChomperZComponentSet.tres" id="AttackComponentSet"]
+
+[node name="TowerDefensePlantChomperZ" unique_id=499274913 node_paths=PackedStringArray("sprite") instance=ExtResource("1_kfj4j")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_sli6e")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+chewTime = 30.0
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_bqlak")
+sprite = NodePath("SpriteGroup/TransformPoint/ChomperZ")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(4.5, 41)
+
+[node name="ChomperZ" parent="SpriteGroup/TransformPoint" index="0" unique_id=1408913735 instance=ExtResource("4_mvdgp")]
+position = Vector2(-4.5, -41)

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cob5tt8qqw5wt"]
+
+[ext_resource type="Texture2D" uid="uid://dmonwhf4bp27p" path="res://Prefab/Particles/Splats/FireMelonSplats/FireMelon_particles.png" id="1_t6e9r"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="2_2k11u"]
+
+[sub_resource type="CanvasItemMaterial" id="Resource_juw3f"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Resource_reho0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.502008, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="Resource_774jo"]
+curve = SubResource("Resource_reho0")
+
+[sub_resource type="Curve" id="Resource_bcls6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="Resource_9u2zw"]
+curve = SubResource("Resource_bcls6")
+
+[sub_resource type="ParticleProcessMaterial" id="Resource_e26mg"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 180.0
+initial_velocity_min = 148.44
+initial_velocity_max = 148.44
+gravity = Vector3(0, 490, 0)
+scale_curve = SubResource("Resource_9u2zw")
+alpha_curve = SubResource("Resource_774jo")
+anim_offset_max = 1.0
+
+[node name="FireMelonSplats" type="GPUParticles2D"]
+z_index = 1
+material = SubResource("Resource_juw3f")
+emitting = false
+amount = 12
+texture = ExtResource("1_t6e9r")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("Resource_e26mg")
+script = ExtResource("2_2k11u")

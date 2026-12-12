@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b4uow76naq8wn"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_yt40j"]
+[ext_resource type="Script" uid="uid://cxolrv6hetdq8" path="res://Asset/Anime/Character/Plant/Other/MagnetshroomS/Scene/TowerDefensePlantMagnetshroomS.cs" id="2_m82x8"]
+[ext_resource type="Resource" uid="uid://bydmjcgu0srqe" path="res://Asset/Anime/Character/Plant/Other/MagnetshroomS/Config/TowerDefensePlantMagnetshroomS.tres" id="3_u1svt"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_hcldl"]
+[ext_resource type="PackedScene" uid="uid://chjm0r7essweg" path="res://Asset/Anime/Character/Plant/Other/MagnetshroomS/MagnetshroomS.tscn" id="5_d8mcd"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_n684v"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/MagnetshroomS/Scene/TowerDefensePlantMagnetshroomSComponentSet.tres" id="7_8i8nb"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x64_At_0_0.tres" id="8_hitbox"]
+
+[node name="TowerDefensePlantMagnetshroomS" unique_id=1387353807 node_paths=PackedStringArray("sprite") instance=ExtResource("1_yt40j")]
+ComponentSet = ExtResource("7_8i8nb")
+script = ExtResource("2_m82x8")
+HitBoxDefinition = ExtResource("8_hitbox")
+drawEvent = Array[ExtResource("4_hcldl")]([])
+breakDownTime = 15.0
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_u1svt")
+sprite = NodePath("SpriteGroup/TransformPoint/MagnetshroomS")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 33.5)
+
+[node name="MagnetshroomS" parent="SpriteGroup/TransformPoint" index="0" unique_id=232626253 instance=ExtResource("5_d8mcd")]
+position = Vector2(1, -33.5)
+trueFrameRate = 180.0
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/MagnetshroomS" index="0" unique_id=254073055]
+script = ExtResource("6_n684v")
+followSlotId = 5
+offset = Vector2(65, 60)
+Layer = 5
+drawLayerId = 5
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/MagnetshroomS/AdobeAnimateSlot" index="0" unique_id=794652258]
+position = Vector2(-6.975703, -19.742924)

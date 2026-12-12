@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bmedlbkpbkj1x"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n0p25_n25_NotMonitorable.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_4cuht"]
+[ext_resource type="Script" uid="uid://2a268l3ev6f1" path="res://Asset/Anime/Character/Item/SnowBall/Scene/TowerDefenseItemSnowBall.cs" id="2_4tbxx"]
+[ext_resource type="Resource" uid="uid://c5t2lawso78x3" path="res://Asset/Anime/Character/Item/SnowBall/Config/TowerDefenseItemSnowBall.tres" id="3_yjm04"]
+[ext_resource type="PackedScene" uid="uid://dy8ewroum32lh" path="res://Asset/Anime/Character/Item/SnowBall/SnowBall.tscn" id="5_fj2f0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_xuiko"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="9_vjr4w"]
+[ext_resource type="Script" uid="uid://ce1i8olrvxerv" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHitBack.cs" id="10_xuiko"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/SnowBall/Scene/TowerDefenseItemSnowBallComponentSet.tres" id="ComponentSet"]
+
+[sub_resource type="Resource" id="Resource_xuiko"]
+script = ExtResource("9_vjr4w")
+num = 200.0
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="Resource_mwgtc"]
+script = ExtResource("10_xuiko")
+length = 0.25
+metadata/_custom_type_script = "uid://ce1i8olrvxerv"
+
+[node name="TowerDefenseItemSnowBall" unique_id=239006865 node_paths=PackedStringArray("sprite") instance=ExtResource("1_4cuht")]
+ComponentSet = ExtResource("ComponentSet")
+z_index = -11
+script = ExtResource("2_4tbxx")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+canCheckTarget = false
+config = ExtResource("3_yjm04")
+sprite = NodePath("SpriteGroup/TransformPoint/ItemSnowBall")
+itemLayer = 4
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+scale = Vector2(2, 2)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="ItemSnowBall" parent="SpriteGroup/TransformPoint" index="0" unique_id=757804339 instance=ExtResource("5_fj2f0")]
+position = Vector2(0, -68)
+
+[editable path="SpriteGroup/TransformPoint/ItemSnowBall"]

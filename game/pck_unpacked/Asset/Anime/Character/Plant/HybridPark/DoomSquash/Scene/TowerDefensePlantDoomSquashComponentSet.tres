@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://wmh4x6c4a31h"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_yrht2"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="2_lyroh"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_bueu5"]
+[ext_resource type="Resource" uid="uid://dj67go6tcprxl" path="res://Asset/Anime/Character/Plant/HybridPark/DoomSquash/Scene/TowerDefensePlantDoomSquashSquashComponentDefinition.tres" id="4_voein"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_gdi75"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="6_g0x7c"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="7_vqpxr"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="8_m3tck"]
+
+[ext_resource type="Resource" uid="uid://dchpfva5hj7iv" path="res://Asset/Anime/Character/Plant/HybridPark/DoomSquash/Scene/TowerDefensePlantDoomSquashExplodeDefinition.tres" id="9_b10i7"]
+
+[sub_resource type="RectangleShape2D" id="10_hjy6b"]
+size = Vector2(224, 34)
+
+[sub_resource type="Resource" id="11_4t6ql"]
+script = ExtResource("8_m3tck")
+Geometry = SubResource("10_hjy6b")
+
+[sub_resource type="Resource" id="12_j3klp"]
+script = ExtResource("6_g0x7c")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("8_m3tck")]([SubResource("11_4t6ql")])
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.hybridpark.doomsquash.scene.towerdefenseplantdoomsquash.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("7_vqpxr")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1_yrht2")
+ParentSet = ExtResource("3_bueu5")
+Components = Array[ExtResource("2_lyroh")]([ExtResource("4_voein"), SubResource("12_j3klp"), ExtResource("9_b10i7")])

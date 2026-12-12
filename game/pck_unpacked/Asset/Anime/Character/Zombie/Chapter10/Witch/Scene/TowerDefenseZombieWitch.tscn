@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://8a6haacxwyqs"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_mlk7s"]
+[ext_resource type="Script" uid="uid://bdpy7pxsxqbcf" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/Scene/TowerDefenseZombieWitch.cs" id="r_d317g"]
+[ext_resource type="PackedScene" uid="uid://ckw4kaxytt5uh" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/ZombieWitch.tscn" id="r_81gv9"]
+[ext_resource type="Resource" uid="uid://bpsa1xchepc55" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/Config/TowerDefenseZombieWitch.tres" id="r_k5i1e"]
+[ext_resource type="Resource" uid="uid://cxkykpqos7k01" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/Scene/TowerDefenseZombieWitchStateMachine.tres" id="r_czvaw"]
+[ext_resource type="Resource" uid="uid://c8h6xutlr03ba" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/DamagePoint/Config/ZombieWitchDamagePointArm.tres" id="r_d7bd9"]
+[ext_resource type="Resource" uid="uid://dd7crb6pn7nrl" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/DamagePoint/Config/ZombieWitchDamagePointHead.tres" id="r_6bd3b"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="r_eaadu"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="r_f9le2"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter10/Witch/Scene/TowerDefenseZombieWitchTimerComponentDefinition.tres" id="r_tim01"]
+[ext_resource type="Texture2D" uid="uid://dpfi2clualvji" path="res://Registry/Projectile/Config/WitchPoisonBottle/Sprite/WitchPoisonBottle.png" id="bottle_texture"]
+
+[sub_resource type="Resource" id="Resource_vi52x"]
+script = ExtResource("r_eaadu")
+ParentSet = ExtResource("r_f9le2")
+RemovedInstanceIds = Array[String](["character.ground_move", "zombie.swim", "character.water_interaction"])
+Components = Array[Resource]([ExtResource("r_tim01")])
+
+[node name="TowerDefenseZombieWitch" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("r_mlk7s")]
+script = ExtResource("r_d317g")
+bottleTexture = ExtResource("bottle_texture")
+config = ExtResource("r_k5i1e")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieWitch")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieWitch/HeadSlot")
+MainStateMachineDefinition = ExtResource("r_czvaw")
+ComponentSet = SubResource("Resource_vi52x")
+walkAnimeClip = "Idle"
+swimAnimeClip = "Idle"
+attackAnimeClip = "Idle"
+damagePart = {
+"Arm": ExtResource("r_d7bd9"),
+"Head": ExtResource("r_6bd3b")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieWitch/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieWitch/HeadSlot")
+}
+
+[node name="ZombieWitch" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("r_81gv9")]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieWitch"]
+followSlotId = 12
+drawLayerId = -2
+offset = Vector2(26, 28)

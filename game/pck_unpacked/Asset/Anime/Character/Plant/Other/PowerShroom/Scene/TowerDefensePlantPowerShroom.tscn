@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dkb0florchuig"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_plant"]
+[ext_resource type="Script" uid="uid://dbrj7dilbdqe7" path="res://Asset/Anime/Character/Plant/Other/PowerShroom/Scene/TowerDefensePlantPowerShroom.cs" id="2_script"]
+[ext_resource type="Resource" uid="uid://buj3t7yx8mm0t" path="res://Asset/Anime/Character/Plant/Other/PowerShroom/Config/TowerDefensePlantPowerShroom.tres" id="3_config"]
+[ext_resource type="PackedScene" uid="uid://bk38udssd5lg5" path="res://Asset/Anime/Character/Plant/Other/PowerShroom/PowerShroom.tscn" id="4_sprite"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="5_hitbox"]
+
+[node name="TowerDefensePlantPowerShroom" node_paths=PackedStringArray("sprite") instance=ExtResource("1_plant")]
+script = ExtResource("2_script")
+config = ExtResource("3_config")
+HitBoxDefinition = ExtResource("5_hitbox")
+sleepAnimeClip = "Sleep"
+sprite = NodePath("SpriteGroup/TransformPoint/PowerShroom")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 36)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-0.5, 45.5)
+scale = Vector2(0.8, 0.8)
+
+[node name="PowerShroom" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_sprite")]
+position = Vector2(0.5, -45.5)

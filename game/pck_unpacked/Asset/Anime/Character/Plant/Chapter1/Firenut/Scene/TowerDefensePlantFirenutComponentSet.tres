@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://do8d0mninq68y"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_j3ohg"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2"]
+[ext_resource type="Resource" uid="uid://bvjgd1q22ya8s" path="res://Script/Component/TowerDefense/Character/ChangeProjectile/Definitions/FireOffset3Definition.tres" id="3"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Attack0_9_hfq33"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="Attack0_17_5xwk1"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Attack_AabbShape2DResource"]
+[ext_resource type="Resource" uid="uid://ce21bwfk8x763" path="res://Asset/Anime/Character/Plant/Chapter1/Firenut/Scene/TowerDefensePlantFirenutFogAreaComponentDefinition.tres" id="FogAreaDefinition"]
+
+[sub_resource type="RectangleShape2D" id="Attack0_RectangleShape2D_gscv0"]
+size = Vector2(67, 82)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack_area"]
+script = ExtResource("Attack_AabbShape2DResource")
+Geometry = SubResource("Attack0_RectangleShape2D_gscv0")
+LocalTransform = Transform2D(1, 0, 0, 1, 1.5, -5)
+
+[sub_resource type="Resource" id="Attack0_Resource_qs60v"]
+script = ExtResource("Attack0_17_5xwk1")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Attack_AabbShape2DResource")]([SubResource("Attack0_AabbShape2DResource_attack_area")])
+eventList = Array[ExtResource("Attack0_9_hfq33")]([SubResource("Attack0_Resource_qs60v")])
+checkGrid = false
+checkLine = true
+checkGravestone = false
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter1.firenut.scene.towerdefenseplantfirenut.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1")
+ParentSet = ExtResource("2")
+Components = Array[ExtResource("1_j3ohg")]([ExtResource("3"), SubResource("Attack0_Definition"), ExtResource("FogAreaDefinition")])

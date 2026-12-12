@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dcd0usb30hq41"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_j1p2o"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_03ac7"]
+[ext_resource type="Script" uid="uid://cegq70d8gs3b6" path="res://Asset/Anime/Character/Plant/HybridPark/CoffeeKelp/Scene/TowerDefensePlantCoffeeKelp.cs" id="3_fik4t"]
+[ext_resource type="Resource" uid="uid://csa50bf34b0q8" path="res://Asset/Anime/Character/Plant/HybridPark/CoffeeKelp/Config/TowerDefensePlantCoffeeKelp.tres" id="4_vztv9"]
+[ext_resource type="PackedScene" uid="uid://dpsp5nsm4qljk" path="res://Asset/Anime/Character/Plant/HybridPark/CoffeeKelp/CoffeeKelp.tscn" id="5_hax6f"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_pg4ou"]
+[ext_resource type="Resource" uid="uid://de3dqb2t637ws" path="res://Asset/Anime/Character/Plant/HybridPark/CoffeeKelp/Scene/TowerDefensePlantCoffeeKelpComponentSet.tres" id="7_ijij9"]
+
+[node name="TowerDefensePlantCoffeeKelp" node_paths=PackedStringArray("sprite") instance=ExtResource("2_03ac7")]
+script = ExtResource("3_fik4t")
+ComponentSet = ExtResource("7_ijij9")
+showHealthOffset = Vector2(0, -30)
+z_index = -9
+HitBoxDefinition = ExtResource("1_j1p2o")
+config = ExtResource("4_vztv9")
+sprite = NodePath("SpriteGroup/TransformPoint/CoffeeKelp")
+Custom = Array[String]([])
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0"]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0"]
+position = Vector2(-7.5, -14)
+
+[node name="CoffeeKelp" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_hax6f")]
+position = Vector2(7.5, 14)
+trueFrameRate = 180.0

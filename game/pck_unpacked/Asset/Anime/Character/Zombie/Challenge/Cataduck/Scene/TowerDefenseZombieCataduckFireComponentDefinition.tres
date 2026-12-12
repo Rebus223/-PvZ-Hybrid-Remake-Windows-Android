@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://dg754uned0e4v"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Resource_nx7dp"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="Resource_qqtpo"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_lxu16"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Resource_blg64"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Resource_qqrq3"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Resource_4wbu5"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_lmqwj"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Resource_lu07j"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="Resource_pdpe6"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="Resource_2c54u"]
+
+[ext_resource type="Script" uid="uid://cn3m2plb8nqho" path="res://Registry/Behavior/Projectile/ProjectileBehaviorReFire.cs" id="Resource_cjfvk"]
+
+[sub_resource type="Resource" id="Resource_wk9pk"]
+script = ExtResource("Resource_cjfvk")
+Triggers = 6
+NextFlight = 2
+SelectTarget = 2
+SearchRadius = Vector2i(2, 2)
+MaxActivations = 1
+CatapultHeight = 120.0
+
+[sub_resource type="SegmentShape2D" id="Resource_4o0rm"]
+b = Vector2(-2000, 0)
+
+[sub_resource type="Resource" id="Resource_z1nbt"]
+script = ExtResource("Resource_lmqwj")
+Geometry = SubResource("Resource_4o0rm")
+
+[sub_resource type="Resource" id="Resource_ikpp4"]
+script = ExtResource("Resource_lu07j")
+projectileName = &"BeachBall"
+behaviors = Array[ExtResource("Resource_qqtpo")]([SubResource("Resource_wk9pk")])
+baseDamage = 75.0
+damageFlags = 2
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 200.0
+
+[sub_resource type="Resource" id="Resource_dddfr"]
+script = ExtResource("Resource_4wbu5")
+projectileData = SubResource("Resource_ikpp4")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_zkm43"]
+script = ExtResource("Resource_blg64")
+projectile = SubResource("Resource_dddfr")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_h3xen"]
+script = ExtResource("Resource_qqrq3")
+speed = -300.0
+projectileFlip = true
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("Resource_pdpe6")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ZombieCataduck/FireSlot/FireMarker")])
+checkShapeResources = Array[ExtResource("Resource_lmqwj")]([SubResource("Resource_z1nbt")])
+fireCheckList = Array[ExtResource("Resource_blg64")]([SubResource("Resource_zkm43")])
+fireProjectileList = Array[ExtResource("Resource_qqrq3")]([SubResource("Resource_h3xen")])
+checkHeight = false
+catapultFirstFar = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.zombie.challenge.cataduck.scene.towerdefensezombiecataduck"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_2c54u")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

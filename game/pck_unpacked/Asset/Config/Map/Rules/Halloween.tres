@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TowerDefenseMapRuleConfig" load_steps=6 format=3 uid="uid://c4m70558nhwis"]
+
+[ext_resource type="Script" uid="uid://cs7m3p9w5k2dh" path="res://Registry/Battle/Feature/Map/Resource/Rule/TowerDefenseMapCharacterRuleConfig.cs" id="1_character"]
+[ext_resource type="Script" uid="uid://bo4k8r2m6q9vx" path="res://Registry/Battle/Feature/Map/Resource/Rule/TowerDefenseMapPacketRuleConfig.cs" id="2_packet"]
+[ext_resource type="Script" uid="uid://d5q8v2n7m4k1c" path="res://Registry/Battle/Feature/Map/Resource/Rule/TowerDefenseMapRuleConfig.cs" id="3_rule"]
+
+[sub_resource type="Resource" id="CharacterRule_pumpkin"]
+script = ExtResource("1_character")
+plantGridType = 7
+hitpointScaleMultiplier = 2.0
+
+[sub_resource type="Resource" id="PacketRule_pumpkin"]
+script = ExtResource("2_packet")
+plantGridType = 7
+cooldownMultiplier = 0.5
+
+[resource]
+script = ExtResource("3_rule")
+id = &"Halloween"
+packetRules = Array[ExtResource("2_packet")]([SubResource("PacketRule_pumpkin")])
+characterRules = Array[ExtResource("1_character")]([SubResource("CharacterRule_pumpkin")])

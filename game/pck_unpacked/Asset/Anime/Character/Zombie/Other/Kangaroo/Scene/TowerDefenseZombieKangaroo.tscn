@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b3bidl4g8ycg3"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_59x70_At_0_0.tres" id="1_ngcxx"]
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_z5fk9"]
+[ext_resource type="Script" uid="uid://d22yv6jp8tqyu" path="res://Asset/Anime/Character/Zombie/Other/Kangaroo/Scene/TowerDefenseZombieKangaroo.cs" id="3_7e8my"]
+[ext_resource type="Resource" uid="uid://cul4w8evvywqq" path="res://Asset/Anime/Character/Zombie/Other/Kangaroo/Config/TowerDefenseZombieKangaroo.tres" id="4_pvnf3"]
+[ext_resource type="PackedScene" uid="uid://dn3wis7e6e8m2" path="res://Asset/Anime/Character/Zombie/Other/Kangaroo/ZombieKangaroo.tscn" id="5_a2h3g"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="8_kwtr1"]
+[ext_resource type="Resource" uid="uid://c7nc3hi6qbb3j" path="res://Asset/Anime/Character/Zombie/Other/Kangaroo/Scene/TowerDefenseZombieKangarooComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefenseZombieKangaroo" unique_id=1502580170 node_paths=PackedStringArray("impSpawnSlot", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("2_z5fk9")]
+script = ExtResource("3_7e8my")
+impName = "ZombieImp"
+impSpawnSlot = NodePath("SpriteGroup/TransformPoint/ZombieKangaroo/ImpSlot")
+impFireEvent = "throw"
+impFilter = "Zombie_imp_innerarm_lower&Zombie_outerarm_lower&Zombie_imp_outerarm_upper&anim_head2&anim_head1&Zombie_imp_outerleg_upper&Zombie_imp_outerleg_lower&Zombie_imp_outerleg_foot&Zombie_imp_body1&Zombie_imp_body2&Zombie_imp_innerleg_upper&Zombie_imp_innerleg_lower&Zombie_imp_innerleg_foot&Zombie_imp_innerarm_upper"
+impVerticalSpeed = -240.0
+impLandingGridMin = 1
+impLandingGridMax = 1
+impThrowEase = 1
+impThrowTransition = 4
+smashAudio = ""
+cameraShakeDuration = 2.0
+cameraShakeInterval = 0.05
+cameraShakeCount = 4
+walkAnimeClip = "Idle"
+attackAnimeClip = "Idle"
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 30.0
+HitBoxDefinition = ExtResource("1_ngcxx")
+ComponentSet = ExtResource("ComponentSet")
+config = ExtResource("4_pvnf3")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieKangaroo")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieKangaroo/HeadSlot")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+scale = Vector2(2.2, 1.5)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieKangaroo" parent="SpriteGroup/TransformPoint" index="0" unique_id=1543559932 instance=ExtResource("5_a2h3g")]
+position = Vector2(0, -33)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=930686717 instance=ExtResource("8_kwtr1")]
+visible = false
+position = Vector2(6, -48)
+scale = Vector2(1.8, 1)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieKangaroo"]
+followSlotId = 24
+drawLayerId = -2
+offset = Vector2(32, 34)

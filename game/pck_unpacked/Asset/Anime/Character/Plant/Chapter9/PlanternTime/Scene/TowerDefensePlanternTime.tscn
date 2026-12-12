@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bd244uw4v4j8s"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ld0pm"]
+[ext_resource type="Script" uid="uid://dtn3hcd88dbj5" path="res://Asset/Anime/Character/Plant/Chapter9/PlanternTime/Scene/TowerDefensePlanternTime.cs" id="2_gi7us"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="3_opnvh"]
+[ext_resource type="Resource" uid="uid://cydpiln5xlcqp" path="res://Asset/Anime/Character/Plant/Chapter9/PlanternTime/Config/TowerDefensePlantPlanternTime.tres" id="4_qjits"]
+[ext_resource type="PackedScene" uid="uid://bxgx4q67oxu8u" path="res://Asset/Anime/Character/Plant/Chapter9/PlanternTime/PlanternTime.tscn" id="5_ud5s7"]
+[ext_resource type="PackedScene" uid="uid://dsc2tkcmoc8l1" path="res://Prefab/Particles/Plant/PlanternFog/PlanternFog.tscn" id="6_uuvan"]
+[ext_resource type="Texture2D" uid="uid://d1ef1wja3qep4" path="res://Asset/Anime/Particles/Plant/PlanternFog.png" id="7_0ywvx"]
+[ext_resource type="Resource" uid="uid://hgsyb4c7p33u" path="res://Asset/Anime/Character/Plant/Chapter9/PlanternTime/Scene/TowerDefensePlanternTimeComponentSet.tres" id="8_yfxof"]
+
+[sub_resource type="Gradient" id="Gradient_7kd5i"]
+offsets = PackedFloat32Array(0, 0.346154, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.952991, 0.952991, 0.952991, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oxn47"]
+gradient = SubResource("Gradient_7kd5i")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.8)
+
+[node name="TowerDefensePlanternTime" unique_id=1993823851 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ld0pm")]
+ComponentSet = ExtResource("8_yfxof")
+script = ExtResource("2_gi7us")
+HitBoxDefinition = ExtResource("3_opnvh")
+config = ExtResource("4_qjits")
+sprite = NodePath("SpriteGroup/TransformPoint/PlanternTime")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-0.5, 44.5)
+
+[node name="PlanternTime" parent="SpriteGroup/TransformPoint" index="0" unique_id=1381487427 instance=ExtResource("5_ud5s7")]
+position = Vector2(0.5, -50.5)
+trueFrameRate = 180.0
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="PlanternFog" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=741897002 instance=ExtResource("6_uuvan")]
+unique_name_in_owner = true
+z_index = -4
+texture = ExtResource("7_0ywvx")
+
+[node name="Light" type="PointLight2D" parent="." index="5" unique_id=2039723201]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(1.35156, 1.35156)
+color = Color(0.552941, 1, 1, 1)
+energy = 0.35
+texture = SubResource("GradientTexture2D_oxn47")

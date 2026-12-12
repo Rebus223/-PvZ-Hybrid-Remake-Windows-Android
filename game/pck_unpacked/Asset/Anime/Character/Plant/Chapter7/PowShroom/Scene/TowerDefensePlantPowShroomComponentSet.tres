@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bbq631bjb7p3c"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_ifb2f"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" uid="uid://ihlktkfd35hh" path="res://Script/Component/TowerDefense/Character/CannonComponent/Definitions/PowShroomDefinition.tres" id="3_cannon"]
+[ext_resource type="Resource" uid="uid://bwrq5tyc61xf4" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/Scene/TowerDefensePlantPowShroomFireComponentDefinition.tres" id="3_fire"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/Scene/ComponentDefinition/TowerDefensePlantPowShroomMousePressComponentDefinition.tres" id="3_mouse_press"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Attack0_9_kdu1s"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="Attack0_13_nucl0"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Attack0_AabbShape2DResourceScript"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="RedHeat_BuffConfig"]
+[ext_resource type="Script" uid="uid://dp2pqwer6loc1" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffRedHeat.cs" id="RedHeat_Buff"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="RedHeat_AddBuff"]
+[ext_resource type="Script" uid="uid://c55feeuvm3ss" path="res://Resource/TowerDefense/Character/Event/Condition/TowerDefenseCharacterEventConditionRandom.cs" id="RedHeat_Random"]
+
+[sub_resource type="SegmentShape2D" id="Attack0_SegmentShape2D_o5pol"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack_check"]
+script = ExtResource("Attack0_AabbShape2DResourceScript")
+Geometry = SubResource("Attack0_SegmentShape2D_o5pol")
+
+[sub_resource type="Resource" id="Attack0_Resource_2up1c"]
+script = ExtResource("Attack0_13_nucl0")
+num = 40.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="RedHeat_Buff"]
+script = ExtResource("RedHeat_Buff")
+time = 8.0
+
+[sub_resource type="Resource" id="RedHeat_AddBuff"]
+script = ExtResource("RedHeat_AddBuff")
+buffList = Array[ExtResource("RedHeat_BuffConfig")]([SubResource("RedHeat_Buff")])
+
+[sub_resource type="Resource" id="RedHeat_Random"]
+script = ExtResource("RedHeat_Random")
+eventList = Array[ExtResource("Attack0_9_kdu1s")]([SubResource("RedHeat_AddBuff")])
+percentage = 0.05
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Attack0_AabbShape2DResourceScript")]([SubResource("Attack0_AabbShape2DResource_attack_check")])
+spritePath = NodePath("SpriteGroup/TransformPoint/PowShroom")
+attackAnimeClipsArray = Array[String](["Fire"])
+attackAnimeClips = "Fire"
+attackEventName = "fire"
+attackAnimeTimeScale = 3.0
+attackIntervalBase = 2.0
+attackInterval = 2.0
+eventList = Array[ExtResource("Attack0_9_kdu1s")]([SubResource("Attack0_Resource_2up1c"), SubResource("RedHeat_Random")])
+checkHeight = true
+damageIgnoreHeight = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter7.powshroom.scene.towerdefenseplantpowshroom.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_ifb2f")]([ExtResource("3_cannon"), ExtResource("3_mouse_press"), ExtResource("3_fire"), SubResource("Attack0_Definition")])

@@ -1,0 +1,41 @@
+[gd_scene format=4 uid="uid://ixq038qhqvtw"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_1p25.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://udsya47xq3qh" path="res://Prefab/TowerDefense/Character/TowerDefenseVase.tscn" id="1_4rc16"]
+[ext_resource type="Script" uid="uid://qxiac35848tu" path="res://Asset/Anime/Character/Vase/Zombie/Scene/TowerDefenseVaseZombie.cs" id="2_xx355"]
+[ext_resource type="PackedScene" uid="uid://djs8ytienucdy" path="res://Prefab/Particles/Vase/Zombie/VaseZombieChunks.tscn" id="3_up4w7"]
+[ext_resource type="Resource" uid="uid://dh3p7dnk4ctot" path="res://Asset/Anime/Character/Vase/Zombie/Config/TowerDefenseVaseZombie.tres" id="4_fn0d4"]
+[ext_resource type="PackedScene" uid="uid://bkqfdwsi6mufm" path="res://Asset/Anime/Character/Vase/Zombie/VaseZombie.tscn" id="5_yxwya"]
+
+[node name="TowerDefenseVaseZombie" unique_id=349900720 node_paths=PackedStringArray("backSprite", "sprite") instance=ExtResource("1_4rc16")]
+script = ExtResource("2_xx355")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+backSprite = NodePath("SpriteGroup/TransformPoint/VaseZombie/Node2D/Back")
+chunkParticles = ExtResource("3_up4w7")
+packetBank = "GeneralZombie"
+config = ExtResource("4_fn0d4")
+sprite = NodePath("SpriteGroup/TransformPoint/VaseZombie")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+scale = Vector2(1.1395348, 1.1111112)
+
+[node name="VaseZombie" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1328842641 instance=ExtResource("5_yxwya")]
+position = Vector2(0, -36)
+runtimeViewportCullingEnabled = false
+clip = "Idle"
+layerVisible = Array[bool]([true, false])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])
+
+[node name="ZombieWaterLine" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=736068738]
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[node name="Hammer" parent="." index="3" unique_id=335477754]
+clip = "OpenPot"
+layerVisible = Array[bool]([true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://cxkykpqos7k01"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="r_eqg9d"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="r_7cpzj"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="r_icrhu"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="r_gp1gf"]
+
+[sub_resource type="Resource" id="Resource_wn0ns"]
+script = ExtResource("r_7cpzj")
+StableId = "zombie.witch.throw"
+DisplayName = &"Throw"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Resource_1vmj2"]
+script = ExtResource("r_icrhu")
+StableId = "zombie.witch.to_throw"
+SourceStateId = "character.root"
+TargetStateId = "zombie.witch.throw"
+EventName = &"ToWitchThrow"
+DeclarationOrder = 7
+
+[sub_resource type="Resource" id="Resource_71caa"]
+script = ExtResource("r_7cpzj")
+StableId = "zombie.witch.swing"
+DisplayName = &"Swing"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Resource_kur33"]
+script = ExtResource("r_icrhu")
+StableId = "zombie.witch.to_swing"
+SourceStateId = "character.root"
+TargetStateId = "zombie.witch.swing"
+EventName = &"ToWitchSwing"
+DeclarationOrder = 8
+
+[resource]
+script = ExtResource("r_eqg9d")
+DefinitionId = "builtin.character.zombie.witch"
+BaseDefinition = ExtResource("r_gp1gf")
+States = Array[ExtResource("r_7cpzj")]([SubResource("Resource_wn0ns"), SubResource("Resource_71caa")])
+Transitions = Array[ExtResource("r_icrhu")]([SubResource("Resource_1vmj2"), SubResource("Resource_kur33")])

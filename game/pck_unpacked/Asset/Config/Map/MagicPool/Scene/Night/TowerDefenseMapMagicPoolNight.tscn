@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cql6xxm665aju"]
+
+[ext_resource type="Script" uid="uid://dy5xycw7rrkt2" path="res://Asset/Config/Map/MagicPool/Scene/TowerDefenseMapMagicPool.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://xsw7j44js11l" path="res://Asset/Config/Map/MagicGarden/Scene/Night/TowerDefenseMapMagicGardenNightGradient.tres" id="2_gradient"]
+[ext_resource type="Texture2D" uid="uid://dvagmun75tfcy" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolNight.jpg" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://bbbiwhq1ib7vi" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Stripe.png" id="4_stripe"]
+[ext_resource type="Texture2D" uid="uid://dxntxvpmr7unv" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolNightFloor.png" id="5_floor"]
+[ext_resource type="Texture2D" uid="uid://cbgp8au62x1l3" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolNightDoor.png" id="6_door"]
+[ext_resource type="Texture2D" uid="uid://b4cuywxoj0s82" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolNight.jpg" id="7_pool"]
+[ext_resource type="Texture2D" uid="uid://cnucg7nk5opbp" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolNightMask.png" id="8_mask"]
+[ext_resource type="Texture2D" uid="uid://brnlo6c2kroew" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolCaustics.jpg" id="9_caustics"]
+[ext_resource type="Texture2D" uid="uid://cfxpmm5gfirpi" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Backyard/PoolNoise.tres" id="10_noise"]
+[ext_resource type="Shader" uid="uid://7tw2vf1vl6gw" path="res://Asset/Shader/Map/MapMagicPool.gdshader" id="11_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
+resource_local_to_scene = true
+shader = ExtResource("11_shader")
+shader_parameter/pool_mask = ExtResource("8_mask")
+shader_parameter/refraction_map = ExtResource("10_noise")
+shader_parameter/caustic_map = ExtResource("9_caustics")
+shader_parameter/refraction_strength = 0.004
+shader_parameter/caustic_strength = 0.06
+shader_parameter/timer = 0.0
+
+[node name="TowerDefenseMapMagicPoolNight" type="Node2D" unique_id=1208040075 node_paths=PackedStringArray("foregroundTint", "foregroundDoor", "stripe")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_map")
+foregroundTint = NodePath("EnterRoomLayer/ForegroundTint")
+foregroundDoor = NodePath("EnterRoomLayer/MagicPoolDoor")
+stripe = NodePath("Stripe")
+canvasModulateGradient = ExtResource("2_gradient")
+enterRoomRevealNodeNames = "MagicPoolFloor,MagicPoolDoor"
+shaderTimeNodeNames = "Pool"
+waveSpeed = 0.20
+
+[node name="MagicPoolNight" type="Sprite2D" parent="." unique_id=1062681948]
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Pool" type="Sprite2D" parent="." unique_id=775988614]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_pool")
+position = Vector2(435, 160)
+texture = ExtResource("7_pool")
+centered = false
+
+[node name="MagicPoolFloor" type="Sprite2D" parent="." unique_id=1504771718]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 149)
+texture = ExtResource("5_floor")
+centered = false
+
+[node name="EnterRoomLayer" type="CanvasLayer" parent="." unique_id=871356548]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="ForegroundTint" type="CanvasModulate" parent="EnterRoomLayer" unique_id=1622777379]
+
+[node name="MagicPoolDoor" type="Sprite2D" parent="EnterRoomLayer" unique_id=769937510]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 74.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_door")
+centered = false
+
+[node name="Stripe" type="Sprite2D" parent="." unique_id=1415781904]
+visible = false
+position = Vector2(520, 160)
+scale = Vector2(2, 3.9840639)
+texture = ExtResource("4_stripe")
+centered = false

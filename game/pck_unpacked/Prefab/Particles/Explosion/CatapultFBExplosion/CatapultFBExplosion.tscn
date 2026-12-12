@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://o6ck56oox4m"]
+
+[ext_resource type="Texture2D" uid="uid://dv5x6ax2qiod0" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="1_3151p"]
+[ext_resource type="Material" uid="uid://baona5bam4fy6" path="res://Prefab/Particles/Explosion/CatapultFBExplosion/CatapultFBExplosion.tres" id="2_qn11q"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="3_36m6h"]
+[ext_resource type="Texture2D" uid="uid://ci8h5uwk8xu7n" path="res://Prefab/Particles/Explosion/CatapultFBExplosion/CatapultFBParts.png" id="4_ymx5g"]
+[ext_resource type="Material" uid="uid://bib313f1tx2f" path="res://Prefab/Particles/Explosion/CatapultFBExplosion/CatapultFBExplosionPart.tres" id="5_ihs3r"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pvbux"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="CanvasItemMaterial" id="ChassisFrame"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="FragmentOpacity"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.501228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="FragmentFade"]
+curve = SubResource("FragmentOpacity")
+
+[sub_resource type="ParticleProcessMaterial" id="ChassisFlight"]
+particle_flag_disable_z = true
+angle_min = -45.0
+angle_max = 45.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 500.0
+initial_velocity_max = 600.0
+angular_velocity_min = -220.0
+angular_velocity_max = 205.0
+gravity = Vector3(0, 980, 0)
+alpha_curve = SubResource("FragmentFade")
+
+[node name="CatapultFBExplosion" type="GPUParticles2D" unique_id=1103194062]
+emitting = false
+amount = 12
+texture = ExtResource("1_3151p")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("2_qn11q")
+script = ExtResource("3_36m6h")
+
+[node name="CatapultFBExplosionPart" type="GPUParticles2D" parent="." unique_id=32337934]
+material = SubResource("CanvasItemMaterial_pvbux")
+emitting = false
+amount = 7
+texture = ExtResource("4_ymx5g")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("5_ihs3r")
+
+[node name="Chassis" type="GPUParticles2D" parent="." unique_id=721967231]
+material = SubResource("ChassisFrame")
+emitting = false
+amount = 1
+texture = ExtResource("4_ymx5g")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ChassisFlight")

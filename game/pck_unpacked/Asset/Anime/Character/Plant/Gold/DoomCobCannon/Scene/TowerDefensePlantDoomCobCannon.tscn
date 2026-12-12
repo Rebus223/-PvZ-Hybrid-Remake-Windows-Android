@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://btfg0bt786f28"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_124x33_At_39_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Gold/DoomCobCannon/Scene/TowerDefensePlantDoomCobCannonComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_toeyb"]
+[ext_resource type="Script" uid="uid://dmk202fcxuxdn" path="res://Asset/Anime/Character/Plant/Gold/DoomCobCannon/Scene/TowerDefensePlantDoomCobCannon.cs" id="2_852u1"]
+[ext_resource type="Resource" uid="uid://dfk5y457lk711" path="res://Asset/Anime/Character/Plant/Gold/DoomCobCannon/Config/TowerDefensePlantDoomCobCannon.tres" id="3_06tyr"]
+[ext_resource type="Texture2D" uid="uid://c07s22oke4426" path="res://Asset/Texture/Character/Effect/CobCannonTarget.png" id="4_gupnb"]
+[ext_resource type="Texture2D" uid="uid://bmjaokl85gwsc" path="res://Asset/Config/Projectile/DoomCobCannon/DoomCobCannonCob/DoomCobCannonCob.png" id="5_klarl"]
+[ext_resource type="PackedScene" uid="uid://d4et4ix2ixw0k" path="res://Asset/Anime/Character/Plant/Gold/DoomCobCannon/DoomCobCannon.tscn" id="6_ybryj"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_f7hmq"]
+
+[node name="TowerDefensePlantDoomCobCannon" unique_id=1914587403 node_paths=PackedStringArray("sprite") instance=ExtResource("1_toeyb")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(39, 0)
+script = ExtResource("2_852u1")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+restTime = 30.0
+config = ExtResource("3_06tyr")
+sprite = NodePath("SpriteGroup/TransformPoint/DoomCobCannon")
+Custom = Array[String]([])
+
+[node name="CobCannonTarget" type="Sprite2D" parent="." index="0" unique_id=1711920377]
+visible = false
+z_index = 2048
+position = Vector2(81, 0)
+texture = ExtResource("4_gupnb")
+
+[node name="PumpkinCannonCob" type="Sprite2D" parent="." index="1" unique_id=1307829338]
+visible = false
+position = Vector2(132.5046, -58.6818)
+scale = Vector2(1.0552443, 0.93707293)
+skew = 1.2993813e-05
+texture = ExtResource("5_klarl")
+centered = false
+
+[node name="ShadowSprite" parent="." index="2" unique_id=1970894107]
+position = Vector2(36.5, 48)
+scale = Vector2(1.8488373, 1)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(43.5, 42.5)
+
+[node name="DoomCobCannon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1128723220 instance=ExtResource("6_ybryj")]
+position = Vector2(-43.5, -42.5)
+Animation/Clip = "Idle"
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/DoomCobCannon" index="0" unique_id=1815139906]
+unique_name_in_owner = true
+skew = -0.0106880665
+script = ExtResource("8_f7hmq")
+followSlotId = 18
+Layer = 18
+drawLayerId = 18
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

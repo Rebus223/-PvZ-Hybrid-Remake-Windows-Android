@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://damaeuog8b0lf"]
+
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="r_5ikh3"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="r_hk7w8"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="r_jvdvs"]
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="r_y43qk"]
+
+[sub_resource type="Resource" id="Resource_xdyni"]
+script = ExtResource("r_5ikh3")
+StableId = "zombie.evoker.cast"
+DisplayName = &"Cast"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Resource_93l51"]
+script = ExtResource("r_hk7w8")
+StableId = "zombie.evoker.to_cast"
+SourceStateId = "character.root"
+TargetStateId = "zombie.evoker.cast"
+EventName = &"ToEvokerCast"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("r_y43qk")
+DefinitionId = "builtin.character.zombie.evoker"
+BaseDefinition = ExtResource("r_jvdvs")
+States = Array[ExtResource("r_5ikh3")]([SubResource("Resource_xdyni")])
+Transitions = Array[ExtResource("r_hk7w8")]([SubResource("Resource_93l51")])

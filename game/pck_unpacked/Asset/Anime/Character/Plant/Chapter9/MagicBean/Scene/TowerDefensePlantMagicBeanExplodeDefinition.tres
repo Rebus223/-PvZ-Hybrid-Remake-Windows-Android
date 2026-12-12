@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://6rlo4lbh180v"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="2_40qe7"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/MagicBean")
+explodeAnimeClips = "Crumble"
+explodeAnimeTimeScale = 2.0
+checkIZM = false
+explodeUse = false
+explodeShape = SubResource("ExplodePreviewShape")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.chapter9.magicbean.scene.towerdefenseplantmagicbean.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

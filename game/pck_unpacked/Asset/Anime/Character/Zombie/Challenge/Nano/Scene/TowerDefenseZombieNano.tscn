@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b2stq58jkigjw"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_imsx7"]
+[ext_resource type="Script" uid="uid://dxmv6x2wf7i0g" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/Scene/TowerDefenseZombieNano.cs" id="2_jluau"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="3_jmkxy"]
+[ext_resource type="Resource" uid="uid://qajh3au5pwv7" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/Scene/TowerDefenseZombieNanoStateMachine.tres" id="4_8rdhn"]
+[ext_resource type="Resource" uid="uid://m5jqtcpgfkt4" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/Config/TowerDefenseZombieNano.tres" id="5_rjmcu"]
+[ext_resource type="Resource" uid="uid://bvi0k224dx57t" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/DamagePoint/Config/ZombieNanoDamagePointArm.tres" id="6_qqjlw"]
+[ext_resource type="Resource" uid="uid://dxk371krxvo7q" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/DamagePoint/Config/ZombieNanoDamagePointHead.tres" id="7_16gh8"]
+[ext_resource type="PackedScene" uid="uid://b2dwady7t6vc1" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/ZombieNano.tscn" id="8_altxp"]
+[ext_resource type="Resource" uid="uid://xmh1aa5sk0ea" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/Armor/Config/ZombieNanoArmorHelmetNano.tres" id="8_cayhu"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="9_pfxyd"]
+[ext_resource type="Resource" uid="uid://bvgq1ekbcxdtq" path="res://Asset/Anime/Character/Zombie/Challenge/Nano/Scene/TowerDefenseZombieNanoComponentSet.tres" id="10_6i04q"]
+
+[node name="TowerDefenseZombieNano" unique_id=1383326017 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_imsx7")]
+ComponentSet = ExtResource("10_6i04q")
+script = ExtResource("2_jluau")
+walkSpeedScale = 2.0
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieNano/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 35.0
+HitBoxDefinition = ExtResource("3_jmkxy")
+MainStateMachineDefinition = ExtResource("4_8rdhn")
+config = ExtResource("5_rjmcu")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNano")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNano/HeadSlot")
+damagePart = {
+"Arm": ExtResource("6_qqjlw"),
+"Head": ExtResource("7_16gh8"),
+"HelmetNano": ExtResource("8_cayhu")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNano/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNano/HeadSlot"),
+"HelmetNano": NodePath("SpriteGroup/TransformPoint/ZombieNano/HeadSlot")
+}
+currentArmor = Array[String](["HelmetNano"])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(10, 32)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNano" parent="SpriteGroup/TransformPoint" index="0" unique_id=1822556584 instance=ExtResource("8_altxp")]
+position = Vector2(-12, -33)
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieNano" index="0" unique_id=1696571383]
+position = Vector2(-20.031197, -49.07342)
+rotation = -0.06742353
+mediaReplaceAtlasPaths = Array[String](["", ""])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNano" index="1" unique_id=609777607]
+position = Vector2(-26.400377, -50.532066)
+rotation = -0.039801314
+scale = Vector2(0.79963857, 0.79963857)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNano" index="2" unique_id=1898284269]
+position = Vector2(24.116692, -14.205046)
+rotation = -0.06652489
+scale = Vector2(0.79975456, 0.85056674)
+skew = 0.0
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieNano" index="3" unique_id=1814973803]
+position = Vector2(-2.8690987, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=120382807 instance=ExtResource("9_pfxyd")]
+visible = false
+position = Vector2(-5, -40)
+offset = Vector2(-28, 0)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieNano"]

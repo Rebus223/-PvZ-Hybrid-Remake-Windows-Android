@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CannonComponentDefinition" format=3 uid="uid://bdsr3vgs1d7ni"]
+
+[ext_resource type="Script" uid="uid://d3fmni7lxh6ds" path="res://Script/Component/TowerDefense/Character/CannonComponent/CannonComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="2_qneum"]
+[ext_resource type="Resource" uid="uid://46ujlqoyppkf" path="res://Script/Component/TowerDefense/Character/CannonComponent/CannonComponentStateMachine.tres" id="2_state"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_new7r"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="3_projectile"]
+
+[sub_resource type="Resource" id="Projectile"]
+script = ExtResource("3_projectile")
+projectileName = &"PotatoCobCannonCob"
+baseDamage = 0.0
+damageFlags = 2
+collisionFlags = 31
+
+[resource]
+script = ExtResource("1_definition")
+projectileSlotPath = NodePath("SpriteGroup/TransformPoint/PotatoCobCannon/ProjectileSlot")
+projectileNodePath = NodePath("PumpkinCannonCob")
+projectileData = SubResource("Projectile")
+spritePath = NodePath("SpriteGroup/TransformPoint/PotatoCobCannon")
+ComponentTypeId = "CannonComponent"
+DefinitionId = "builtin.component.cannon.potato_cob"
+InstanceId = "character.cannon"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state")
+LegacyNodeNames = Array[StringName]([&"CannonComponent"])

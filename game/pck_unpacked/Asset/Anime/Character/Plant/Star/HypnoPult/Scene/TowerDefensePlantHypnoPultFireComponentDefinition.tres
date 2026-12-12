@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://b68nffqe8eqrw"]
+
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_3tafo"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="11_drrrj"]
+[ext_resource type="Script" uid="uid://bi6p43no6bcyx" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeightItem.cs" id="12_0b173"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="13_5er4x"]
+[ext_resource type="Script" uid="uid://6pte6bht2hgs" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeight.cs" id="14_1dl5s"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="15_bhan8"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AabbShape2DResource"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_yz820"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="AabbShape2DResource_fire_o3wux"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("SegmentShape2D_yz820")
+
+[sub_resource type="Resource" id="Resource_7wgtn"]
+script = ExtResource("11_drrrj")
+projectileName = &"HypnoPultMushroom"
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_bfib3"]
+script = ExtResource("11_drrrj")
+projectileName = &"HypnoPultMushroom"
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_11uau"]
+script = ExtResource("13_5er4x")
+projectileData = SubResource("Resource_bfib3")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_jpuxi"]
+script = ExtResource("12_0b173")
+projectileResource = SubResource("Resource_11uau")
+weight = 0.60
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Resource_vusvq"]
+script = ExtResource("11_drrrj")
+projectileName = &"HypnoPultHypnosis"
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_x64da"]
+script = ExtResource("13_5er4x")
+projectileData = SubResource("Resource_vusvq")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_4dx5k"]
+script = ExtResource("12_0b173")
+projectileResource = SubResource("Resource_x64da")
+weight = 0.30
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Resource_cwzn8"]
+script = ExtResource("11_drrrj")
+projectileName = &"HypnoPultSelfAttack"
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+metadata/_custom_type_script = "uid://cw4vt8l6l82xs"
+
+[sub_resource type="Resource" id="Resource_8riq5"]
+script = ExtResource("13_5er4x")
+projectileData = SubResource("Resource_cwzn8")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_5pg0l"]
+script = ExtResource("12_0b173")
+projectileResource = SubResource("Resource_8riq5")
+weight = 0.10
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Resource_kpxsv"]
+script = ExtResource("14_1dl5s")
+projectileData = SubResource("Resource_7wgtn")
+projectileWeight = Array[ExtResource("12_0b173")]([SubResource("Resource_jpuxi"), SubResource("Resource_4dx5k"), SubResource("Resource_5pg0l")])
+metadata/_custom_type_script = "uid://6pte6bht2hgs"
+
+[sub_resource type="Resource" id="Resource_nle49"]
+script = ExtResource("8_3tafo")
+projectile = SubResource("Resource_kpxsv")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_c8jar"]
+script = ExtResource("15_bhan8")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/HypnoPult/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/HypnoPult")
+checkShapeResources = Array[ExtResource("AabbShape2DResource")]([SubResource("AabbShape2DResource_fire_o3wux")])
+fireAnimeTimeScale = 2.0
+fireIntervalBase = 2.0
+fireInterval = 2.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("8_3tafo")]([SubResource("Resource_nle49")])
+fireProjectileList = Array[ExtResource("15_bhan8")]([SubResource("Resource_c8jar")])
+readyConfirmProjectile = true
+checkHeight = false
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.star.hypno_pult"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cn24glak1idwl"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_amlrn"]
+[ext_resource type="Script" uid="uid://cowl2uddbm0fi" path="res://Asset/Anime/Character/Plant/Star/HypnoPult/Scene/TowerDefensePlantHypnoPult.cs" id="2_x0pvv"]
+[ext_resource type="Resource" uid="uid://k7d53ocascwm" path="res://Asset/Anime/Character/Plant/Star/HypnoPult/Config/TowerDefensePlantHypnoPult.tres" id="3_h63b5"]
+[ext_resource type="PackedScene" uid="uid://x86twbkk3b1m" path="res://Asset/Anime/Character/Plant/Star/HypnoPult/HypnoPult.tscn" id="4_3rol8"]
+[ext_resource type="Resource" uid="uid://cx8b7gphwqi2o" path="res://Asset/Anime/Character/Plant/Star/HypnoPult/Scene/TowerDefensePlantHypnoPultComponentSet.tres" id="5_s7nle"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_v164n"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_slot"]
+
+[node name="TowerDefensePlantHypnoPult" node_paths=PackedStringArray("sprite") instance=ExtResource("1_amlrn")]
+ComponentSet = ExtResource("5_s7nle")
+script = ExtResource("2_x0pvv")
+HitBoxDefinition = ExtResource("6_v164n")
+config = ExtResource("3_h63b5")
+sprite = NodePath("SpriteGroup/TransformPoint/HypnoPult")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-19, 38)
+
+[node name="HypnoPult" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_3rol8")]
+position = Vector2(4, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/HypnoPult" index="0"]
+script = ExtResource("7_slot")
+followSlotId = 1
+Layer = 1
+drawLayerId = 1
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/HypnoPult/AdobeAnimateSlot" index="0"]
+position = Vector2(17.5, 17)

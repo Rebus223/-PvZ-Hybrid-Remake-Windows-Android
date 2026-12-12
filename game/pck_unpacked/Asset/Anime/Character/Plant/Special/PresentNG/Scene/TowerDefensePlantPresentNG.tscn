@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bibdwvmxsf2ww"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_odzyp"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_375a2"]
+[ext_resource type="Script" uid="uid://d3y0d5agttajg" path="res://Asset/Anime/Character/Plant/Special/PresentNG/Scene/TowerDefensePlantPresentNG.cs" id="3_3tjuq"]
+[ext_resource type="Resource" uid="uid://n56chhegk7s6" path="res://Asset/Anime/Character/Plant/Special/PresentNG/Config/TowerDefensePlantPresentNG.tres" id="4_mgx6i"]
+[ext_resource type="PackedScene" uid="uid://c1bysnp41jt8s" path="res://Asset/Anime/Character/Plant/Special/PresentNG/PresentNG.tscn" id="5_jlzca"]
+[ext_resource type="Resource" uid="uid://ku1rujtoikrc" path="res://Asset/Anime/Character/Plant/Special/PresentNG/Scene/TowerDefensePlantPresentNGComponentSet.tres" id="6_u0fpd"]
+[ext_resource type="PackedScene" uid="uid://djvfnrjg7vtqn" path="res://Prefab/Particles/Imitater/ImitaterCloud.tscn" id="7_u2c67"]
+
+[node name="TowerDefensePlantPresentNG" node_paths=PackedStringArray("sprite") instance=ExtResource("2_375a2")]
+script = ExtResource("3_3tjuq")
+ComponentSet = ExtResource("6_u0fpd")
+z_index = -10
+HitBoxDefinition = ExtResource("1_odzyp")
+config = ExtResource("4_mgx6i")
+sprite = NodePath("SpriteGroup/TransformPoint/PresentNG")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0"]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0"]
+position = Vector2(1.5, 62.5)
+
+[node name="PresentNG" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_jlzca")]
+position = Vector2(-1.5, -62.5)
+trueFrameRate = 180.0

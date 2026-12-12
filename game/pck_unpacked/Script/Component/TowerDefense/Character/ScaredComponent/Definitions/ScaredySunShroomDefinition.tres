@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ScaredComponentDefinition" format=3 uid="uid://bto2sts3huw20"]
+
+[ext_resource type="Script" uid="uid://dtcv8q8mll5ti" path="res://Script/Component/TowerDefense/Character/ScaredComponent/ScaredComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Resource" uid="uid://df5n350la3v8" path="res://Script/Component/TowerDefense/Character/ScaredComponent/ScaredComponentStateMachine.tres" id="2_state"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_scared"]
+size = Vector2(134, 144)
+
+[sub_resource type="Resource" id="ScareShape"]
+script = ExtResource("3_shape")
+Geometry = SubResource("RectangleShape_scared")
+
+[resource]
+script = ExtResource("1_definition")
+scareShape = SubResource("ScareShape")
+spritePath = NodePath("SpriteGroup/TransformPoint/ScaredySunShroom")
+controlledRuntimeInstanceIds = Array[String](["character.fire", "character.grow_up"])
+controlledRuntimeTypeIds = Array[String](["FireComponent", "GrowUpComponent"])
+ComponentTypeId = "ScaredComponent"
+DefinitionId = "builtin.component.scared.scaredy_sun_shroom"
+InstanceId = "character.scared"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state")
+LegacyNodeNames = Array[StringName]([&"ScaredComponent"])

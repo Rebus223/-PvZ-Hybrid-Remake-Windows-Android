@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://unw0w6jxiprl"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_6aye1"]
+[ext_resource type="Script" uid="uid://bnicc6fyvihiv" path="res://Asset/Anime/Character/Plant/Special/PresentBox/Scene/TowerDefensePlantPresentBox.cs" id="2_gvyh0"]
+[ext_resource type="Resource" uid="uid://brd0ln0lrox6t" path="res://Asset/Anime/Character/Plant/Special/PresentBox/Config/TowerDefensePlantPresentBox.tres" id="4_afs7s"]
+[ext_resource type="PackedScene" uid="uid://bn2uk5f11yv0g" path="res://Asset/Anime/Character/Plant/Special/PresentBox/PresentBox.tscn" id="6_afs7s"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Special/PresentBox/Scene/TowerDefensePlantPresentBoxComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="PackedScene" uid="uid://djvfnrjg7vtqn" path="res://Prefab/Particles/Imitater/ImitaterCloud.tscn" id="10_equv4"]
+
+[node name="TowerDefensePlantPresentBox" unique_id=1182221819 node_paths=PackedStringArray("sprite") instance=ExtResource("1_6aye1")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+z_index = -10
+script = ExtResource("2_gvyh0")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+packetBank = "PlantPresentBox"
+config = ExtResource("4_afs7s")
+sprite = NodePath("SpriteGroup/TransformPoint/PresentBox")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 56)
+
+[node name="PresentBox" parent="SpriteGroup/TransformPoint" index="0" unique_id=1527502369 instance=ExtResource("6_afs7s")]
+position = Vector2(-1, -56)
+trueFrameRate = 180.0

@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://cl3wl6p0dwses"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="4_base"]
+
+[sub_resource type="Resource" id="State_paperball_gasp"]
+script = ExtResource("2_state")
+StableId = "zombie.paperball.gasp"
+DisplayName = &"Gasp"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_paperball_run"]
+script = ExtResource("2_state")
+StableId = "zombie.paperball.run"
+DisplayName = &"Run"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_paperball_impact"]
+script = ExtResource("2_state")
+StableId = "zombie.paperball.impact"
+DisplayName = &"Impact"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_paperball_rest"]
+script = ExtResource("2_state")
+StableId = "zombie.paperball.rest"
+DisplayName = &"Rest"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Transition_paperball_to_gasp"]
+script = ExtResource("3_transition")
+StableId = "zombie.paperball.to_gasp"
+SourceStateId = "character.root"
+TargetStateId = "zombie.paperball.gasp"
+EventName = &"ToGasp"
+DeclarationOrder = 1
+
+[sub_resource type="Resource" id="Transition_paperball_to_run"]
+script = ExtResource("3_transition")
+StableId = "zombie.paperball.to_run"
+SourceStateId = "character.root"
+TargetStateId = "zombie.paperball.run"
+EventName = &"ToRun"
+DeclarationOrder = 2
+
+[sub_resource type="Resource" id="Transition_paperball_to_impact"]
+script = ExtResource("3_transition")
+StableId = "zombie.paperball.to_impact"
+SourceStateId = "character.root"
+TargetStateId = "zombie.paperball.impact"
+EventName = &"ToImpact"
+DeclarationOrder = 3
+
+[sub_resource type="Resource" id="Transition_paperball_to_rest"]
+script = ExtResource("3_transition")
+StableId = "zombie.paperball.to_rest"
+SourceStateId = "character.root"
+TargetStateId = "zombie.paperball.rest"
+EventName = &"ToRest"
+DeclarationOrder = 4
+
+[sub_resource type="Resource" id="Transition_inherited_character_to_sleep"]
+script = ExtResource("3_transition")
+StableId = "character.to_sleep"
+SourceStateId = "character.root"
+TargetStateId = "character.sleep"
+EventName = &"ToSleep"
+DeclarationOrder = 5
+
+[sub_resource type="Resource" id="Transition_inherited_character_to_component"]
+script = ExtResource("3_transition")
+StableId = "character.to_component"
+SourceStateId = "character.root"
+TargetStateId = "character.component"
+EventName = &"ToComponent"
+DeclarationOrder = 6
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_walk"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_walk"
+SourceStateId = "character.root"
+TargetStateId = "zombie.walk"
+EventName = &"ToWalk"
+DeclarationOrder = 7
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_attack"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_attack"
+SourceStateId = "character.root"
+TargetStateId = "zombie.attack"
+EventName = &"ToAttack"
+DeclarationOrder = 8
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_garlic"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_garlic"
+SourceStateId = "character.root"
+TargetStateId = "zombie.garlic"
+EventName = &"ToGarlic"
+DeclarationOrder = 9
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_die"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_die"
+SourceStateId = "character.root"
+TargetStateId = "zombie.die"
+EventName = &"ToDie"
+DeclarationOrder = 10
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.character.zombie.paperball"
+BaseDefinition = ExtResource("4_base")
+States = Array[ExtResource("2_state")]([SubResource("State_paperball_gasp"), SubResource("State_paperball_run"), SubResource("State_paperball_impact"), SubResource("State_paperball_rest")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_paperball_to_gasp"), SubResource("Transition_paperball_to_run"), SubResource("Transition_paperball_to_impact"), SubResource("Transition_paperball_to_rest"), SubResource("Transition_inherited_character_to_sleep"), SubResource("Transition_inherited_character_to_component"), SubResource("Transition_inherited_zombie_to_walk"), SubResource("Transition_inherited_zombie_to_attack"), SubResource("Transition_inherited_zombie_to_garlic"), SubResource("Transition_inherited_zombie_to_die")])

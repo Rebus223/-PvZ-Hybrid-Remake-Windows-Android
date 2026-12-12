@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ualal2uqoi6d"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_m0q04"]
+[ext_resource type="Script" uid="uid://cc34rkolyokes" path="res://Asset/Anime/Character/Item/Rake/Scene/TowerDefenseItemRake.cs" id="2_ukxjv"]
+[ext_resource type="Resource" uid="uid://dqlqppti74d08" path="res://Asset/Anime/Character/Item/Rake/Config/TowerDefenseItemRake.tres" id="3_mo5c0"]
+[ext_resource type="PackedScene" uid="uid://cxoussiq03oo8" path="res://Asset/Anime/Character/Item/Rake/Rake.tscn" id="3_wpsep"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Item/Rake/Scene/TowerDefenseItemRakeComponentSet.tres" id="AttackComponentSet"]
+
+[node name="TowerDefenseItemRake" unique_id=631035523 node_paths=PackedStringArray("sprite") instance=ExtResource("1_m0q04")]
+ComponentSet = ExtResource("AttackComponentSet")
+z_index = -13
+script = ExtResource("2_ukxjv")
+canCheckTarget = false
+config = ExtResource("3_mo5c0")
+sprite = NodePath("SpriteGroup/TransformPoint/Rake")
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(12, 36)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="Rake" parent="SpriteGroup/TransformPoint" index="0" unique_id=2040897780 instance=ExtResource("3_wpsep")]
+position = Vector2(0, -37)
+trueFrameRate = 180.0

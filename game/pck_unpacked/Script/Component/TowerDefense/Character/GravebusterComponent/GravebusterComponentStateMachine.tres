@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://c2lo6qp35dna7"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+
+[sub_resource type="Resource" id="State_root"]
+script = ExtResource("2_state")
+StableId = "gravebuster.root"
+DisplayName = &"Root"
+Kind = 1
+InitialChildId = "gravebuster.idle"
+
+[sub_resource type="Resource" id="State_idle"]
+script = ExtResource("2_state")
+StableId = "gravebuster.idle"
+DisplayName = &"Idle"
+ParentId = "gravebuster.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_consume"]
+script = ExtResource("2_state")
+StableId = "gravebuster.consume"
+DisplayName = &"Gravebuster"
+ParentId = "gravebuster.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Transition_idle"]
+script = ExtResource("3_transition")
+StableId = "gravebuster.to_idle"
+SourceStateId = "gravebuster.root"
+TargetStateId = "gravebuster.idle"
+EventName = &"ToIdle"
+
+[sub_resource type="Resource" id="Transition_consume"]
+script = ExtResource("3_transition")
+StableId = "gravebuster.to_consume"
+SourceStateId = "gravebuster.root"
+TargetStateId = "gravebuster.consume"
+EventName = &"ToGravebuster"
+DeclarationOrder = 1
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.component.gravebuster"
+RootStateId = "gravebuster.root"
+States = Array[ExtResource("2_state")]([SubResource("State_root"), SubResource("State_idle"), SubResource("State_consume")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_idle"), SubResource("Transition_consume")])

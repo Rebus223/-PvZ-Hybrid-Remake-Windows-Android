@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://l5ap1af7o8tx"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_vjw3c"]
+[ext_resource type="Script" uid="uid://p5wh1roc3n5d" path="res://Asset/Anime/Character/Zombie/Chapter5/BalloonBomb/Scene/TowerDefenseZombieBalloonBomb.cs" id="2_nkd20"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_0dprg"]
+[ext_resource type="Resource" uid="uid://6ga2gkcs0n3u" path="res://Asset/Anime/Character/Zombie/Chapter5/BalloonBomb/Config/TowerDefenseZombieBalloonBomb.tres" id="3_4rile"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_1pn51"]
+[ext_resource type="PackedScene" uid="uid://dgbp36k2e4mc2" path="res://Asset/Anime/Character/Zombie/Chapter5/BalloonBomb/ZombieBalloonBomb.tscn" id="11_51r2p"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/BalloonBomb/Scene/TowerDefenseZombieBalloonBombComponentSet.tres" id="component_set"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/BalloonBomb/Scene/TowerDefenseZombieBalloonBombStateMachine.tres" id="state_machine"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+
+[sub_resource type="Resource" id="Resource_u2asg"]
+script = ExtResource("4_1pn51")
+num = 100.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefenseZombieBalloonBomb" unique_id=1713223417 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_vjw3c")]
+ComponentSet = ExtResource("component_set")
+script = ExtResource("2_nkd20")
+MainStateMachineDefinition = ExtResource("state_machine")
+eventList = Array[ExtResource("3_0dprg")]([SubResource("Resource_u2asg")])
+walkSpeedScale = 1.5
+waterHeight = 30.0
+config = ExtResource("3_4rile")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBalloonBomb")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBalloonBomb/HeadSlot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+scale = Vector2(0.8837209, 0.9444443)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBalloonBomb" parent="SpriteGroup/TransformPoint" index="0" unique_id=518316040 instance=ExtResource("11_51r2p")]
+position = Vector2(-4, -29)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, false, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false])
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieBalloonBomb"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 4
+drawLayerId = -2
+offset = Vector2(30, 32)
+
+[editable path="SpriteGroup/TransformPoint/ZombieBalloonBomb"]

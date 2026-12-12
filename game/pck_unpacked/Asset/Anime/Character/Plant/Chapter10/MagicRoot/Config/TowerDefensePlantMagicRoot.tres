@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TowerDefensePlantConfig" load_steps=7 format=3 uid="uid://b1kp4ysrj8apd"]
+
+[ext_resource type="Script" uid="uid://deeto5x21j3q" path="res://Resource/TowerDefense/Character/Config/TowerDefensePlantConfig.cs" id="1_kl50a"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="2_eventbase"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="3_buffconfig"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="4_addbuff"]
+[ext_resource type="Resource" uid="uid://hl60sx1jpc4t" path="res://Asset/Config/Buff/MagicRootHaste.tres" id="5_haste"]
+
+[sub_resource type="Resource" id="CoverAddBuff"]
+script = ExtResource("4_addbuff")
+buffList = Array[ExtResource("3_buffconfig")]([ExtResource("5_haste")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("1_kl50a")
+izm2Fliter = true
+name = "PlantMagicRoot"
+height = 1
+hitpoints = 1000.0
+homeWorld = 1
+cost = 25
+packetCooldown = 15.0
+startingCooldown = 15.0
+plantGridType = Array[int]([2, 6])
+collisionFlags = 25
+maskFlags = 25
+unUseBuffFlags = 8192
+physiqueTypeFlags = 4096
+coverEvents = Array[ExtResource("2_eventbase")]([SubResource("CoverAddBuff")])
+metadata/_custom_type_script = "uid://deeto5x21j3q"

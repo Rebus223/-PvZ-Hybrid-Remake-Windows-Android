@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cu2ju0s1chcac"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_nuixj"]
+[ext_resource type="Script" uid="uid://ymq7iovi63dr" path="res://Asset/Anime/Character/Plant/Chapter6/DoomShroomF/Scene/TowerDefensePlantDoomShroomF.cs" id="2_t6saj"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_4plvi"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_rum8t"]
+[ext_resource type="Resource" uid="uid://d0hc6peaf5r7p" path="res://Asset/Anime/Character/Plant/Chapter6/DoomShroomF/Config/TowerDefensePlantDoomShroomF.tres" id="5_gagor"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="5_hhf6d"]
+[ext_resource type="PackedScene" uid="uid://ckj6nb77y1yhi" path="res://Asset/Anime/Character/Plant/Chapter6/DoomShroomF/DoomShroomF.tscn" id="6_36hfi"]
+[ext_resource type="Script" uid="uid://dp2pqwer6loc1" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffRedHeat.cs" id="6_r0c14"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="7_o8jnt"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter6/DoomShroomF/Scene/TowerDefensePlantDoomShroomFComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="PackedScene" uid="uid://dbfmelltmagbf" path="res://Prefab/Particles/Explosion/DoomShroomFExplosion/DoomShroomFExplosion.tscn" id="12_o8jnt"]
+
+[sub_resource type="Resource" id="Resource_rtuxn"]
+script = ExtResource("4_rum8t")
+type = "Jala"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_g1shw"]
+script = ExtResource("6_r0c14")
+metadata/_custom_type_script = "uid://dp2pqwer6loc1"
+
+[sub_resource type="Resource" id="Resource_aq40t"]
+script = ExtResource("7_o8jnt")
+buffList = Array[ExtResource("5_hhf6d")]([SubResource("Resource_g1shw")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_hxjd7"]
+script = ExtResource("4_rum8t")
+type = "Jala"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_vsdb0"]
+script = ExtResource("6_r0c14")
+metadata/_custom_type_script = "uid://dp2pqwer6loc1"
+
+[sub_resource type="Resource" id="Resource_qdhtv"]
+script = ExtResource("7_o8jnt")
+buffList = Array[ExtResource("5_hhf6d")]([SubResource("Resource_vsdb0")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[node name="TowerDefensePlantDoomShroomF" unique_id=559742729 node_paths=PackedStringArray("sprite") instance=ExtResource("1_nuixj")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_t6saj")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+eventList = Array[ExtResource("3_4plvi")]([SubResource("Resource_rtuxn"), SubResource("Resource_aq40t")])
+sleepAnimeClip = "Sleep"
+config = ExtResource("5_gagor")
+sprite = NodePath("SpriteGroup/TransformPoint/DoomShroomF")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 40)
+
+[node name="DoomShroomF" parent="SpriteGroup/TransformPoint" index="0" unique_id=739227572 instance=ExtResource("6_36hfi")]
+position = Vector2(-1, -40)
+offset = Vector2(-39.389137, -39.784634)

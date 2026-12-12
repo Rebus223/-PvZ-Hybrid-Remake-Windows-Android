@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://wtsgy51vkowc"]
+
+[ext_resource type="Script" uid="uid://5ticf1y81y1d" path="res://Prefab/TowerDefense/Sun/Doom/TowerDefenseSunDoom.cs" id="Resource_0c0jg"]
+[ext_resource type="PackedScene" uid="uid://c4bsni7m82nca" path="res://Asset/Anime/Effect/Sun/SunDoom/SunDoom.tscn" id="Resource_pslif"]
+[ext_resource type="PackedScene" uid="uid://bhh76tmil13cb" path="res://Script/Component/MoveComponent/MoveComponent.tscn" id="Resource_9xyhh"]
+
+[node name="TowerDefenseSunDoom" type="Node2D"]
+physics_interpolation_mode = 1
+z_index = 1000
+script = ExtResource("Resource_0c0jg")
+
+[node name="SunSprite" parent="." instance=ExtResource("Resource_pslif")]
+unique_name_in_owner = true
+material = null
+trueFrameRate = 180.0
+
+[node name="MoveComponent" parent="SunSprite" instance=ExtResource("Resource_9xyhh")]
+unique_name_in_owner = true
+
+[node name="DieDownTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 15.0
+one_shot = true
+autostart = true

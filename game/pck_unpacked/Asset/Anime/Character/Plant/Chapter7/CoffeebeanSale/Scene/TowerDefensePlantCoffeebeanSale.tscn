@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d0atiq5xoapvu"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_vppvk"]
+[ext_resource type="Script" uid="uid://uf83tfprm41n" path="res://Asset/Anime/Character/Plant/Chapter7/CoffeebeanSale/Scene/TowerDefensePlantCoffeebeanSale.cs" id="2_ld3hd"]
+[ext_resource type="Script" uid="uid://d2h8osltb268y" path="res://Registry/Behavior/Card/Cost/TowerDefensePacketChangeCost.cs" id="3_2gkb0"]
+[ext_resource type="Resource" uid="uid://cnylk7ol27oh3" path="res://Asset/Anime/Character/Plant/Chapter7/CoffeebeanSale/Config/TowerDefensePlantCoffeebeanSale.tres" id="3_to8ye"]
+[ext_resource type="PackedScene" uid="uid://bl26uac6wfrbb" path="res://Asset/Anime/Character/Plant/Chapter7/CoffeebeanSale/CoffeebeanSale.tscn" id="4_efyv6"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/CoffeebeanSale/Scene/TowerDefensePlantCoffeebeanSaleComponentSet.tres" id="ExplodeComponentSet"]
+
+[sub_resource type="Resource" id="Resource_bvo2o"]
+script = ExtResource("3_2gkb0")
+method = "Decrease"
+amontDictionary = {
+0: 50,
+1: 50,
+2: 0,
+3: 50,
+4: 50,
+5: 50,
+6: 50,
+7: 50,
+8: 50
+}
+key = "CoffeebeanSale"
+lockCost = false
+metadata/_custom_type_script = "uid://d2h8osltb268y"
+
+[node name="TowerDefensePlantCoffeebeanSale" unique_id=1219512726 node_paths=PackedStringArray("sprite") instance=ExtResource("1_vppvk")]
+showHealthOffset = Vector2(0, -30)
+ComponentSet = ExtResource("ExplodeComponentSet")
+z_index = -9
+script = ExtResource("2_ld3hd")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+changeCost = SubResource("Resource_bvo2o")
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_to8ye")
+sprite = NodePath("SpriteGroup/TransformPoint/CoffeebeanSale")
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-6, -0.5)
+
+[node name="CoffeebeanSale" parent="SpriteGroup/TransformPoint" index="0" unique_id=365456987 instance=ExtResource("4_efyv6")]
+position = Vector2(6, 0.5)

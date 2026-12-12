@@ -1,0 +1,108 @@
+[gd_scene format=4 uid="uid://bdajht5foqynk"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieTallIceTrapComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_mfyak"]
+[ext_resource type="Script" uid="uid://dpg76fyht1tsj" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Scene/TowerDefenseZombiePogo.cs" id="2_46vf8"]
+[ext_resource type="Resource" uid="uid://jfw0rcq5dnkg" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Config/TowerDefenseZombiePogo.tres" id="5_m4hkr"]
+[ext_resource type="Resource" uid="uid://dpi7rspytox4" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/DamagePoint/Config/ZombiePogoDamagePointArm.tres" id="6_6fx8f"]
+[ext_resource type="Resource" uid="uid://dxp2p0mwg185h" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorCone.tres" id="7_m4hkr"]
+[ext_resource type="Resource" uid="uid://chsyk5y7rfqox" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/DamagePoint/Config/ZombiePogoDamagePointHead.tres" id="7_pish1"]
+[ext_resource type="Resource" uid="uid://d1gjstglppsvi" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorPogo.tres" id="8_1d83k"]
+[ext_resource type="Resource" uid="uid://8o708la8web0" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorBucket.tres" id="8_6fx8f"]
+[ext_resource type="PackedScene" uid="uid://c8gqi3y75f6u6" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/ZombiePogo.tscn" id="9_gvant"]
+[ext_resource type="Resource" uid="uid://ch414biby6mnk" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorHelmet.tres" id="9_pish1"]
+[ext_resource type="Resource" uid="uid://c0pwogj27xucx" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorBlackHelmet.tres" id="10_1d83k"]
+[ext_resource type="Resource" uid="uid://m2oq0csyyc2j" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Armor/Config/ZombiePogoArmorSpecialHelmet.tres" id="11_gvant"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="11_xj358"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Scene/TowerDefenseZombiePogoStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter4/Pogo/Scene/TowerDefenseZombiePogoComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombiePogo" unique_id=2076286401 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_mfyak")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_46vf8")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombiePogo/ZombieDuckytube")
+waterLineSprite = NodePath("ZombieWaterLine")
+waterHeight = 30.0
+idleAnimeClip = "Pogo"
+config = ExtResource("5_m4hkr")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePogo")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot")
+damagePart = {
+"Arm": ExtResource("6_6fx8f"),
+"BlackHelmet": ExtResource("10_1d83k"),
+"Bucket": ExtResource("8_6fx8f"),
+"Cone": ExtResource("7_m4hkr"),
+"Head": ExtResource("7_pish1"),
+"Helmet": ExtResource("9_pish1"),
+"Pogo": ExtResource("8_1d83k"),
+"SpecialHelmet": ExtResource("11_gvant")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePogo/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot"),
+"Pogo": NodePath("SpriteGroup/TransformPoint/ZombiePogo/PogoSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombiePogo/HeadSlot")
+}
+currentArmor = Array[String](["Pogo"])
+gravity = 490.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombiePogo" parent="SpriteGroup/TransformPoint" index="0" unique_id=1279910592 instance=ExtResource("9_gvant")]
+position = Vector2(-23, -44)
+clip = "Pogo"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombiePogo" index="0" unique_id=1041720530]
+position = Vector2(-7.6218185, -50.44633)
+rotation = -0.045250878
+clip = "Idle"
+layerVisible = Array[bool]([false, true, false])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])
+followParentSpriteLayerId = 12
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePogo" index="1" unique_id=1419542342]
+drawLayerId = -2
+position = Vector2(-12.014328, -46.742744)
+rotation = -0.12047846
+scale = Vector2(0.7990122, 0.7990122)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePogo" index="2" unique_id=662838587]
+position = Vector2(6.6816263, -11.691277)
+rotation = 1.0633985
+scale = Vector2(0.68175584, 0.80833864)
+skew = 0.04918623
+
+[node name="PogoSlot" parent="SpriteGroup/TransformPoint/ZombiePogo" index="3" unique_id=1446300196]
+position = Vector2(-8.679373, 15.877489)
+scale = Vector2(0.7998615, 0.80083555)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePogo" index="4" unique_id=1114298737]
+position = Vector2(-40, -80)
+scale = Vector2(1, 1)
+
+[node name="ZombieWaterLine" parent="." index="3" unique_id=634896316 instance=ExtResource("11_xj358")]
+visible = false
+position = Vector2(11, 16)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[editable path="SpriteGroup/TransformPoint/ZombiePogo"]

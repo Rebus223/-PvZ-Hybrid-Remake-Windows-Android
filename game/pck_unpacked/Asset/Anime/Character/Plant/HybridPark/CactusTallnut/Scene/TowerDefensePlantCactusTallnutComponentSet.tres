@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://blbbj7fikdh3w"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_yb4y8"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="2_ecfsf"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_ri6bp"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="4_jlupd"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="5_4ah7p"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="6_w2eem"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="7_o342g"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_qt1hm"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="9_zudoc"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="10_xz0xg"]
+
+[sub_resource type="Resource" id="Resource_o7wej"]
+script = ExtResource("10_xz0xg")
+
+[sub_resource type="Resource" id="Resource_c9uke"]
+script = ExtResource("6_w2eem")
+projectileName = &"Spike"
+collisionFlags = 2
+fireMethodFlags = 1
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_11git"]
+script = ExtResource("7_o342g")
+projectileData = SubResource("Resource_c9uke")
+
+[sub_resource type="Resource" id="Resource_m0jme"]
+script = ExtResource("8_qt1hm")
+projectile = SubResource("Resource_11git")
+useParentCollision = false
+collisionFlags = 2
+
+[sub_resource type="Resource" id="Resource_np3ew"]
+script = ExtResource("9_zudoc")
+
+[sub_resource type="Resource" id="Resource_jgd74"]
+script = ExtResource("4_jlupd")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/CactusTallnut/MouthSlot/FireMarker")])
+spritePath = NodePath("SpriteGroup/TransformPoint/CactusTallnut")
+checkRayResources = Array[ExtResource("10_xz0xg")]([SubResource("Resource_o7wej")])
+checkHeight = false
+fireIntervalBase = 1.5
+fireInterval = 1.5
+fireIntervalOffset = 0.0
+fireAnimeTimeScale = 2.0
+fireCheckList = Array[ExtResource("8_qt1hm")]([SubResource("Resource_m0jme")])
+fireProjectileList = Array[ExtResource("9_zudoc")]([SubResource("Resource_np3ew")])
+snapStraightProjectileToSameCellTarget = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.hybrid_park.cactus_tallnut"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_4ah7p")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("2_ecfsf")
+ParentSet = ExtResource("3_ri6bp")
+Components = Array[ExtResource("1_yb4y8")]([SubResource("Resource_jgd74")])

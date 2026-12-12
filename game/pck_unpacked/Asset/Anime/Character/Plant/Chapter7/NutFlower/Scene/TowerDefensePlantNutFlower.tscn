@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://6qh15dnh8mku"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_2vpwj"]
+[ext_resource type="Script" uid="uid://dphtoqehtf1lj" path="res://Asset/Anime/Character/Plant/Chapter7/NutFlower/Scene/TowerDefensePlantNutFlower.cs" id="2_bv8ja"]
+[ext_resource type="Resource" uid="uid://0bnwg23y5c15" path="res://Asset/Anime/Character/Plant/Chapter7/NutFlower/Config/TowerDefensePlantNutFlower.tres" id="3_h7vq4"]
+[ext_resource type="PackedScene" uid="uid://dff52d57x0ioa" path="res://Asset/Anime/Character/Plant/Chapter7/NutFlower/NutFlower.tscn" id="4_mwn5d"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_6t8e7"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/NutFlower/Scene/TowerDefensePlantNutFlowerComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantNutFlower" unique_id=773252184 node_paths=PackedStringArray("sprite") instance=ExtResource("1_2vpwj")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_bv8ja")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 25
+produceType = "Packet"
+config = ExtResource("3_h7vq4")
+sprite = NodePath("SpriteGroup/TransformPoint/NutFlower")
+PreviewDamagePointPersontage = 1.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-3, 38)
+
+[node name="NutFlower" parent="SpriteGroup/TransformPoint" index="0" unique_id=1155473962 instance=ExtResource("4_mwn5d")]
+position = Vector2(3, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/NutFlower" index="0" unique_id=1279487374]
+script = ExtResource("6_6t8e7")
+followSlotId = 10
+Layer = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/NutFlower/AdobeAnimateSlot" index="0" unique_id=755822239]
+position = Vector2(29.2062, 23.8581)

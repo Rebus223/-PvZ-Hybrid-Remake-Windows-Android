@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://dm478wbj3j3yk"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_w81yg"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_odt2i"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="4_w81yg"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="5_w81yg"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_w81yg"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="7_w81yg"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="8_w81yg"]
+
+[sub_resource type="SegmentShape2D" id="9_w81yg"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="10_w81yg"]
+script = ExtResource("6_w81yg")
+Geometry = SubResource("9_w81yg")
+
+[sub_resource type="Resource" id="12_w81yg"]
+script = ExtResource("4_w81yg")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("6_w81yg")]([SubResource("10_w81yg")])
+spritePath = NodePath("SpriteGroup/TransformPoint/FumeShroomMagic")
+attackAnimeClipsArray = Array[String](["Fire"])
+attackAnimeClips = "Fire"
+attackEventName = "fire"
+attackAnimeTimeScale = 3.0
+attackIntervalOffset = 0.0
+checkLine = true
+checkHeight = true
+damageIgnoreHeight = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter10.fumeshroommagic.scene.towerdefenseplantfumeshroommagic.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_w81yg")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("8_w81yg")
+ParentSet = ExtResource("7_w81yg")
+Components = Array[ExtResource("1_w81yg")]([SubResource("12_w81yg")])

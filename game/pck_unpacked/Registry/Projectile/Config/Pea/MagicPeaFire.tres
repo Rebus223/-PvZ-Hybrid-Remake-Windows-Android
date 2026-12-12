@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://cmn1mnmd56qao"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_bjq19"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="2_r8to7"]
+[ext_resource type="PackedScene" uid="uid://cfksjmuyjpnc0" path="res://Asset/Config/Projectile/Pea/Sprite/MagicPeaFire/MagicPeaFire.tscn" id="3_iw2xw"]
+[ext_resource type="Script" uid="uid://bqyxask6qffq7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffFireHit.cs" id="4_d5s06"]
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="5_mmsgo"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="6_8d24y"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="7_iz9mh"]
+[ext_resource type="PackedScene" uid="uid://d3pygqi0yhd01" path="res://Prefab/ProjectileEffect/MagicPeaBlow/TowerDefenseProjectileEffectMagicPeaFireBlow.tscn" id="8_yq5a7"]
+[ext_resource type="Script" uid="uid://dagqelp0alh1i" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventProjectileSplit.cs" id="9_5r42y"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="10_milia"]
+
+[sub_resource type="Resource" id="Resource_tusnh"]
+script = ExtResource("10_milia")
+projectileName = &"FirePea"
+
+[sub_resource type="Resource" id="Resource_8ria8"]
+script = ExtResource("9_5r42y")
+projectileData = SubResource("Resource_tusnh")
+forwardOffset = 0.0
+spreadDuration = 0.25
+effectScene = ExtResource("8_yq5a7")
+metadata/_custom_type_script = "uid://dagqelp0alh1i"
+
+[sub_resource type="Resource" id="Resource_qrn7j"]
+script = ExtResource("4_d5s06")
+metadata/_custom_type_script = "uid://bqyxask6qffq7"
+
+[sub_resource type="Resource" id="Resource_90wiu"]
+script = ExtResource("6_8d24y")
+buffList = Array[ExtResource("2_r8to7")]([SubResource("Resource_qrn7j")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("5_mmsgo")
+name = "MagicPeaFire"
+baseDamage = 40.0
+projectileScene = ExtResource("3_iw2xw")
+splatSceneType = "Sprite"
+splatAudio = "Ignite"
+splatScene = ExtResource("7_iz9mh")
+hitEffect = ExtResource("8_yq5a7")
+hitTargetEventList = Array[ExtResource("1_bjq19")]([SubResource("Resource_90wiu"), SubResource("Resource_8ria8")])
+hitBody = true
+useRange = true
+rangeSize = Vector2(0.5, 0.25)
+isFire = true
+isMagic = true
+rotateFollowVelocity = true

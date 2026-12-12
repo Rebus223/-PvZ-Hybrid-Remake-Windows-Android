@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cueytpg3w0ox7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_141p25x33_At_54p375_n2.tres" id="Resource_5if60"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="Resource_p3gvj"]
+[ext_resource type="Script" uid="uid://f5de5bqmfe85" path="res://Asset/Anime/Character/Zombie/Other/BedHypno/Scene/TowerDefenseZombieBedHypno.cs" id="Resource_hrbhv"]
+[ext_resource type="Resource" uid="uid://dfj1ikhdpmbjd" path="res://Asset/Anime/Character/Zombie/Other/BedHypno/Config/TowerDefenseZombieBedHypno.tres" id="Resource_hgz3n"]
+[ext_resource type="PackedScene" uid="uid://ecvj2vitavod" path="res://Asset/Anime/Character/Zombie/Other/BedHypno/ZombieBedHypno.tscn" id="Resource_fqfxg"]
+
+[ext_resource type="Resource" uid="uid://373m8et665r4" path="res://Asset/Anime/Character/Zombie/Other/BedHypno/Scene/TowerDefenseZombieBedHypnoComponentSet.tres" id="Resource_6mwk5"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieBedHypno" unique_id=2032182751 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("Resource_p3gvj")]
+ComponentSet = ExtResource("Resource_6mwk5")
+script = ExtResource("Resource_hrbhv")
+HitBoxDefinition = ExtResource("Resource_5if60")
+walkSpeedScale = 0.52
+walkAnimeClip = "Walk"
+attackAnimeClip = "Walk"
+config = ExtResource("Resource_hgz3n")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBedHypno")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBedHypno/HeadSlot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(59.5, 37.2)
+scale = Vector2(3.33721, 1.26667)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBedHypno" parent="SpriteGroup/TransformPoint" index="0" unique_id=884411270 instance=ExtResource("Resource_fqfxg")]
+position = Vector2(-12, -33)
+clip = "Walk"
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieBedHypno"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 9
+drawLayerId = -2
+offset = Vector2(25, 23)

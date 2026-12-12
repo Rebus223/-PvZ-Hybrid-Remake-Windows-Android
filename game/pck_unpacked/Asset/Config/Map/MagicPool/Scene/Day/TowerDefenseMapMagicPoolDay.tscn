@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dtg2flmci7bxq"]
+
+[ext_resource type="Script" path="res://Asset/Config/Map/MagicPool/Scene/TowerDefenseMapMagicPool.cs" id="1_map"]
+[ext_resource type="Texture2D" path="res://Asset/Config/Map/MagicGarden/Scene/Day/TowerDefenseMapMagicGardenDayGradient.tres" id="2_gradient"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolDay.jpg" id="3_background"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Stripe.png" id="4_stripe"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolDayFloor.png" id="5_floor"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/MagicPoolDayDoor.png" id="6_door"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolDay.jpg" id="7_pool"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolDayMask.png" id="8_mask"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/MagicPool/PoolCaustics.jpg" id="9_caustics"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Backyard/PoolNoise.tres" id="10_noise"]
+[ext_resource type="Shader" path="res://Asset/Shader/Map/MapMagicPool.gdshader" id="11_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
+resource_local_to_scene = true
+shader = ExtResource("11_shader")
+shader_parameter/pool_mask = ExtResource("8_mask")
+shader_parameter/refraction_map = ExtResource("10_noise")
+shader_parameter/caustic_map = ExtResource("9_caustics")
+shader_parameter/refraction_strength = 0.004
+shader_parameter/caustic_strength = 0.08
+shader_parameter/timer = 0.0
+
+[node name="TowerDefenseMapMagicPoolDay" type="Node2D" node_paths=PackedStringArray("stripe", "foregroundTint", "foregroundDoor")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_map")
+stripe = NodePath("Stripe")
+canvasModulateGradient = ExtResource("2_gradient")
+enterRoomRevealNodeNames = "MagicPoolFloor,MagicPoolDoor"
+shaderTimeNodeNames = "Pool"
+waveSpeed = 0.20
+foregroundTint = NodePath("EnterRoomLayer/ForegroundTint")
+foregroundDoor = NodePath("EnterRoomLayer/MagicPoolDoor")
+
+[node name="MagicPoolDay" type="Sprite2D" parent="."]
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Pool" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_pool")
+position = Vector2(435, 160)
+texture = ExtResource("7_pool")
+centered = false
+
+[node name="MagicPoolFloor" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 149)
+texture = ExtResource("5_floor")
+centered = false
+
+[node name="EnterRoomLayer" type="CanvasLayer" parent="."]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="ForegroundTint" type="CanvasModulate" parent="EnterRoomLayer"]
+
+[node name="MagicPoolDoor" type="Sprite2D" parent="EnterRoomLayer"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 74.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_door")
+centered = false
+
+[node name="Stripe" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(520, 160)
+scale = Vector2(2, 3.9840639)
+texture = ExtResource("4_stripe")
+centered = false

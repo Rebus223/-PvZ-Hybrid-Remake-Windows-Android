@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://h3i3legiueo1"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_sac07"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_v46k2"]
+[ext_resource type="Script" uid="uid://cghdgwf4bcxx7" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentDefinition.cs" id="DefinitionScript"]
+[ext_resource type="Resource" uid="uid://dubcpgibi4ulb" path="res://Asset/Anime/Character/Plant/Star/WallnutShooter/Scene/BowlingBoom/TowerDefensePlantBowlingWallnutShooterBoomExplodeDefinition.tres" id="ExplodeDefinition"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantBowlingWaterEnvironmentComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+[ext_resource type="Resource" uid="uid://dfm5r4mn8aoo6" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentStateMachine.tres" id="StateMachine"]
+
+[sub_resource type="Resource" id="BowlingDefinition"]
+script = ExtResource("DefinitionScript")
+useParentHitBox = true
+spritePath = NodePath("SpriteGroup/TransformPoint/WallnutShooter")
+ComponentTypeId = "BowlingComponent"
+DefinitionId = "builtin.component.bowling.plant.wallnut_shooter_boom"
+InstanceId = "character.bowling"
+WireIndex = 0
+StateMachineDefinition = ExtResource("StateMachine")
+LegacyNodeNames = Array[StringName]([&"BowlingComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_sac07")]([SubResource("BowlingDefinition"), ExtResource("ExplodeDefinition")])

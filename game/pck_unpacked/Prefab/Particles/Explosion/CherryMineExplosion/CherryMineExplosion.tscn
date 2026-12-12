@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://d0mi22nivopry"]
+
+[ext_resource type="Texture2D" uid="uid://di06c4ms6m1rs" path="res://Asset/Anime/Particles/Explosion/CherryMineExplosion/CherryMineExplosionParticles.png" id="1_3ytwu"]
+[ext_resource type="Material" uid="uid://siybvutf81yb" path="res://Prefab/Particles/Explosion/CherryMineExplosion/CherryMineExplosionParticles.tres" id="2_4vjs6"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="3_ussyb"]
+[ext_resource type="Texture2D" uid="uid://2oscqe3qprup" path="res://Asset/Anime/Particles/Explosion/CherryMineMashed.png" id="4_s33sj"]
+[ext_resource type="Texture2D" uid="uid://1frq0kho1bbr" path="res://Asset/Anime/Particles/Explosion/ExplosionPowie.png" id="5_k4rs8"]
+[ext_resource type="Script" uid="uid://bqmg0cppaywlr" path="res://Extends/Sprite2D/Sprite2DEffect.cs" id="6_m2xg6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jbvug"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_ec5d3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.755738, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_q26dj"]
+curve = SubResource("Curve_ec5d3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h3b8v"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_q26dj")
+
+[node name="CherryMineExplosion" type="GPUParticles2D" unique_id=1654365508]
+material = SubResource("CanvasItemMaterial_jbvug")
+emitting = false
+amount = 16
+texture = ExtResource("1_3ytwu")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("2_4vjs6")
+script = ExtResource("3_ussyb")
+
+[node name="Sprite2D2" type="GPUParticles2D" parent="." unique_id=461710707]
+show_behind_parent = true
+position = Vector2(2, 0)
+emitting = false
+amount = 1
+texture = ExtResource("4_s33sj")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_h3b8v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1087105504]
+show_behind_parent = true
+position = Vector2(13, -76)
+texture = ExtResource("5_k4rs8")
+offset = Vector2(-0.9716123, -0.74303114)
+script = ExtResource("6_m2xg6")
+shake = true
+metadata/_custom_type_script = "uid://bqmg0cppaywlr"

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://cjqopqjdq0om1"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_npgxd"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_k5c3x"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AttackCollisionShapeScript"]
+[ext_resource type="Resource" uid="uid://clmahc0sx4var" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Scene/Gloompult/TowerDefenseZombieGargantuarGloompultFireComponentDefinition.tres" id="FireDefinition"]
+[ext_resource type="Resource" uid="uid://dvc17ivw7flg1" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieGargantuarComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Smash"
+useParentHitBox = true
+checkGrid = false
+checkLine = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter1.gargantuar.scene.gloompult.towerdefensezombiegargantuargloompult.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="AttackCollisionGeometry_0"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="AttackCollisionShape_0"]
+script = ExtResource("AttackCollisionShapeScript")
+Geometry = SubResource("AttackCollisionGeometry_0")
+LocalTransform = Transform2D(1, 0, 0, 1, 3.5, 13.5)
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("AttackCollisionShapeScript")]([SubResource("AttackCollisionShape_0")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ZombieGargantuarGloompult/GloompultHead")
+attackAnimeTimeScale = 0.75
+attackIntervalBase = 3.0
+attackInterval = 3.0
+spliceIdleAnimeClips = "Idle"
+checkAll = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter1.gargantuar.scene.gloompult.towerdefensezombiegargantuargloompult.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_npgxd")]([SubResource("Attack0_Definition"), SubResource("Attack1_Definition"), ExtResource("FireDefinition")])

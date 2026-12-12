@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bd0hwnhffoc1j"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_cgegv"]
+[ext_resource type="Script" uid="uid://dgwis25hfsouo" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Scene/TowerDefenseZombieJackson.cs" id="2_2m83x"]
+[ext_resource type="Resource" uid="uid://w4yvqt1l61sh" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Config/TowerDefenseZombieJackson.tres" id="3_bfyg7"]
+[ext_resource type="Resource" uid="uid://blpm0ivgvgde1" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/DamagePoint/Config/ZombieJacksonDamagePointArm.tres" id="4_bfyg7"]
+[ext_resource type="Resource" uid="uid://c0v0wax3t48vu" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/DamagePoint/Config/ZombieJacksonDamagePointHead.tres" id="5_3633g"]
+[ext_resource type="PackedScene" uid="uid://d347xv077jx0x" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/ZombieJackson.tscn" id="5_bfyg7"]
+[ext_resource type="Resource" uid="uid://c2cquko1d7j4x" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Armor/Config/ZombieJacksonArmorBlackHelmet.tres" id="6_o4qu7"]
+[ext_resource type="Texture2D" uid="uid://dw20amg6idui7" path="res://Asset/Texture/Character/Effect/Spotlight2.png" id="6_xt5x7"]
+[ext_resource type="Resource" uid="uid://bgqopft4aybio" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Armor/Config/ZombieJacksonArmorBucket.tres" id="7_co8k3"]
+[ext_resource type="Texture2D" uid="uid://deadkw1wbm3aw" path="res://Asset/Texture/Character/Effect/Spotlight.png" id="7_kpipp"]
+[ext_resource type="Resource" uid="uid://k1eqc8vy08gv" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Armor/Config/ZombieJacksonArmorCone.tres" id="8_eg0gc"]
+[ext_resource type="Resource" uid="uid://bgw4bwtjg74qo" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Armor/Config/ZombieJacksonArmorHelmet.tres" id="9_p1bjr"]
+[ext_resource type="Resource" uid="uid://clrhfbtmms750" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Armor/Config/ZombieJacksonArmorSpecialHelmet.tres" id="10_gf4ar"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="14_co8k3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/Jackson/Scene/TowerDefenseZombieJacksonComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefenseZombieJackson" unique_id=394339861 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_cgegv")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_2m83x")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieJackson/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+garlicReplace = "Zombie_jackson_head.png"
+waterHeight = 25.0
+idleAnimeClip = "MoonWalk"
+sleepAnimeClip = "MoonWalk"
+config = ExtResource("3_bfyg7")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieJackson")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_bfyg7"),
+"BlackHelmet": ExtResource("6_o4qu7"),
+"Bucket": ExtResource("7_co8k3"),
+"Cone": ExtResource("8_eg0gc"),
+"Head": ExtResource("5_3633g"),
+"Helmet": ExtResource("9_p1bjr"),
+"SpecialHelmet": ExtResource("10_gf4ar")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieJackson/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieJackson/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="Spotlight2" type="Sprite2D" parent="BackEffectNode" parent_id_path=PackedInt32Array(1929493585) index="0" unique_id=1942648165]
+unique_name_in_owner = true
+visible = false
+position = Vector2(14, 33)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_xt5x7")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieJackson" parent="SpriteGroup/TransformPoint" index="0" unique_id=2008448093 instance=ExtResource("5_bfyg7")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieJackson" index="0"]
+trueFrameRate = 180.0
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieJackson" index="1"]
+drawLayerId = -2
+position = Vector2(-22.667873, -43.14173)
+rotation = -0.033551916
+scale = Vector2(0.79989594, 0.79989594)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieJackson" index="2"]
+position = Vector2(2.2621317, 1.8732643)
+rotation = -0.033551916
+scale = Vector2(0.79989594, 0.79989594)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieJackson" index="3"]
+position = Vector2(-54.674347, -39.79578)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=2112862568 instance=ExtResource("14_co8k3")]
+visible = false
+position = Vector2(-6, -44)
+trueFrameRate = 180.0
+
+[node name="Spotlight" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=1407990843]
+unique_name_in_owner = true
+visible = false
+position = Vector2(17, -200)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("7_kpipp")
+
+[editable path="SpriteGroup/TransformPoint/ZombieJackson"]

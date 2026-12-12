@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b0xeds0ssqjj6"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_tj766"]
+[ext_resource type="Script" uid="uid://bygeaoj4dxrgc" path="res://Asset/Anime/Character/Plant/Star/DisguiserCherry/Scene/TowerDefensePlantDisguiserCherry.cs" id="2_k71cj"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_uk1cy"]
+[ext_resource type="Resource" uid="uid://duanr471frxvv" path="res://Asset/Anime/Character/Plant/Star/DisguiserCherry/Config/TowerDefensePlantDisguiserCherry.tres" id="3_xhuwy"]
+[ext_resource type="PackedScene" uid="uid://bylssuwt1oexh" path="res://Asset/Anime/Character/Plant/Star/DisguiserCherry/DisguiserCherry.tscn" id="4_e3q5d"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_lmy8t"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/DisguiserCherry/Scene/TowerDefensePlantDisguiserCherryComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="9_yv23i"]
+
+[sub_resource type="Resource" id="Resource_x2utx"]
+script = ExtResource("4_lmy8t")
+num = 300.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_gfrki"]
+script = ExtResource("4_lmy8t")
+num = 300.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefensePlantDisguiserCherry" unique_id=1028185840 node_paths=PackedStringArray("sprite") instance=ExtResource("1_tj766")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_k71cj")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+eventList = Array[ExtResource("3_uk1cy")]([SubResource("Resource_x2utx")])
+config = ExtResource("3_xhuwy")
+sprite = NodePath("SpriteGroup/TransformPoint/DisguiserCherry")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(7, 42.5)
+
+[node name="DisguiserCherry" parent="SpriteGroup/TransformPoint" index="0" unique_id=1354256960 instance=ExtResource("4_e3q5d")]
+position = Vector2(-7, -42.5)
+trueFrameRate = 180.0

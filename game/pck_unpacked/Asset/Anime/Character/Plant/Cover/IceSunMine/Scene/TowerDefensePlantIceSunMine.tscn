@@ -1,0 +1,49 @@
+[gd_scene format=4 uid="uid://c6bre0njke2sy"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_kct0p"]
+[ext_resource type="Script" uid="uid://yuokl4jm6is3" path="res://Asset/Anime/Character/Plant/Cover/IceSunMine/Scene/TowerDefensePlantIceSunMine.cs" id="2_e6x78"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_buh5e"]
+[ext_resource type="Script" uid="uid://cewg6ylngys14" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSunCreate.cs" id="4_cb7u3"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_iiaxu"]
+[ext_resource type="Resource" uid="uid://bgv3156vjv0ok" path="res://Asset/Anime/Character/Plant/Cover/IceSunMine/Config/TowerDefensePlantIceSunMine.tres" id="8_x18bb"]
+[ext_resource type="PackedScene" uid="uid://32qoqhurj500" path="res://Asset/Anime/Character/Plant/Cover/IceSunMine/IceSunMine.tscn" id="10_1equo"]
+[ext_resource type="PackedScene" uid="uid://dqcu2ycvf4u72" path="res://Prefab/Particles/Explosion/MineExplosion/MineExplosion.tscn" id="11_e6x78"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantPotatoComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/IceSunMine/Scene/TowerDefensePlantIceSunMineComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_e6x78"]
+script = ExtResource("4_cb7u3")
+num = 15.0
+mustForzen = true
+byCamp = true
+metadata/_custom_type_script = "uid://cewg6ylngys14"
+
+[sub_resource type="Resource" id="Resource_qy0fv"]
+script = ExtResource("4_iiaxu")
+type = "Mine"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefensePlantIceSunMine" unique_id=556240084 node_paths=PackedStringArray("sprite") instance=ExtResource("1_kct0p")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_e6x78")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+eventList = Array[ExtResource("3_buh5e")]([SubResource("Resource_e6x78")])
+readyTime = 15.0
+config = ExtResource("8_x18bb")
+sprite = NodePath("SpriteGroup/TransformPoint/IceSunMine")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 36)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2" unique_id=1006029617]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(-1, 30)
+
+[node name="IceSunMine" parent="SpriteGroup/TransformPoint" index="0" unique_id=602659381 instance=ExtResource("10_1equo")]
+position = Vector2(1, -30)
+Animation/Clip = "Ready"

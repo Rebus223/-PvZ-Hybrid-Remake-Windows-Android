@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dt8xjmuov1cyk"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_76y68"]
+[ext_resource type="Script" uid="uid://cf15uy0gwwmug" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/Scene/TowerDefensePlantPowShroom.cs" id="2_bn2j2"]
+[ext_resource type="Resource" uid="uid://80kclfb345gl" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/Config/TowerDefensePlantPowShroom.tres" id="3_r2o21"]
+[ext_resource type="PackedScene" uid="uid://nmttsn3aseti" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/PowShroom.tscn" id="4_fu452"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_l5n71"]
+[ext_resource type="Texture2D" uid="uid://6cjuvksuodc4" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/PowShroom_puff1.png" id="7_pkn2y"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_kdu1s"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="13_nucl0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/PowShroom/Scene/TowerDefensePlantPowShroomComponentSet.tres" id="AttackComponentSet"]
+
+[sub_resource type="Curve" id="Curve_8wwub"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.589744, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4p3xn"]
+curve = SubResource("Curve_8wwub")
+
+[sub_resource type="Curve" id="Curve_snlq4"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 38.1566), 0.0, 0.0, 0, 0, Vector2(0.535897, 100), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rw0y7"]
+curve = SubResource("Curve_snlq4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxw42"]
+lifetime_randomness = 0.38
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 1.0
+flatness = 0.552
+initial_velocity_min = 240.58
+initial_velocity_max = 788.5
+gravity = Vector3(0, 0, 0)
+damping_min = 3.199
+damping_max = 36.884
+damping_curve = SubResource("CurveTexture_rw0y7")
+scale_min = 0.6
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_4p3xn")
+
+[sub_resource type="Resource" id="Resource_2up1c"]
+script = ExtResource("13_nucl0")
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[node name="TowerDefensePlantPowShroom" unique_id=1723293125 node_paths=PackedStringArray("sprite") instance=ExtResource("1_76y68")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_bn2j2")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 2.0
+restTime = 30.0
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_r2o21")
+sprite = NodePath("SpriteGroup/TransformPoint/PowShroom")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 45)
+scale = Vector2(1.2093, 1.47222)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 38)
+
+[node name="PowShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=798667950 instance=ExtResource("4_fu452")]
+position = Vector2(-6, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PowShroom" index="0" unique_id=641422380]
+script = ExtResource("6_l5n71")
+followSlotId = 11
+Layer = 11
+drawLayerId = 11
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PowShroom/AdobeAnimateSlot" index="0" unique_id=1995692599]
+position = Vector2(-5.1522026, 23.132431)
+
+[node name="FireParticles" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/PowShroom/AdobeAnimateSlot" index="1" unique_id=241888988]
+unique_name_in_owner = true
+position = Vector2(11.539499, 20.050066)
+scale = Vector2(1.5, 1.5)
+emitting = false
+amount = 64
+texture = ExtResource("7_pkn2y")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")

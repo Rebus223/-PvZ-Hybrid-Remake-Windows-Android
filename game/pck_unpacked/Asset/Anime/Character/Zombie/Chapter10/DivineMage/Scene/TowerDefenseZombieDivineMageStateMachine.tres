@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://dd7lrnycongkc"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="r_38w20"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="r_cdu9v"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="r_l9jzk"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="r_ya6b6"]
+
+[sub_resource type="Resource" id="Resource_4l4ys"]
+script = ExtResource("r_cdu9v")
+StableId = "zombie.mage.cast"
+DisplayName = &"Cast"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Resource_c9t40"]
+script = ExtResource("r_ya6b6")
+StableId = "zombie.mage.to_cast"
+SourceStateId = "character.root"
+TargetStateId = "zombie.mage.cast"
+EventName = &"ToMageCast"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("r_38w20")
+DefinitionId = "builtin.character.zombie.divinemage"
+BaseDefinition = ExtResource("r_l9jzk")
+States = Array[ExtResource("r_cdu9v")]([SubResource("Resource_4l4ys")])
+Transitions = Array[ExtResource("r_ya6b6")]([SubResource("Resource_c9t40")])

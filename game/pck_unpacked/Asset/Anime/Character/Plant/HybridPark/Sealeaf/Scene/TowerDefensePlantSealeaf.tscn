@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bghtliovltp51"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_0k2xa"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/HybridPark/Sealeaf/Scene/TowerDefensePlantSealeafComponentSet.tres" id="2_lq70o"]
+[ext_resource type="Script" uid="uid://r6og8gk4ug1l" path="res://Asset/Anime/Character/Plant/HybridPark/Sealeaf/Scene/TowerDefensePlantSealeaf.cs" id="3_dgkl2"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="4_n1k31"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_an24u"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_o67fr"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="7_lnv87"]
+[ext_resource type="Resource" uid="uid://bwq74j007vxj3" path="res://Asset/Anime/Character/Plant/HybridPark/Sealeaf/Config/TowerDefensePlantSealeaf.tres" id="8_6ihr6"]
+[ext_resource type="PackedScene" uid="uid://65bk1iqw72tu" path="res://Asset/Anime/Character/Plant/HybridPark/Sealeaf/Sealeaf.tscn" id="9_2s6fx"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="10_x07xd"]
+
+[sub_resource type="Resource" id="Resource_50fbc"]
+script = ExtResource("7_lnv87")
+projectileName = &"Puff"
+catapultHeight = 400.0
+
+[node name="TowerDefensePlantSealeaf" unique_id=432662411 node_paths=PackedStringArray("sprite") instance=ExtResource("1_0k2xa")]
+ComponentSet = ExtResource("2_lq70o")
+showHealthOffset = Vector2(0, 30)
+script = ExtResource("3_dgkl2")
+HitBoxDefinition = ExtResource("4_n1k31")
+fireInterval = 1.5
+fireNum = 1
+projectileData = SubResource("Resource_50fbc")
+config = ExtResource("8_6ihr6")
+sleepAnimeClip = "Sleep"
+sprite = NodePath("SpriteGroup/TransformPoint/Sealeaf")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+z_index = -10
+position = Vector2(0, 24)
+scale = Vector2(0.821918, 0.77551)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0.5, 44.5)
+
+[node name="Sealeaf" parent="SpriteGroup/TransformPoint" index="0" unique_id=1974136355 instance=ExtResource("9_2s6fx")]
+position = Vector2(-0.5, -44.5)
+offset = Vector2(-40, -18.411245)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Sealeaf" index="0" unique_id=663617539]
+script = ExtResource("10_x07xd")
+followSlotId = 7
+Layer = 7
+drawLayerId = 7
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Sealeaf/AdobeAnimateSlot" index="0" unique_id=397128645]
+position = Vector2(10.015534, 5.702739)

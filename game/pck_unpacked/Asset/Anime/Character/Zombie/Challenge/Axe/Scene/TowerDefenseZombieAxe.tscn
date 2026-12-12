@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bkhbcqs4mr8ai"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_b7621"]
+[ext_resource type="Script" uid="uid://c8haqr7dutwc0" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Scene/TowerDefenseZombieAxe.cs" id="2_8phnw"]
+[ext_resource type="Resource" uid="uid://crlxu7nn2kras" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Config/TowerDefenseZombieAxe.tres" id="3_nk2ti"]
+[ext_resource type="Resource" uid="uid://ccsadnxj1r2nw" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/DamagePoint/Config/ZombieAxeDamagePointArm.tres" id="4_13so7"]
+[ext_resource type="Resource" uid="uid://dq1yfraxd288l" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorAxe.tres" id="6_bk6pa"]
+[ext_resource type="Resource" uid="uid://de4uav1ecgh01" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorCone.tres" id="7_wt7k1"]
+[ext_resource type="Resource" uid="uid://u3oinlsw7w58" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorBucket.tres" id="8_hb6mr"]
+[ext_resource type="Resource" uid="uid://c5s7entg7tll" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/DamagePoint/Config/ZombieAxeDamagePointHead.tres" id="8_qt5f8"]
+[ext_resource type="Resource" uid="uid://c3vi037hqf3o1" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorHelmet.tres" id="9_51qp1"]
+[ext_resource type="Resource" uid="uid://yvw45jwk4m42" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorBlackHelmet.tres" id="10_jjq57"]
+[ext_resource type="Resource" uid="uid://klkmmp4ljwgc" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Armor/Config/ZombieAxeArmorSpecialHelmet.tres" id="11_c3noa"]
+[ext_resource type="PackedScene" uid="uid://b0cbgf64rcjev" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/ZombieAxe.tscn" id="11_rj0r2"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="18_n103y"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="18_q0ppb"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Scene/TowerDefenseZombieAxeStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/Axe/Scene/TowerDefenseZombieAxeComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieAxe" unique_id=1485644322 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_b7621")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_8phnw")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "Axe"
+useAttackDps = false
+swimAnimeClip = "Swim"
+attackAnimeClip = "Attack"
+attackWaterAnimeClip = "WaterAttack"
+dieWaterAnimeClip = "WaterDeath"
+waterHeight = 15.0
+config = ExtResource("3_nk2ti")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieAxe")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_13so7"),
+"Axe": ExtResource("6_bk6pa"),
+"BlackHelmet": ExtResource("10_jjq57"),
+"Bucket": ExtResource("8_hb6mr"),
+"Cone": ExtResource("7_wt7k1"),
+"Head": ExtResource("8_qt5f8"),
+"Helmet": ExtResource("9_51qp1"),
+"SpecialHelmet": ExtResource("11_c3noa")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieAxe/ArmSlot"),
+"Axe": NodePath("SpriteGroup/TransformPoint/ZombieAxe/AxeSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieAxe/HeadSlot")
+}
+currentArmor = Array[String](["Axe"])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieAxe" parent="SpriteGroup/TransformPoint" index="0" unique_id=187105600 instance=ExtResource("11_rj0r2")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieAxe" index="0" unique_id=313735605]
+drawLayerId = -2
+position = Vector2(-21.957998, -48.76593)
+rotation = -0.02509827
+scale = Vector2(0.7405973, 0.7405973)
+Layer = 16
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieAxe" index="1" unique_id=449739607]
+position = Vector2(14.367545, 0.42752647)
+rotation = -0.2948981
+scale = Vector2(0.7358462, 0.7414997)
+skew = 0.030918717
+Layer = 20
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieAxe" index="2" unique_id=1629898313]
+visible = false
+Layer = 1
+
+[node name="AxeSlot" parent="SpriteGroup/TransformPoint/ZombieAxe" index="3" unique_id=1524035924]
+position = Vector2(-33.136383, 28.795734)
+rotation = 0.023195505
+scale = Vector2(0.79995686, 0.79995686)
+Layer = 5

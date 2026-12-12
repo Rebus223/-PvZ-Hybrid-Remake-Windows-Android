@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://mh1ux5n3dh8o"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x66_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ry4kq"]
+[ext_resource type="Script" uid="uid://0a44vnyo6o0r" path="res://Asset/Anime/Character/Plant/Star/PeaVase/Scene/TowerDefensePlantPeaVase.cs" id="2_wgn6g"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_vmbn1"]
+[ext_resource type="Script" uid="uid://ce1i8olrvxerv" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHitBack.cs" id="5_2cv1p"]
+[ext_resource type="Resource" uid="uid://blm2dm3the5ms" path="res://Asset/Anime/Character/Plant/Star/PeaVase/Config/TowerDefensePlantPeaVase.tres" id="7_ag13g"]
+[ext_resource type="PackedScene" uid="uid://dh276v8lm80nd" path="res://Asset/Anime/Character/Plant/Star/PeaVase/PeaVase.tscn" id="8_wl5es"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="9_tk4u1"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="10_uj8lm"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="12_1vaco"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/PeaVase/Scene/TowerDefensePlantPeaVaseComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="14_85jbb"]
+[sub_resource type="Resource" id="Resource_bpm85"]
+script = ExtResource("5_2cv1p")
+length = 0.5
+metadata/_custom_type_script = "uid://ce1i8olrvxerv"
+
+[sub_resource type="Resource" id="Resource_85jbb"]
+script = ExtResource("12_1vaco")
+num = 100.0
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[node name="TowerDefensePlantPeaVase" unique_id=1831369692 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ry4kq")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_wgn6g")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+FireInterval = 1.5
+FireNum = 1
+ProjectileName = "Pea"
+EventList = Array[ExtResource("3_vmbn1")]([SubResource("Resource_bpm85"), SubResource("Resource_85jbb")])
+config = ExtResource("7_ag13g")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaVase")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-0.5, 36.5)
+
+[node name="PeaVase" parent="SpriteGroup/TransformPoint" index="0" unique_id=699682087 instance=ExtResource("8_wl5es")]
+position = Vector2(0.5, -36.5)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaVase" index="0" unique_id=1437382797]
+script = ExtResource("9_tk4u1")
+followSlotId = 4
+drawLayerId = 4
+useRotate = false
+useScale = false
+useSkew = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaVase/AdobeAnimateSlot" index="0" unique_id=105054091]
+position = Vector2(11.599999, 13.15)
+
+[node name="ZombieWaterLine" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=969276371 instance=ExtResource("10_uj8lm")]
+visible = false
+position = Vector2(2, 1)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])

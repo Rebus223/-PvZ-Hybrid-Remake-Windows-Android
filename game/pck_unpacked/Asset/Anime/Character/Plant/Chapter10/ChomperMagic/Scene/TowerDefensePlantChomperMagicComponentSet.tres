@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://b7jxp4ww47gri"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_h4618"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="4_6jwkj"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_k04ki"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="5_eni5n"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_ac0gr"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="7_m3sxg"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="8_88rre"]
+
+[sub_resource type="SegmentShape2D" id="9_bj9nw"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="10_56t5e"]
+script = ExtResource("6_ac0gr")
+Geometry = SubResource("9_bj9nw")
+
+[sub_resource type="Resource" id="12_mkcyp"]
+script = ExtResource("4_6jwkj")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("6_ac0gr")]([SubResource("10_56t5e")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ChomperMagic")
+attackAnimeClipsArray = Array[String](["Bite"])
+attackAnimeClips = "Bite"
+attackEventName = "fire"
+attackAnimeTimeScale = 2.0
+attackIntervalOffset = 0.0
+checkLine = true
+checkGravestone = false
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter10.chompermagic.scene.towerdefenseplantchompermagic.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_eni5n")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("8_88rre")
+ParentSet = ExtResource("7_m3sxg")
+Components = Array[ExtResource("1_h4618")]([SubResource("12_mkcyp")])

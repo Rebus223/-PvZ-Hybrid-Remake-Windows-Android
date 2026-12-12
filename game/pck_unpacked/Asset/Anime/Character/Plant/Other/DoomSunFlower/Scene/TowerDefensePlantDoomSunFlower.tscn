@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dflu431hxy4cp"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_srgno"]
+[ext_resource type="Script" uid="uid://cgvlumppwhdok" path="res://Asset/Anime/Character/Plant/Other/DoomSunFlower/Scene/TowerDefensePlantDoomSunFlower.cs" id="2_1nk49"]
+[ext_resource type="Resource" uid="uid://bg3gsc5grqqov" path="res://Asset/Anime/Character/Plant/Other/DoomSunFlower/Config/TowerDefensePlantDoomSunFlower.tres" id="3_km6sl"]
+[ext_resource type="Resource" uid="uid://b7pr56x8aojl6" path="res://Asset/Anime/Character/Plant/Other/DoomSunFlower/Scene/TowerDefensePlantDoomSunFlowerComponentSet.tres" id="4_mir5b"]
+[ext_resource type="PackedScene" uid="uid://cn0tyeerwq4pv" path="res://Asset/Anime/Character/Plant/Other/DoomSunFlower/DoomSunFlower.tscn" id="5_hdnsf"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="3_u4191"]
+
+[node name="TowerDefensePlantDoomSunFlower" node_paths=PackedStringArray("sprite") instance=ExtResource("1_srgno")]
+script = ExtResource("2_1nk49")
+ComponentSet = ExtResource("4_mir5b")
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_km6sl")
+sprite = NodePath("SpriteGroup/TransformPoint/DoomSunFlower")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-5, 36.5)
+scale = Vector2(1, 1)
+
+[node name="DoomSunFlower" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_hdnsf")]
+offset = Vector2(-37, -77.5)
+position = Vector2(0, 0)
+
+[node name="SunSlot" type="Node2D" parent="SpriteGroup/TransformPoint/DoomSunFlower"]
+script = ExtResource("3_u4191")
+followSlotId = 9
+drawLayerId = 9
+offset = Vector2(28.5, 21.5)
+
+[node name="SunMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/DoomSunFlower/SunSlot"]
+unique_name_in_owner = true
+
+[editable path="SpriteGroup/TransformPoint/DoomSunFlower"]

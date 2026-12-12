@@ -1,0 +1,253 @@
+[gd_scene load_steps=12 format=3 uid="uid://c8m0d1t7fs1"]
+
+[ext_resource type="Script" path="res://addons/ModEditor/FileSystem/GUI/XWFileSystemPanel.cs" id="1_fs"]
+[ext_resource type="PackedScene" path="res://addons/ModEditor/FileSystem/GUI/Tree/XWFileSystemTree.tscn" id="2_tree"]
+[ext_resource type="PackedScene" path="res://addons/ModEditor/FileSystem/GUI/List/XWFileSystemList.tscn" id="3_list"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Back.svg" id="4_back"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Forward.svg" id="5_forward"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Reload.svg" id="6_reload"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Panels2.svg" id="7_panels"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Search.svg" id="8_search"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/Sort.svg" id="9_sort"]
+[ext_resource type="Texture2D" path="res://addons/ModEditor/Icons/FileThumbnail.svg" id="10_thumb"]
+[ext_resource type="PackedScene" path="res://addons/AdobeAnimateEditor/Inspector/AdobeAnimateInspectorPreview.tscn" id="11_animation_preview"]
+
+[node name="XWFileSystemPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(200, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_fs")
+
+[node name="TopVBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ToolbarHBox" type="HBoxContainer" parent="TopVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NavHBox" type="HBoxContainer" parent="TopVBox/ToolbarHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ButtonHistPrev" type="Button" parent="TopVBox/ToolbarHBox/NavHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "后退"
+focus_mode = 0
+disabled = true
+flat = true
+icon = ExtResource("4_back")
+
+[node name="ButtonHistNext" type="Button" parent="TopVBox/ToolbarHBox/NavHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "前进"
+focus_mode = 0
+disabled = true
+flat = true
+icon = ExtResource("5_forward")
+
+[node name="CurrentPathLineEdit" type="LineEdit" parent="TopVBox/ToolbarHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "路径"
+clear_button_enabled = true
+
+[node name="ButtonReload" type="Button" parent="TopVBox/ToolbarHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "刷新文件系统"
+focus_mode = 0
+flat = true
+icon = ExtResource("6_reload")
+
+[node name="ButtonCreate" type="MenuButton" parent="TopVBox/ToolbarHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 30)
+layout_mode = 2
+tooltip_text = "创建 Mod 资源、脚本、蓝图或场景"
+focus_mode = 0
+text = "创建"
+flat = true
+
+[node name="ButtonToggleDisplayMode" type="Button" parent="TopVBox/ToolbarHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "切换分割模式"
+focus_mode = 0
+flat = true
+icon = ExtResource("7_panels")
+
+[node name="Toolbar2HBox" type="HBoxContainer" parent="TopVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TreeSearchBox" type="LineEdit" parent="TopVBox/Toolbar2HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "筛选文件"
+clear_button_enabled = true
+right_icon = ExtResource("8_search")
+
+[node name="TreeButtonSort" type="MenuButton" parent="TopVBox/Toolbar2HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "排序"
+focus_mode = 0
+flat = true
+icon = ExtResource("9_sort")
+
+[node name="SplitBox" type="SplitContainer" parent="TopVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical = true
+
+[node name="FileTree" parent="TopVBox/SplitBox" instance=ExtResource("2_tree")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="FileListVBox" type="VBoxContainer" parent="TopVBox/SplitBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PathHBox" type="HBoxContainer" parent="TopVBox/SplitBox/FileListVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FileListButtonSort" type="MenuButton" parent="TopVBox/SplitBox/FileListVBox/PathHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "排序"
+focus_mode = 0
+flat = true
+icon = ExtResource("9_sort")
+
+[node name="ButtonFileListDisplayMode" type="Button" parent="TopVBox/SplitBox/FileListVBox/PathHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "切换缩略图/列表视图"
+focus_mode = 0
+flat = true
+icon = ExtResource("10_thumb")
+
+[node name="FileList" parent="TopVBox/SplitBox/FileListVBox" instance=ExtResource("3_list")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScanningVBox" type="VBoxContainer" parent="TopVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ScanningLabel" type="Label" parent="TopVBox/ScanningVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "正在扫描文件，请稍候..."
+horizontal_alignment = 1
+
+[node name="ScanningProgress" type="ProgressBar" parent="TopVBox/ScanningVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewSection" type="VBoxContainer" parent="TopVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PreviewHeader" type="Button" parent="TopVBox/PreviewSection"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "预览"
+flat = true
+icon = ExtResource("10_thumb")
+alignment = 0
+
+[node name="PreviewContainer" type="VBoxContainer" parent="TopVBox/PreviewSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="PreviewTextureBackground" type="PanelContainer" parent="TopVBox/PreviewSection/PreviewContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewTextureRect" type="TextureRect" parent="TopVBox/PreviewSection/PreviewContainer/PreviewTextureBackground"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationFilePreview" parent="TopVBox/PreviewSection/PreviewContainer" instance=ExtResource("11_animation_preview")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+
+[node name="PreviewFileNameLabel" type="Label" parent="TopVBox/PreviewSection/PreviewContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="TreePopupMenu" type="PopupMenu" parent="."]
+unique_name_in_owner = true
+
+[node name="FileListPopupMenu" type="PopupMenu" parent="."]
+unique_name_in_owner = true
+
+[node name="AnimationImportFileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Импортировать анимацию Adobe Animate"
+initial_position = 1
+size = Vector2i(700, 500)
+min_size = Vector2i(620, 420)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.xfl, *.fla ; Adobe Animate XFL/FLA")
+
+[node name="NewTextFileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "新建文本文件"
+initial_position = 1
+size = Vector2i(600, 400)
+min_size = Vector2i(520, 360)
+file_mode = 4
+access = 2
+current_file = "new_file.txt"
+filters = PackedStringArray("*.txt ; Text File")
+
+[node name="MoveToDirectoryDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "移动到..."
+initial_position = 1
+size = Vector2i(600, 400)
+min_size = Vector2i(520, 360)
+file_mode = 2
+access = 2

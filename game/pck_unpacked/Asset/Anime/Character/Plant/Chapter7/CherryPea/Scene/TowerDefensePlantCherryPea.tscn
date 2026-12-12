@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dgvhfetffmmpl"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_5aam6"]
+[ext_resource type="Script" uid="uid://dcnc2i7njdrl5" path="res://Asset/Anime/Character/Plant/Chapter7/CherryPea/Scene/TowerDefensePlantCherryPea.cs" id="2_kj8qh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/CherryPea/Scene/TowerDefensePlantCherryPeaComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="Resource" uid="uid://cequo0sm88qb7" path="res://Asset/Anime/Character/Plant/Chapter7/CherryPea/Config/TowerDefensePlantCherryPea.tres" id="6_s6fed"]
+[ext_resource type="PackedScene" uid="uid://cjstmsdlvtkht" path="res://Asset/Anime/Character/Plant/Chapter7/CherryPea/CherryPea.tscn" id="7_1te6a"]
+[ext_resource type="PackedScene" uid="uid://h0q3x402dw2w" path="res://Prefab/Particles/Explosion/PeaBombExplosion/PeaBombExplosion.tscn" id="7_ixt1c"]
+
+[node name="TowerDefensePlantCherryPea" unique_id=1966053526 node_paths=PackedStringArray("sprite") instance=ExtResource("1_5aam6")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_kj8qh")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("6_s6fed")
+sprite = NodePath("SpriteGroup/TransformPoint/CherryPea")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3, 30)
+
+[node name="CherryPea" parent="SpriteGroup/TransformPoint" index="0" unique_id=1040141323 instance=ExtResource("7_1te6a")]
+position = Vector2(-3, -30)
+offset = Vector2(-40.541546, -40.196728)

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://d1ny5fh40bc4t"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_w6rss"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="2_ocoyw"]
+[ext_resource type="Script" uid="uid://bmkv1dm4bxsfi" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventFrost.cs" id="3_jfcm7"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="4_gwhtp"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="5_4fzlj"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_ed6v9"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="7_ufx0e"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="8_b9n54"]
+
+[ext_resource type="Texture2D" uid="uid://c4ce4euj4smmu" path="res://Asset/Anime/Character/Plant/HybridPark/FrostShroom/IceFrost.png" id="9_t2p7d"]
+
+[sub_resource type="SegmentShape2D" id="9_kx2cb"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="10_ee1r5"]
+script = ExtResource("6_ed6v9")
+Geometry = SubResource("9_kx2cb")
+
+[sub_resource type="Resource" id="11_s2c9m"]
+script = ExtResource("3_jfcm7")
+num = 20.0
+texture = ExtResource("9_t2p7d")
+metadata/_custom_type_script = "uid://bmkv1dm4bxsfi"
+
+[sub_resource type="Resource" id="12_7qnb8"]
+script = ExtResource("4_gwhtp")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("6_ed6v9")]([SubResource("10_ee1r5")])
+spritePath = NodePath("SpriteGroup/TransformPoint/FrostShroom")
+attackAnimeClipsArray = Array[String](["Fire"])
+attackAnimeClips = "Fire"
+attackEventName = "fire"
+attackAnimeTimeScale = 3.0
+eventList = Array[ExtResource("2_ocoyw")]([SubResource("11_s2c9m")])
+checkLine = true
+checkHeight = true
+damageIgnoreHeight = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.hybridpark.frostshroom.scene.towerdefenseplantfrostshroom.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_4fzlj")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("8_b9n54")
+ParentSet = ExtResource("7_ufx0e")
+Components = Array[ExtResource("1_w6rss")]([SubResource("12_7qnb8")])

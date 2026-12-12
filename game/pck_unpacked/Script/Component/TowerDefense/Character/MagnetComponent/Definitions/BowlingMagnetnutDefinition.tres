@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MagnetComponentDefinition" format=3 uid="uid://b88kp65at0gj2"]
+
+[ext_resource type="Script" uid="uid://b7fnmxkhv541o" path="res://Script/Component/TowerDefense/Character/MagnetComponent/MagnetComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Resource" uid="uid://b1wm86anngnv1" path="res://Script/Component/TowerDefense/Character/MagnetComponent/MagnetComponentStateMachine.tres" id="2_state"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_check"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="CheckShape"]
+script = ExtResource("3_shape")
+Geometry = SubResource("RectangleShape_check")
+
+[resource]
+script = ExtResource("1_definition")
+checkShape = SubResource("CheckShape")
+checkRange = Vector2(1.5, 1.5)
+posMarkerPath = NodePath("SpriteGroup/TransformPoint/Magnetnut/AdobeAnimateSlot/Marker2D")
+ComponentTypeId = "MagnetComponent"
+DefinitionId = "builtin.component.magnet.bowling_magnetnut"
+InstanceId = "character.magnet"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state")
+LegacyNodeNames = Array[StringName]([&"MagnetComponent"])

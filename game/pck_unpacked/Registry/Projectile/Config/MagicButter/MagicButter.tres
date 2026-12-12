@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://b3scv2hf8j4sb"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="1_u9ev8"]
+[ext_resource type="PackedScene" uid="uid://c3w1revcrimoq" path="res://Registry/Projectile/Config/MagicButter/Sprite/ProjectileMagicButter.tscn" id="2_a4oco"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="3_a9erj"]
+[ext_resource type="Script" uid="uid://bys87hek0cjjw" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffMagicBurn.cs" id="4_ewyei"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="5_rnhrc"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_o9jdu"]
+[ext_resource type="PackedScene" uid="uid://c46ailtq0igf3" path="res://Prefab/ProjectileEffect/MagicCornBlow/TowerDefenseProjectileEffectMagicCornBlow.tscn" id="7_oiirg"]
+[ext_resource type="Script" uid="uid://cyitbexj6bhrt" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffButter.cs" id="8_wrsn2"]
+[ext_resource type="Texture2D" uid="uid://ch35toap2n8hm" path="res://Registry/Projectile/Config/MagicButter/Sprite/CornMaster_butter_splat.png" id="9_hxjr6"]
+
+[sub_resource type="Resource" id="Resource_zjob1"]
+script = ExtResource("4_ewyei")
+time = 4.0
+effectScene = ExtResource("7_oiirg")
+
+[sub_resource type="Resource" id="Resource_e8454"]
+script = ExtResource("8_wrsn2")
+time = 4.0
+splatTexture = ExtResource("9_hxjr6")
+
+[sub_resource type="Resource" id="Resource_2zzu2"]
+script = ExtResource("5_rnhrc")
+buffList = Array[ExtResource("3_a9erj")]([SubResource("Resource_zjob1"), SubResource("Resource_e8454")])
+
+[resource]
+script = ExtResource("1_u9ev8")
+name = "MagicButter"
+baseDamage = 40.0
+projectileScene = ExtResource("2_a4oco")
+hitTargetEventList = Array[ExtResource("6_o9jdu")]([SubResource("Resource_2zzu2")])
+isMagic = true
+rotateScale = 5.0

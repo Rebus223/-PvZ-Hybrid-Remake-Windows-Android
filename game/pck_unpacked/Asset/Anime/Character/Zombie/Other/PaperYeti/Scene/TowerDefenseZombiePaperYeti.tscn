@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://234b7mbn3u2h"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_jlcg0"]
+[ext_resource type="Script" uid="uid://cg4m4xfx5bvwy" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/Scene/TowerDefenseZombiePaperYeti.cs" id="2_60c1a"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="3_mcsdo"]
+[ext_resource type="Resource" uid="uid://xrpqks6htmuf" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/Scene/TowerDefenseZombiePaperYetiStateMachine.tres" id="4_pnxa6"]
+[ext_resource type="Resource" uid="uid://hwjrpqxc4hpi" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/Config/TowerDefenseZombiePaperYeti.tres" id="5_ha5gl"]
+[ext_resource type="Resource" uid="uid://b7gk10hlyahhr" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/DamagePoint/Config/ZombiePaperYetiDamagePointArm.tres" id="6_k6ccq"]
+[ext_resource type="Resource" uid="uid://c1dn44oub4v63" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/DamagePoint/Config/ZombiePaperYetiDamagePointHead.tres" id="10_2ivxj"]
+[ext_resource type="PackedScene" uid="uid://1ubjtvayf4hc" path="res://Asset/Anime/Character/Zombie/Other/PaperYeti/ZombiePaperYeti.tscn" id="13_6jr1a"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="14_kee5v"]
+
+[node name="TowerDefenseZombiePaperYeti" unique_id=734343335 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_jlcg0")]
+script = ExtResource("2_60c1a")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombiePaperYeti/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 20.0
+HitBoxDefinition = ExtResource("3_mcsdo")
+MainStateMachineDefinition = ExtResource("4_pnxa6")
+config = ExtResource("5_ha5gl")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePaperYeti")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePaperYeti/HeadSlot")
+damagePart = {
+"Arm": ExtResource("6_k6ccq"),
+"Head": ExtResource("10_2ivxj")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePaperYeti/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePaperYeti/HeadSlot")
+}
+currentArmor = Array[String](["Paper"])
+currentCustom = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombiePaperYeti" parent="SpriteGroup/TransformPoint" index="0" unique_id=552175161 instance=ExtResource("13_6jr1a")]
+position = Vector2(-16, -37)
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombiePaperYeti" index="0" unique_id=1032916367]
+position = Vector2(-9.863146, -39.156715)
+rotation = -0.06521757
+layerVisible = Array[bool]([false, true, false])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePaperYeti" index="1" unique_id=1415550513]
+position = Vector2(-21.65887, -49.002716)
+rotation = -0.23086372
+scale = Vector2(0.79866946, 0.79866946)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePaperYeti" index="2" unique_id=1542697994]
+position = Vector2(9.413002, -1.6339054)
+rotation = -0.14929022
+scale = Vector2(0.6994886, 0.6994886)
+
+[node name="PaperSlot" parent="SpriteGroup/TransformPoint/ZombiePaperYeti" index="3" unique_id=510406270]
+position = Vector2(-25.70026, -0.026725769)
+rotation = -0.017560031
+scale = Vector2(0.70158476, 0.70158476)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePaperYeti" index="4" unique_id=981302551]
+position = Vector2(-75.90495, 45)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=2036502769 instance=ExtResource("14_kee5v")]
+visible = false
+position = Vector2(3, -36)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombiePaperYeti"]

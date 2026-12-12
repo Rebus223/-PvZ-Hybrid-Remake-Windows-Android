@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://6ojey5df2i0b"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_fgvdc"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="2_b719w"]
+[ext_resource type="PackedScene" uid="uid://dj8ih1t65rrv5" path="res://Prefab/Particles/Explosion/SquashBombExplosion/SquashBombExplosion.tscn" id="3_t81he"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="4_wfn5b"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_w06hf"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="6_q31ul"]
+
+[sub_resource type="Resource" id="Resource_clkeu"]
+script = ExtResource("2_b719w")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="Resource_lkywa"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="Resource_pi5xq"]
+script = ExtResource("5_w06hf")
+Geometry = SubResource("Resource_lkywa")
+
+[resource]
+script = ExtResource("4_wfn5b")
+spritePath = NodePath("SpriteGroup/TransformPoint/SquashBomb")
+explodeEvent = Array[ExtResource("1_fgvdc")]([SubResource("Resource_clkeu")])
+explodeEffect = ExtResource("3_t81he")
+explodeShape = SubResource("Resource_pi5xq")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.hybridpark.squashbomb.scene.towerdefenseplantsquashbomb.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("6_q31ul")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

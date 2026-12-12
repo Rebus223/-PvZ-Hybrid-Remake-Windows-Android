@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileConfig" format=3 uid="uid://diyais5684w8r"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_rhhxi"]
+[ext_resource type="Script" uid="uid://btcb6o6dapi65" path="res://Resource/TowerDefense/Character/Event/Special/TowerDefenseCharacterEventSnowBallSpawn.cs" id="2_qgdsy"]
+[ext_resource type="Script" uid="uid://bnjk36vrtiyu5" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventDestroy.cs" id="3_gj33d"]
+[ext_resource type="Script" uid="uid://0apo0oqrjenb" path="res://Resource/TowerDefense/Character/Event/Condition/TowerDefenseCharacterEventConditionHitpointBelow.cs" id="3_kmrpn"]
+[ext_resource type="PackedScene" uid="uid://cpmsiylayixf2" path="res://Asset/Config/Projectile/SnowBullet/SnowBullet/ProjectileSnowBullet.tscn" id="4_gj33d"]
+[ext_resource type="Script" uid="uid://3a448lphbsvn" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventIceSpeedDown.cs" id="4_qgdsy"]
+[ext_resource type="Script" uid="uid://bk3bi1tbywdrl" path="res://Resource/TowerDefense/Projectile/TowerDefenseProjectileConfig.cs" id="5_0kwcl"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="6_0kwcl"]
+[ext_resource type="PackedScene" uid="uid://bmlgjv0djieap" path="res://Prefab/Particles/Splats/SnowPeaSplats/TowerDefenseEffectParticlesSnowPeaSplats.tscn" id="8_gj33d"]
+
+[sub_resource type="Resource" id="Resource_rhhxi"]
+script = ExtResource("2_qgdsy")
+metadata/_custom_type_script = "uid://btcb6o6dapi65"
+
+[sub_resource type="Resource" id="Resource_0kwcl"]
+script = ExtResource("3_gj33d")
+metadata/_custom_type_script = "uid://bnjk36vrtiyu5"
+
+[sub_resource type="Resource" id="Resource_qgdsy"]
+script = ExtResource("3_kmrpn")
+eventList = Array[ExtResource("1_rhhxi")]([SubResource("Resource_rhhxi"), SubResource("Resource_0kwcl")])
+percentage = 0.15
+metadata/_custom_type_script = "uid://0apo0oqrjenb"
+
+[sub_resource type="Resource" id="Resource_kmrpn"]
+script = ExtResource("4_qgdsy")
+metadata/_custom_type_script = "uid://3a448lphbsvn"
+
+[resource]
+script = ExtResource("5_0kwcl")
+name = "SnowBullet"
+damageFlags = 195
+baseDamage = 60.0
+projectileScene = ExtResource("4_gj33d")
+splatScene = ExtResource("8_gj33d")
+hitCharacterEventList = Array[ExtResource("1_rhhxi")]([SubResource("Resource_qgdsy"), SubResource("Resource_kmrpn")])
+collisionFlags = 1
+catapultHeight = 400.0

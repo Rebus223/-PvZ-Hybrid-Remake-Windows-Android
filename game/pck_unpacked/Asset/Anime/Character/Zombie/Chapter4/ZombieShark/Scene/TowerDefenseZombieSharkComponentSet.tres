@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://b5ys1a3tvvk2s"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_4glh0"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/ChomperComponent/Definitions/ZombieSharkDefinition.tres" id="3_chomper"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_55p8p"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AttackCollisionShapeScript"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Smash"
+useParentHitBox = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter4.zombieshark.scene.towerdefensezombieshark.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="AttackCollisionGeometry_0"]
+size = Vector2(49, 56)
+
+[sub_resource type="Resource" id="AttackCollisionShape_0"]
+script = ExtResource("AttackCollisionShapeScript")
+Geometry = SubResource("AttackCollisionGeometry_0")
+LocalTransform = Transform2D(1, 0, 0, 1, -0.5, -1)
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+checkShapeResources = Array[ExtResource("AttackCollisionShapeScript")]([SubResource("AttackCollisionShape_0")])
+checkIntreval = 0
+useCheckAreaGridColumn = true
+checkLine = true
+checkBowling = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter4.zombieshark.scene.towerdefensezombieshark.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_4glh0")]([ExtResource("3_chomper"), SubResource("Attack0_Definition"), SubResource("Attack1_Definition")])

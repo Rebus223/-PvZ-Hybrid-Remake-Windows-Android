@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://bhqecss20rwpb"]
+
+[ext_resource type="Script" uid="uid://bj1pephwth7d3" path="res://Prefab/TowerDefense/GUI/InGame/Packet/TowerDefenseInGamePacketShow.cs" id="1_dww2x"]
+[ext_resource type="Script" uid="uid://cn2x0sqnw2rrd" path="res://Registry/DropItem/DropItemCardVisual.cs" id="drop_art"]
+[ext_resource type="Texture2D" uid="uid://bwksngvkn16cd" path="res://Asset/Texture/TowerDefense/Packet/PC/PacketNormal.png" id="2_hva32"]
+[ext_resource type="FontFile" uid="uid://dww00k8yk5k72" path="res://Asset/Font/wryh+pico12num.ttf" id="3_psboq"]
+[ext_resource type="Texture2D" uid="uid://ca5pe3bkj7p1v" path="res://Asset/Texture/TowerDefense/Packet/PacketSelect.png" id="4_6c6ap"]
+[ext_resource type="Texture2D" uid="uid://bd0qke87q6iwv" path="res://Asset/Texture/TowerDefense/Packet/PacketloveIdle.png" id="5_dbi27"]
+[ext_resource type="Texture2D" uid="uid://ytufqji3xe0p" path="res://Asset/Texture/TowerDefense/Packet/Packetlove.png" id="6_65q2y"]
+[ext_resource type="PackedScene" uid="uid://bhh76tmil13cb" path="res://Script/Component/MoveComponent/MoveComponent.tscn" id="7_65q2y"]
+
+[sub_resource type="Gradient" id="Gradient_p062k"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.564706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t8t4b"]
+gradient = SubResource("Gradient_p062k")
+width = 50
+height = 70
+
+[node name="TowerDefenseInGamePacketShow" type="Control" unique_id=65087349]
+light_mask = 0
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_dww2x")
+
+[node name="Body" type="Control" parent="." unique_id=1587815330]
+unique_name_in_owner = true
+light_mask = 0
+anchors_preset = 0
+mouse_filter = 1
+
+[node name="Layout" type="Control" parent="Body" unique_id=170293585]
+unique_name_in_owner = true
+light_mask = 0
+anchors_preset = 0
+mouse_filter = 1
+
+[node name="BackgroundTexture" type="TextureRect" parent="Body/Layout" unique_id=700551213]
+unique_name_in_owner = true
+light_mask = 0
+layout_mode = 0
+offset_left = -24.0
+offset_top = -32.0
+offset_right = 26.0
+offset_bottom = 38.0
+texture = ExtResource("2_hva32")
+expand_mode = 1
+
+[node name="PreviewClip" type="Control" parent="Body/Layout/BackgroundTexture" unique_id=1897292171]
+unique_name_in_owner = true
+light_mask = 0
+clip_contents = true
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 6.0
+offset_right = 47.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="PreviewSpriteNode" type="Control" parent="Body/Layout/BackgroundTexture/PreviewClip" unique_id=1584375990]
+unique_name_in_owner = true
+light_mask = 0
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="DropItemArt" type="Control" parent="Body/Layout/BackgroundTexture"]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("drop_art")
+light_mask = 0
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="Control" parent="Body/Layout/BackgroundTexture/DropItemArt"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="Image" type="Sprite2D" parent="Body/Layout/BackgroundTexture/DropItemArt/Center"]
+visible = false
+light_mask = 0
+
+[node name="ItemCostLabel" type="Label" parent="Body/Layout/BackgroundTexture" unique_id=1282843645]
+unique_name_in_owner = true
+light_mask = 0
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 52.0
+offset_right = 37.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_psboq")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectTexture" type="NinePatchRect" parent="Body" unique_id=737472259]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = -25.0
+offset_top = -33.0
+offset_right = 145.0
+offset_bottom = 204.0
+scale = Vector2(0.3, 0.3)
+mouse_filter = 1
+texture = ExtResource("4_6c6ap")
+region_rect = Rect2(0, 0, 104, 144)
+patch_margin_left = 42
+patch_margin_top = 34
+patch_margin_right = 40
+patch_margin_bottom = 36
+
+[node name="Button" type="Button" parent="Body" unique_id=1813139537]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+layout_mode = 0
+offset_left = -24.0
+offset_top = -32.0
+offset_right = 26.0
+offset_bottom = 38.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+
+[node name="ColdDownProgressBar" type="TextureProgressBar" parent="Body" unique_id=1980434870]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = -24.0
+offset_top = -32.0
+offset_right = 26.0
+offset_bottom = 38.0
+mouse_filter = 2
+step = 0.01
+value = 100.0
+fill_mode = 2
+texture_progress = SubResource("GradientTexture2D_t8t4b")
+
+[node name="CooldownLabel" type="Label" parent="Body/ColdDownProgressBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.47, 0.86, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoveButton" type="TextureButton" parent="Body" unique_id=1502114198]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = -35.0
+offset_right = 29.0
+offset_bottom = -11.0
+mouse_filter = 1
+toggle_mode = true
+texture_normal = ExtResource("5_dbi27")
+texture_pressed = ExtResource("6_65q2y")
+texture_hover = ExtResource("6_65q2y")
+
+[node name="MoveComponent" parent="." unique_id=2043920752 instance=ExtResource("7_65q2y")]
+unique_name_in_owner = true

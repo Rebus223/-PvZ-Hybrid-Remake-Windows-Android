@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://jib5r5tgn8g1"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_kb7kj"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoPot/Scene/TowerDefensePlantHypnoPotComponentSet.tres" id="2_ph7h8"]
+[ext_resource type="Script" uid="uid://bja0bto38m3w8" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoPot/Scene/TowerDefensePlantHypnoPot.cs" id="3_2ct6n"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="4_i7m31"]
+[ext_resource type="Resource" uid="uid://buckogxr3d3s5" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoPot/Config/TowerDefensePlantHypnoPot.tres" id="5_qryva"]
+[ext_resource type="PackedScene" uid="uid://rw06abriqrcm" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoPot/HypnoPot.tscn" id="6_k4p7u"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_ew5cg"]
+[ext_resource type="Texture2D" uid="uid://b5fatcmdsnbal" path="res://Asset/Texture/Character/Effect/PotShadow.png" id="PotShadowTexture"]
+
+[node name="TowerDefensePlantHypnoPot" node_paths=PackedStringArray("sprite") instance=ExtResource("1_kb7kj")]
+ComponentSet = ExtResource("2_ph7h8")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("3_2ct6n")
+HitBoxDefinition = ExtResource("4_i7m31")
+config = ExtResource("5_qryva")
+sprite = NodePath("SpriteGroup/TransformPoint/HypnoPot")
+PreviewDamagePointPersontage = 1.0
+itemLayer = 2
+
+[node name="SpriteGroup" parent="." index="1"]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-2, 58)
+
+[node name="HypnoPot" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("6_k4p7u")]
+position = Vector2(2, -54)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/HypnoPot" index="0"]
+script = ExtResource("7_ew5cg")
+followSlotId = 6
+Layer = 6
+drawLayerId = 6
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/HypnoPot/AdobeAnimateSlot" index="0"]
+position = Vector2(40, 0)
+
+[node name="PlantAnchor" type="Marker2D" parent="SpriteGroup/TransformPoint" index="1"]
+position = Vector2(2, -58)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(0, 66)
+scale = Vector2(0.821918, 0.77551)
+texture = ExtResource("PotShadowTexture")
+offset = Vector2(0, -24.5)

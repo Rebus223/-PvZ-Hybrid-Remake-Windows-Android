@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c5iswdtotvshy"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_14s2x"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_4nnm1"]
+[ext_resource type="Script" uid="uid://7bhyqmgbkro2" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/Scene/TowerDefensePlantWildMine.cs" id="3_flpjv"]
+[ext_resource type="Resource" uid="uid://bgsklhaj3ibbi" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/Config/TowerDefensePlantWildMine.tres" id="4_x7dkg"]
+[ext_resource type="PackedScene" uid="uid://bria2jettr0fj" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/WildMine.tscn" id="5_xy1b4"]
+[ext_resource type="Resource" uid="uid://c1l6a03d7fk2u" path="res://Asset/Anime/Character/Plant/Chapter10/WildMine/Scene/TowerDefensePlantWildMineComponentSet.tres" id="6_wtg50"]
+
+[node name="TowerDefensePlantWildMine" node_paths=PackedStringArray("sprite") instance=ExtResource("2_4nnm1")]
+ComponentSet = ExtResource("6_wtg50")
+script = ExtResource("3_flpjv")
+HitBoxDefinition = ExtResource("1_14s2x")
+readyTime = 15.0
+config = ExtResource("4_x7dkg")
+sprite = NodePath("SpriteGroup/TransformPoint/WildMine")
+
+[node name="ShadowSprite" parent="." index="0"]
+visible = false
+position = Vector2(0, 36)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2"]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-5, 40)
+
+[node name="WildMine" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_xy1b4")]
+position = Vector2(5, -40)

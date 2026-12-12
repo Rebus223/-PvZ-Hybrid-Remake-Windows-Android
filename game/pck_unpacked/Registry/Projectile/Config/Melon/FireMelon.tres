@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://d11u6h2cm683n"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_f3wiv"]
+[ext_resource type="PackedScene" uid="uid://bo4ljujbg86rm" path="res://Asset/Config/Projectile/Melon/Sprite/FireMelon/ProjectileFireMelon.tscn" id="2_twb3d"]
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="3_3ytbl"]
+[ext_resource type="PackedScene" uid="uid://cob5tt8qqw5wt" path="res://Prefab/Particles/Splats/FireMelonSplats/FireMelonSplats.tscn" id="4_jmve7"]
+
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="5_sx1lp"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="6_f25pf"]
+[ext_resource type="Script" uid="uid://cspli0aenqr4g" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffBurn.cs" id="7_ejjpq"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="8_11sag"]
+
+[sub_resource type="Resource" id="Resource_sqjzs"]
+script = ExtResource("7_ejjpq")
+time = 3.0
+dpsAttack = 40.0
+splatSceneType = "Sprite"
+splatScene = ExtResource("8_11sag")
+metadata/_custom_type_script = "uid://cspli0aenqr4g"
+
+[sub_resource type="Resource" id="Resource_51ss4"]
+script = ExtResource("5_sx1lp")
+buffList = Array[ExtResource("6_f25pf")]([SubResource("Resource_sqjzs")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("3_3ytbl")
+name = "FireMelon"
+baseDamage = 160.0
+projectileScene = ExtResource("2_twb3d")
+splatAudio = "MelonImpact"
+splatScene = ExtResource("4_jmve7")
+rotateScale = 5.0
+hitBody = true
+useRange = true
+rangeSize = Vector2(0.5, 1)
+hitPesontage = 0.25
+isFire = true
+hitCharacterEventList = Array[ExtResource("1_f3wiv")]([SubResource("Resource_51ss4")])

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b4uot0y2pw1s5"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_64x33_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_4clje"]
+[ext_resource type="Script" uid="uid://c8uivlpr0ad1f" path="res://Asset/Anime/Character/Zombie/Chapter3/DuckRider/Scene/TowerDefenseZombieDuckRider.cs" id="2_u46jx"]
+[ext_resource type="Resource" uid="uid://c8ng3cmnilypr" path="res://Asset/Anime/Character/Zombie/Chapter3/DuckRider/Config/TowerDefenseZombieDuckRider.tres" id="3_u46jx"]
+[ext_resource type="PackedScene" uid="uid://pr7iwjuuhqgv" path="res://Asset/Anime/Character/Zombie/Chapter3/DuckRider/ZombieDuckRider.tscn" id="8_l6nmu"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/DuckRider/Scene/TowerDefenseZombieDuckRiderComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieDuckRider" unique_id=2016841854 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_4clje")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_u46jx")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkSpeedScale = 1.5
+inSwimAnimeClip = "Jump"
+swimAnimeClip = "Swim"
+outSwimAnimeClip = "OutWater"
+attackAnimeClip = ""
+dieWaterAnimeClip = "WaterDeath"
+waterHeight = 25.0
+config = ExtResource("3_u46jx")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDuckRider")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDuckRider/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDuckRider" parent="SpriteGroup/TransformPoint" index="0" unique_id=957327467 instance=ExtResource("8_l6nmu")]
+position = Vector2(-12, -33)
+Animation/MediaReplace/Zombie_DuckRider_duckBody.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter3/DuckRider/DamagePoint/Zombie_DuckRider_duckBody.png"
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieDuckRider" index="0" unique_id=40988141]
+position = Vector2(-44.1338, -40)
+Layer = 1
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieDuckRider"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 6
+drawLayerId = -2
+offset = Vector2(25, 23)

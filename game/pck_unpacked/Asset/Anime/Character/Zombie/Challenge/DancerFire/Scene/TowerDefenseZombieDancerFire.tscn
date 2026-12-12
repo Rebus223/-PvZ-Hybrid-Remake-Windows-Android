@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bq0ytoj2cj1c8"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_hwst5"]
+[ext_resource type="Script" uid="uid://cy61n62y1kwae" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/Scene/TowerDefenseZombieDancerFire.cs" id="2_324wj"]
+[ext_resource type="Resource" uid="uid://cesk2jrkvqes8" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/Config/TowerDefenseZombieDancerFire.tres" id="3_t4abu"]
+[ext_resource type="Resource" uid="uid://2h2qtnh4bxv3" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/DamagePoint/Config/ZombieDancerFireDamagePointArm.tres" id="4_cy202"]
+[ext_resource type="Resource" uid="uid://p8kn83c4plmb" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/DamagePoint/Config/ZombieDancerFireDamagePointHead.tres" id="5_4jq8w"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/Scene/TowerDefenseZombieDancerFireComponentSet.tres" id="ComponentSet"]
+[ext_resource type="PackedScene" uid="uid://cuymqysccrpnm" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/ZombieDancerFire.tscn" id="10_h7nai"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="12_xbik4"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/DancerFire/Scene/TowerDefenseZombieDancerFireStateMachine.tres" id="99_state_machine"]
+
+[node name="TowerDefenseZombieDancerFire" unique_id=1980542594 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_hwst5")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_324wj")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+groan = ""
+waterHeight = 25.0
+idleAnimeClip = "Walk"
+sleepAnimeClip = "Walk"
+config = ExtResource("3_t4abu")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieDancerFire/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDancerFire")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDancerFire/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_cy202"),
+"Head": ExtResource("5_4jq8w")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDancerFire/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDancerFire/HeadSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDancerFire" parent="SpriteGroup/TransformPoint" index="0" unique_id=1802488806 instance=ExtResource("10_h7nai")]
+position = Vector2(-12, -33)
+clip = "Walk"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieDancerFire" index="0" unique_id=129935418]
+clip = "Idle"
+layerVisible = Array[bool]([false, true, false])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])
+followParentSpriteLayerId = 12
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDancerFire" index="2" unique_id=1525334873]
+drawLayerId = -2
+position = Vector2(4.5863104, -59.792213)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDancerFire" index="3" unique_id=412233744]
+position = Vector2(27.530771, -22.619017)
+rotation = -0.15318371
+scale = Vector2(0.6367618, 0.6367618)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieDancerFire" index="4" unique_id=2013776663]
+position = Vector2(-33.4255, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1435744777 instance=ExtResource("12_xbik4")]
+visible = false
+position = Vector2(3, -46)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[editable path="SpriteGroup/TransformPoint/ZombieDancerFire"]

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://85a0si62q5aj"]
+
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="1_ua49h"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="2_xv6hf"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="3_upinq"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="4_vf3y0"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_7ox03"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="6_ikbxh"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="7_t4ugd"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_36jx7"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="Resource_icnv5"]
+script = ExtResource("5_7ox03")
+Geometry = SubResource("SegmentShape2D_36jx7")
+
+[sub_resource type="Resource" id="Resource_krmyv"]
+script = ExtResource("2_xv6hf")
+projectileName = &"CabbageLeaf"
+baseDamage = 60.0
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_4g3vh"]
+script = ExtResource("3_upinq")
+projectileData = SubResource("Resource_krmyv")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_vi1eo"]
+script = ExtResource("1_ua49h")
+projectile = SubResource("Resource_4g3vh")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_caedv"]
+script = ExtResource("4_vf3y0")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("6_ikbxh")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/CabbageLeaf/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/CabbageLeaf")
+checkShapeResources = Array[ExtResource("5_7ox03")]([SubResource("Resource_icnv5")])
+fireAnimeTimeScale = 2.0
+fireIntervalBase = 3.0
+fireInterval = 3.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("1_ua49h")]([SubResource("Resource_vi1eo")])
+fireProjectileList = Array[ExtResource("4_vf3y0")]([SubResource("Resource_caedv")])
+checkHeight = false
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.hybrid_park.cabbage_leaf"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("7_t4ugd")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

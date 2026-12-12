@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c7egu7uk7qmu3"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_bel8c"]
+[ext_resource type="Script" uid="uid://cf6qhmsqh188g" path="res://Asset/Anime/Character/Plant/HybridPark/SquashBomb/Scene/TowerDefensePlantSquashBomb.cs" id="2_1d4vh"]
+[ext_resource type="Resource" uid="uid://cncuxj1o5yep3" path="res://Asset/Anime/Character/Plant/HybridPark/SquashBomb/Config/TowerDefensePlantSquashBomb.tres" id="3_t44je"]
+[ext_resource type="PackedScene" uid="uid://6mu3doid4u3o" path="res://Asset/Anime/Character/Plant/HybridPark/SquashBomb/SquashBomb.tscn" id="4_nhuia"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="5_1tk6i"]
+[ext_resource type="Resource" uid="uid://dkc5gomu7fwki" path="res://Asset/Anime/Character/Plant/HybridPark/SquashBomb/Scene/TowerDefensePlantSquashBombComponentSet.tres" id="6_9raiu"]
+
+[node name="TowerDefensePlantSquashBomb" node_paths=PackedStringArray("sprite") instance=ExtResource("1_bel8c")]
+script = ExtResource("2_1d4vh")
+config = ExtResource("3_t44je")
+HitBoxDefinition = ExtResource("5_1tk6i")
+sprite = NodePath("SpriteGroup/TransformPoint/SquashBomb")
+ComponentSet = ExtResource("6_9raiu")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(2.5, 29)
+
+[node name="SquashBomb" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_nhuia")]
+position = Vector2(-2.5, -29)

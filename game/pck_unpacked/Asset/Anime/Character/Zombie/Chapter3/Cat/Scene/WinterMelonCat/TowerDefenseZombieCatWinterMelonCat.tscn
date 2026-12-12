@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bhwkrdp4xt1g6"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_s42nf"]
+[ext_resource type="Script" uid="uid://cn8kmkqj7fyjj" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/Scene/WinterMelonCat/TowerDefenseZombieCatWinterMelonCat.cs" id="2_yrqv8"]
+[ext_resource type="Resource" uid="uid://baj6c74gp6st8" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/Config/TowerDefenseZombieCatWinterMelonCat.tres" id="3_bwmym"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/DamagePoint/Config/ZombieCatWinterMelonCatDamagePointArm.tres" id="4_r5j4p"]
+[ext_resource type="PackedScene" uid="uid://boqfkvntgtpev" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/Sprite/WinterMelonCat/ZombieCatWinterMelonCat.tscn" id="4_ubbk5"]
+[ext_resource type="Resource" uid="uid://c80hae4pcvn70" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/DamagePoint/Config/ZombieCatDamagePointHead.tres" id="5_qbynh"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_yv44b"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="13_67pdx"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="13_fm1nh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/Cat/Scene/WinterMelonCat/TowerDefenseZombieCatWinterMelonCatComponentSet.tres" id="RoleComponentSet"]
+
+[node name="TowerDefenseZombieCatWinterMelonCat" unique_id=1710898476 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_s42nf")]
+ComponentSet = ExtResource("RoleComponentSet")
+script = ExtResource("2_yrqv8")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 2
+projectileName = "Spike"
+walkSpeedScale = 2.0
+swimAnimeClip = "Swim"
+attackWaterAnimeClip = "EatSwim"
+dieWaterAnimeClip = "WaterDeath"
+garlicReplace = "Zombie_football_head.png"
+waterHeight = 10.0
+config = ExtResource("3_bwmym")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_r5j4p"),
+"Head": ExtResource("5_qbynh")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieCatWinterMelonCat" parent="SpriteGroup/TransformPoint" index="0" unique_id=193311717 instance=ExtResource("4_ubbk5")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat" index="0"]
+drawLayerId = -2
+position = Vector2(-13.282454, -54.967834)
+rotation = -0.04143221
+scale = Vector2(0.7995804, 0.7995804)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat" index="1"]
+position = Vector2(-34.04541, -15.365522)
+rotation = -0.13666806
+scale = Vector2(0.7985089, 0.7985089)
+
+[node name="HelmentSlot" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat" index="2"]
+position = Vector2(-8.859974, -56.486046)
+rotation = -0.074031696
+scale = Vector2(0.7994711, 0.7994711)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat" index="3"]
+position = Vector2(-92.11429, -20)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat" index="4" unique_id=890835227]
+script = ExtResource("8_yv44b")
+followSlotId = 40
+Layer = 40
+drawLayerId = 40
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/AdobeAnimateSlot" index="0" unique_id=691386694]
+position = Vector2(12.5628, 21.476)
+
+[editable path="SpriteGroup/TransformPoint/ZombieCatWinterMelonCat"]

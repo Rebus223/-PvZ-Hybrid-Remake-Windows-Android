@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://cdpr31oj04lpp"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_7arkf"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://vwytd586qoea" path="res://Script/Component/TowerDefense/Character/ChangeProjectileState/ChangeProjectileStateComponentDefinition.cs" id="3_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_change_state"]
+size = Vector2(368, 320)
+
+[sub_resource type="Resource" id="AabbShape2DResource_change_state"]
+script = ExtResource("4_shape")
+Enabled = false
+Geometry = SubResource("RectangleShape2D_change_state")
+
+[sub_resource type="Resource" id="ChangeProjectileStateComponentDefinition"]
+script = ExtResource("3_definition")
+checkShape = SubResource("AabbShape2DResource_change_state")
+damageFlags = 2
+fireMethodFlags = 32
+ComponentTypeId = "ChangeProjectileStateComponent"
+DefinitionId = "builtin.component.change_projectile_state.zombie_magnetic"
+InstanceId = "zombie_magnetic.change_projectile_state"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"ChangeProjectileStateComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_7arkf")]([SubResource("ChangeProjectileStateComponentDefinition")])

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b4637cytmmauc"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_154x33_At_26_n1.tres" id="1_hitbox"]
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_base"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/Scene/TowerDefenseZombieBobsledTeam.cs" id="3_script"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/Config/TowerDefenseZombieBobsledTeam.tres" id="4_config"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/ZombieBobsledTeam.tscn" id="5_sprite"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/BobsledTeam/Scene/TowerDefenseZombieBobsledTeamComponentSet.tres" id="6_components"]
+
+[node name="TowerDefenseZombieBobsledTeam" node_paths=PackedStringArray("sprite") instance=ExtResource("2_base")]
+ComponentSet = ExtResource("6_components")
+script = ExtResource("3_script")
+HitBoxDefinition = ExtResource("1_hitbox")
+walkAnimeClip = "Intact"
+attackAnimeClip = "Intact"
+dieAnimeClip = "Broken"
+dieWaterAnimeClip = "Broken"
+idleAnimeClip = "Intact"
+sleepAnimeClip = "Intact"
+config = ExtResource("4_config")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBobsledVehicle")
+slowSpeed = 60.0
+iceSpeed = 60.0
+requiresIce = true
+createsIce = false
+crushesPlants = true
+usesEntryChoreography = true
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieBobsledVehicle" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_sprite")]
+position = Vector2(-12, 16)
+Animation/MediaReplace/Zombie_bobsled1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter2/BobsledTeam/DamagePoint/Zombie_bobsled1.png"
+
+[node name="IceCapMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieBobsledVehicle" index="4"]
+unique_name_in_owner = true
+position = Vector2(40, 53)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(18, 45)
+scale = Vector2(3, 1.45)
+
+[editable path="SpriteGroup/TransformPoint/ZombieBobsledVehicle"]

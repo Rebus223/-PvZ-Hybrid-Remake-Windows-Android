@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://b4hnqtk36tuf3"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_ophby"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://dblockdef0001" path="res://Script/Component/TowerDefense/Character/BlockComponent/BlockComponentDefinition.cs" id="3_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="AabbShape2DResource_block"]
+script = ExtResource("4_shape")
+Geometry = SubResource("RectangleShape2D_block")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -16)
+
+[sub_resource type="Resource" id="BlockComponentDefinition"]
+script = ExtResource("3_definition")
+checkShape = SubResource("AabbShape2DResource_block")
+ComponentTypeId = "BlockComponent"
+DefinitionId = "builtin.component.block.umbrellaleaf"
+InstanceId = "character.block"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"BlockComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_ophby")]([SubResource("BlockComponentDefinition")])

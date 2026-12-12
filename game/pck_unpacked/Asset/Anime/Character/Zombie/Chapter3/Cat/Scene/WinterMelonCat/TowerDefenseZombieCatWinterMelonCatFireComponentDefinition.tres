@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://cy4mugosluek4"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_0ofp0"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_s08b3"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_qg2yn"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_03ov8"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="10_fcchk"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="11_fcps"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="12_fcfpc"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_proj"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="Resource" id="Resource_proj_spike"]
+script = ExtResource("script_proj")
+projectileName = &"Spike"
+collisionFlags = 3
+fireMethodFlags = 32
+
+[sub_resource type="Resource" id="Resource_fcps_spike"]
+script = ExtResource("11_fcps")
+projectileData = SubResource("Resource_proj_spike")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_fcchk_spike"]
+script = ExtResource("10_fcchk")
+projectile = SubResource("Resource_fcps_spike")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_proj_melon"]
+script = ExtResource("script_proj")
+projectileName = &"WinterMelon"
+collisionFlags = 3
+fireMethodFlags = 32
+
+[sub_resource type="Resource" id="Resource_fcps_melon"]
+script = ExtResource("11_fcps")
+projectileData = SubResource("Resource_proj_melon")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_fcchk_melon"]
+script = ExtResource("10_fcchk")
+projectile = SubResource("Resource_fcps_melon")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_fcfpc_spike"]
+script = ExtResource("12_fcfpc")
+speed = -300.0
+projectileFlip = true
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_fcfpc_melon"]
+script = ExtResource("12_fcfpc")
+speed = -300.0
+projectileFlip = true
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/AdobeAnimateSlot/Marker2D"), NodePath("SpriteGroup/TransformPoint/ZombieCatWinterMelonCat/Head/MelonSlot/MelonMarker")])
+fireCheckList = Array[ExtResource("10_fcchk")]([SubResource("Resource_fcchk_spike"), SubResource("Resource_fcchk_melon")])
+fireProjectileList = Array[ExtResource("12_fcfpc")]([SubResource("Resource_fcfpc_spike"), SubResource("Resource_fcfpc_melon")])
+checkAllLine = true
+checkIntervalMax = 0
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.zombie.chapter3.cat.scene.wintermeloncat.towerdefensezombiecatwintermeloncat"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

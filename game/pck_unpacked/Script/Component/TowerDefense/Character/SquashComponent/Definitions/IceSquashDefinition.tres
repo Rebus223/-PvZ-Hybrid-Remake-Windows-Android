@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SquashComponentDefinition" format=3 uid="uid://ff1j3875kr4t"]
+
+[ext_resource type="Script" uid="uid://cqaro720rm783" path="res://Script/Component/TowerDefense/Character/SquashComponent/SquashComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Resource" uid="uid://025uaeehbpbt" path="res://Script/Component/TowerDefense/Character/SquashComponent/SquashComponentStateMachine.tres" id="2_state_machine"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_event_base"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="4_hurt"]
+
+[sub_resource type="Resource" id="HurtEvent"]
+script = ExtResource("4_hurt")
+num = 1800.0
+damageFlags = 131
+
+[resource]
+script = ExtResource("1_definition")
+keepTargetInOwnerRow = true
+spritePath = NodePath("SpriteGroup/TransformPoint/IceSquash")
+eventList = Array[ExtResource("3_event_base")]([SubResource("HurtEvent")])
+ComponentTypeId = "SquashComponent"
+DefinitionId = "builtin.component.squash.plant.ice_squash"
+InstanceId = "character.squash"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state_machine")
+LegacyNodeNames = Array[StringName]([&"SquashComponent"])

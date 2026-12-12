@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://co4m538ghmwd"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x64_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_23njq"]
+[ext_resource type="Script" uid="uid://6133ibfhpk0e" path="res://Asset/Anime/Character/Plant/Chapter8/PeashooterZ/Scene/TowerDefensePlantPeashooterZ.cs" id="2_f1jj1"]
+[ext_resource type="Resource" uid="uid://c2y8k4lqiwyqd" path="res://Asset/Anime/Character/Plant/Chapter8/PeashooterZ/Config/TowerDefensePlantPeashooterZ.tres" id="3_j8hso"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_rk3ge"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="4_gidgi"]
+[ext_resource type="PackedScene" uid="uid://batu4svuiqdwy" path="res://Asset/Anime/Character/Plant/Chapter8/PeashooterZ/PeashooterZ.tscn" id="4_r3h88"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_iyc22"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_11bac"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter8/PeashooterZ/Scene/TowerDefensePlantPeashooterZComponentSet.tres" id="FireComponentSet"]
+
+[sub_resource type="Resource" id="Resource_18606"]
+script = ExtResource("script_11bac")
+projectileName = &"ZombiePea"
+baseDamage = 40.0
+catapultHeight = 400.0
+
+[node name="TowerDefensePlantPeashooterZ" unique_id=1446955766 node_paths=PackedStringArray("sprite") instance=ExtResource("1_23njq")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_f1jj1")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileData = SubResource("Resource_18606")
+config = ExtResource("3_j8hso")
+sprite = NodePath("SpriteGroup/TransformPoint/PeashooterZ")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 38)
+
+[node name="PeashooterZ" parent="SpriteGroup/TransformPoint" index="0" unique_id=1501709067 instance=ExtResource("4_r3h88")]
+position = Vector2(-1, -38)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeashooterZ" index="0" unique_id=1337606331]
+skew = 0.024443507
+script = ExtResource("6_iyc22")
+followSlotId = 10
+offset = Vector2(15, 15)
+Layer = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PeashooterZ/AdobeAnimateSlot" index="0" unique_id=911442984]
+position = Vector2(8.43, 10)

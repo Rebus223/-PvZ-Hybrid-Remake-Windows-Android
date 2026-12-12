@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://biutviib58m0x"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_y0wlb"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_1utxr"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="6_qwyn5"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_lfaov"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="ComponentSetScript"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_7_07c5d"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_8_orku4"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_9_owaox"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Fire_AabbRay2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_f064e"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+
+[sub_resource type="Resource" id="Fire_AabbRay2DResource_forward"]
+script = ExtResource("Fire_AabbRay2DResource")
+
+[sub_resource type="Resource" id="Fire_Resource_d941e"]
+script = ExtResource("Fire_script_f064e")
+projectileName = &"Pea"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Fire_Resource_cp5mt"]
+script = ExtResource("Fire_8_orku4")
+projectileData = SubResource("Fire_Resource_d941e")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_rfujx"]
+script = ExtResource("Fire_7_07c5d")
+projectile = SubResource("Fire_Resource_cp5mt")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_rsmxe"]
+script = ExtResource("Fire_9_owaox")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/GatlingPea/Head/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/GatlingPea/Head")
+checkRayResources = Array[ExtResource("Fire_AabbRay2DResource")]([SubResource("Fire_AabbRay2DResource_forward")])
+fireAnimeClipsArray = Array[String](["HeadFire"])
+fireAnimeClips = "HeadFire"
+fireAnimeTimeScale = 3.0
+spliceIdleAnimeClips = "HeadIdle"
+isSpliceSprite = true
+fireCheckList = Array[ExtResource("Fire_7_07c5d")]([SubResource("Fire_Resource_rfujx")])
+fireProjectileList = Array[ExtResource("Fire_9_owaox")]([SubResource("Fire_Resource_rsmxe")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.cover.gatlingpea"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("ComponentSetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_y0wlb")]([SubResource("FireDefinition")])

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://uahcgpgxjbf0"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter6/WallnutSquash/Scene/TowerDefensePlantBowlingWallnutSquashComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_jbp0k"]
+[ext_resource type="Script" uid="uid://dpg0i2ugsu0js" path="res://Asset/Anime/Character/Plant/Chapter6/WallnutSquash/Scene/TowerDefensePlantBowlingWallnutSquash.cs" id="2_b8mf2"]
+[ext_resource type="Resource" uid="uid://bvba84cdo74n6" path="res://Asset/Anime/Character/Plant/Chapter6/WallnutSquash/Config/TowerDefensePlantWallnutSquashBowling.tres" id="3_7ileu"]
+[ext_resource type="PackedScene" uid="uid://4hi4dnb0pneb" path="res://Asset/Anime/Character/Plant/Chapter6/WallnutSquash/WallnutSquash.tscn" id="4_8hkmf"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="9_bwlht"]
+
+[sub_resource type="Resource" id="Resource_bwlht"]
+script = ExtResource("9_bwlht")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[node name="TowerDefensePlantBowlingWallnutSquash" unique_id=140372579 node_paths=PackedStringArray("sprite") instance=ExtResource("1_jbp0k")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_b8mf2")
+config = ExtResource("3_7ileu")
+sprite = NodePath("SpriteGroup/TransformPoint/WallnutSquash")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(2.5, 36.5)
+
+[node name="WallnutSquash" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1991230927 instance=ExtResource("4_8hkmf")]
+position = Vector2(-2.5, -36.5)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false])

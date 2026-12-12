@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://05lhx7kv8tg"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_w0xkx"]
+[ext_resource type="Script" uid="uid://8ux4l7t67vxw" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Squash/TowerDefenseZombieNormalSquash.cs" id="2_w0xkx"]
+[ext_resource type="Resource" uid="uid://dpwbcjybux8oc" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalSquash.tres" id="3_fun1n"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_w82yh"]
+[ext_resource type="Script" uid="uid://dmrnglobprwjy" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSmashHurt.cs" id="4_6hq1v"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_4mnjs"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_04ist"]
+[ext_resource type="Resource" uid="uid://chvyxpm81irbp" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalDamagePointArm.tres" id="6_6hq1v"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="7_a1bcd"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_ma8oo"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="8_yv3fi"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="9_1vko7"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="10_qj3t8"]
+[ext_resource type="PackedScene" uid="uid://doqab6xerisx6" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/Squash/ZombieNormalSquash.tscn" id="11_w82yh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Squash/TowerDefenseZombieNormalSquashComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Resource" uid="uid://dksaytxlpl5a3" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Squash/TowerDefenseZombieNormalSquashStateMachine.tres" id="99_state_machine"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="ButterSlotScript"]
+
+[sub_resource type="Resource" id="Resource_4mnjs"]
+script = ExtResource("4_6hq1v")
+metadata/_custom_type_script = "uid://dmrnglobprwjy"
+
+[node name="TowerDefenseZombieNormalSquash" unique_id=1276473960 node_paths=PackedStringArray("sprite", "headSlot", "butterSlot") instance=ExtResource("1_w0xkx")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_w0xkx")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+eventList = Array[ExtResource("3_w82yh")]([SubResource("Resource_4mnjs")])
+walkSpeedScale = 3.0
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_fun1n")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/HeadSlot")
+butterSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/ButterSlot")
+damagePart = {
+"Arm": ExtResource("6_6hq1v"),
+"BlackHelmet": ExtResource("5_4mnjs"),
+"Bucket": ExtResource("6_04ist"),
+"Cone": ExtResource("7_ma8oo"),
+"Head": ExtResource("7_a1bcd"),
+"Helmet": ExtResource("8_yv3fi"),
+"Screendoor": ExtResource("9_1vko7"),
+"SpecialHelmet": ExtResource("10_qj3t8")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSquash/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalSquash" parent="SpriteGroup/TransformPoint" index="0" unique_id=1076170513 instance=ExtResource("11_w82yh")]
+position = Vector2(-12, -33)
+Animation/MediaReplace/Zombie_cone1.png  = "res://Asset/AtlasSource/Armor/Texture/Character/Armor/Cone/ZombieCone1.png"
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="0" unique_id=1936165426]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="1" unique_id=1599018107]
+drawLayerId = -2
+position = Vector2(-5.714155, -51.820965)
+rotation = 0.1119673
+scale = Vector2(0.7989654, 0.7989654)
+Layer = 8
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="2" unique_id=227239535]
+position = Vector2(10.49298, -1.3333597)
+rotation = -0.10571965
+scale = Vector2(0.79773533, 0.79773533)
+Layer = 31
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="3" unique_id=1553688688]
+position = Vector2(0.55205154, -90.92322)
+rotation = 0.078764655
+scale = Vector2(0.7983825, 0.7983825)
+offset = Vector2(25, 12)
+Layer = 22
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="4" unique_id=841474510]
+position = Vector2(-2.1769314, -80.71797)
+rotation = 0.19683397
+scale = Vector2(0.7990093, 0.7990093)
+offset = Vector2(30, 15)
+Layer = 23
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="5" unique_id=893710717]
+position = Vector2(-15.860212, -3.4911194)
+rotation = 0.024782576
+scale = Vector2(0.7993213, 0.7993213)
+Layer = 25
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSquash" index="6" unique_id=1791121179]
+position = Vector2(-42.30204, -40)
+Layer = 1
+
+[node name="ButterSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieNormalSquash"]
+script = ExtResource("ButterSlotScript")
+followSlotId = 8
+drawLayerId = -2
+offset = Vector2(19.65, 5.63)
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalSquash"]

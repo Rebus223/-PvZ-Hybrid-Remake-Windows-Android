@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://ylu2ngh0ex8"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="1_494f1"]
+[ext_resource type="PackedScene" uid="uid://5x2qur3rvmon" path="res://Registry/Projectile/Config/MagicCorn/Sprite/ProjectileMagicCorn.tscn" id="2_cfznk"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="3_x6087"]
+[ext_resource type="Script" uid="uid://bys87hek0cjjw" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffMagicBurn.cs" id="4_ocp0f"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="5_mkdqh"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_8bdlc"]
+[ext_resource type="PackedScene" uid="uid://c46ailtq0igf3" path="res://Prefab/ProjectileEffect/MagicCornBlow/TowerDefenseProjectileEffectMagicCornBlow.tscn" id="7_5rdj6"]
+
+[sub_resource type="Resource" id="Resource_aygjr"]
+script = ExtResource("4_ocp0f")
+time = 2.0
+effectScene = ExtResource("7_5rdj6")
+
+[sub_resource type="Resource" id="Resource_jrhfy"]
+script = ExtResource("5_mkdqh")
+buffList = Array[ExtResource("3_x6087")]([SubResource("Resource_aygjr")])
+
+[resource]
+script = ExtResource("1_494f1")
+name = "MagicCorn"
+baseDamage = 20.0
+projectileScene = ExtResource("2_cfznk")
+hitTargetEventList = Array[ExtResource("6_8bdlc")]([SubResource("Resource_jrhfy")])
+isMagic = true
+rotateScale = 5.0

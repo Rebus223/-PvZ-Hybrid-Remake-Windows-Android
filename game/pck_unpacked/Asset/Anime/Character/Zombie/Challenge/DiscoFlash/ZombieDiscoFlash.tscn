@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cnw5uh04xswc8"]
+
+[ext_resource type="Script" uid="uid://dsllmwohf1rth" path="res://Extends/AdobeAnimateSprite/AdobeAnimateSpriteBase.cs" id="1_n1qa1"]
+[ext_resource type="Resource" uid="uid://dgevbchoxwasi" path="res://Asset/Anime/Character/Zombie/Challenge/DiscoFlash/ZombieDiscoFlash.tres" id="2_j63be"]
+[ext_resource type="PackedScene" uid="uid://cfgdfuopusvnr" path="res://Asset/Anime/Character/Zombie/Duckytube/ZombieDuckytube.tscn" id="3_v59xj"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="4_g05mu"]
+[ext_resource type="Resource" uid="uid://bk38gahswkoej" path="res://Asset/Anime/Character/Zombie/Duckytube/ZombieDuckytube.tres" id="4_a2iru"]
+
+[node name="ZombieDiscoFlash" type="Node2D" unique_id=1891661987]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_n1qa1")
+flashAnimeData = ExtResource("2_j63be")
+offset = Vector2(-40, -80)
+trueFrameRate = 180.0
+Animation/LayerVisible/_ground = false
+Animation/LayerVisible/AnimeClips = false
+Animation/LayerVisible/AnimeEvents = false
+Animation/Clip = "MoonWalk"
+metadata/_custom_type_script = "uid://dsllmwohf1rth"
+
+insertLayerId = -1
+[node name="ZombieDuckytube" type="Node2D" parent="." unique_id=2011863599 node_paths=PackedStringArray("parentSprite") instance=ExtResource("3_v59xj")]
+visible = false
+position = Vector2(-10.431709, -82.905914)
+rotation = 0.19686404
+scale = Vector2(1.25, 1.25)
+script = ExtResource("1_n1qa1")
+flashAnimeData = ExtResource("4_a2iru")
+offset = Vector2(0, 50)
+offsetRotate = -0.04
+trueFrameRate = 180.0
+parentSprite = NodePath("..")
+Animation/LayerVisible/_ground = false
+Animation/LayerVisible/AnimeClips = false
+Animation/LayerVisible/AnimeEvents = false
+Animation/Clip = "Idle"
+Layer = 15
+insertLayerId = 15
+followParentSpriteLayerId = 15
+metadata/_custom_type_script = "uid://dsllmwohf1rth"
+
+[node name="HeadSlot" type="Node2D" parent="." unique_id=1898359848]
+script = ExtResource("4_g05mu")
+followSlotId = 17
+drawLayerId = -2
+offset = Vector2(25, 30)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="ArmSlot" type="Node2D" parent="." unique_id=892880538]
+skew = 0.19428742
+script = ExtResource("4_g05mu")
+followSlotId = 21
+drawLayerId = 21
+offset = Vector2(10, 20)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="GroundSlot" type="Node2D" parent="." unique_id=2064649050]
+script = ExtResource("4_g05mu")
+followSlotId = 0
+drawLayerId = 0
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

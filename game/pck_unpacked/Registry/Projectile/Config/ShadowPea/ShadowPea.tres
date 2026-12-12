@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://4bb12qdwu5ge"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="Resource_if4o7"]
+[ext_resource type="PackedScene" uid="uid://b31n0cwpn1rxn" path="res://Asset/Config/Projectile/ShadowPea/Sprite/ShadowPea/ProjectileShadowPea.tscn" id="Resource_wukcd"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_f2z99"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="Resource_addbuff"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="Resource_buffcfg"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffSquid.cs" id="Resource_ink"]
+
+[sub_resource type="Resource" id="Resource_inkcfg"]
+script = ExtResource("Resource_ink")
+buffKey = "Shadow"
+time = 8.0
+overwriteColor = true
+suppressesKeys = PackedStringArray("Squid", "IceSpeedDown")
+replacesKey = "Squid"
+refreshTakesLongest = false
+refreshJitter = 0.0
+
+[sub_resource type="Resource" id="Resource_c63ee"]
+script = ExtResource("Resource_addbuff")
+buffList = Array[ExtResource("Resource_buffcfg")]([SubResource("Resource_inkcfg")])
+
+[resource]
+script = ExtResource("Resource_if4o7")
+name = "ShadowPea"
+baseDamage = 40.0
+projectileScene = ExtResource("Resource_wukcd")
+hitCharacterEventList = Array[ExtResource("Resource_f2z99")]([SubResource("Resource_c63ee")])

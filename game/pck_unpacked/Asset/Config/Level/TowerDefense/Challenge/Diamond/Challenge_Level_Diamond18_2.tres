@@ -1,0 +1,1794 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://5444l66s8rar"]
+
+[ext_resource type="Script" uid="uid://ciasl1r6mxl1w" path="res://Core/TutorialManager/Resource/TutorialConfig.cs" id="1_fv1yd"]
+[ext_resource type="Script" uid="uid://do4exfdrtmgkl" path="res://Core/TutorialManager/Resource/TutorialStep/TutorialStepConfig.cs" id="2_uo4ds"]
+[ext_resource type="Script" uid="uid://fn1fkec8nrfp" path="res://Core/BroadCastManager/Resource/BroadCastConfig.cs" id="3_xvf8v"]
+[ext_resource type="Script" uid="uid://be2wh4w4lt5ej" path="res://Core/TutorialManager/Resource/TutorialCondition/TutorialConditionConfig.cs" id="4_rw4mt"]
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Challenge/Diamond/Challenge_Level_Diamond18_2.json" id="5_khpgg"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="6_lxtwv"]
+[ext_resource type="Script" uid="uid://cl4a3bhfy2d7f" path="res://Resource/TowerDefense/Level/Event/Map/TowerDefenseLevelEventCurrentMapUseStripe.cs" id="7_vdoat"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="8_tfcoq"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="9_u1rx0"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="10_yxjo7"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="11_qovni"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="12_v5q4d"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="13_ua15x"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="14_v3vmf"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="15_1mn6b"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="16_ll6ww"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="17_0cgpf"]
+[ext_resource type="Script" uid="uid://b33l7l1ecdbk2" path="res://Resource/TowerDefense/Character/Override/Property/TowerDefenseCharacterPropertyChangeConfig.cs" id="18_ul7d4"]
+[ext_resource type="Script" uid="uid://6sg1n152234o" path="res://Resource/TowerDefense/Character/Override/TowerDefenseCharacterOverride.cs" id="19_0544l"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="20_osflc"]
+[ext_resource type="Script" uid="uid://cikc5vwojvfpa" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnDynamicConfig.cs" id="21_gb7yb"]
+[ext_resource type="Script" uid="uid://d1wvq2gegjubw" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelGridSpawnConfig.cs" id="22_0wpwx"]
+[ext_resource type="Script" uid="uid://gc0ev0pebyep" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnConfig.cs" id="23_gkeiw"]
+[ext_resource type="Script" uid="uid://clcbxx5mw8t6c" path="res://Registry/Battle/Feature/Event/Resource/Gravestone/TowerDefenseLevelEventGravestoneCreateRandom.cs" id="24_3xdve"]
+
+[sub_resource type="Resource" id="Resource_mtbc1"]
+script = ExtResource("3_xvf8v")
+broadCastString = "Сначала каждые 10 сек с неба падает Солнце судьбы на 50 ед.
+На этом уровне каждые 2-4 волны справа от красной линии случайно появляются препятствия."
+broadCastTime = 5.0
+
+[sub_resource type="Resource" id="Resource_phtlk"]
+script = ExtResource("2_uo4ds")
+broadCastUse = true
+broadCastConfig = SubResource("Resource_mtbc1")
+
+[sub_resource type="Resource" id="Resource_hldtr"]
+script = ExtResource("1_fv1yd")
+step = Array[ExtResource("2_uo4ds")]([SubResource("Resource_phtlk")])
+
+[sub_resource type="Resource" id="Resource_5es5s"]
+script = ExtResource("7_vdoat")
+row = 5
+
+[sub_resource type="Resource" id="Resource_svpgb"]
+script = ExtResource("8_tfcoq")
+
+[sub_resource type="Resource" id="Resource_yf2q7"]
+script = ExtResource("10_yxjo7")
+
+[sub_resource type="Resource" id="Resource_sv4qt"]
+script = ExtResource("11_qovni")
+packetName = "PlantSunFlowerAngel"
+
+[sub_resource type="Resource" id="Resource_myvk4"]
+script = ExtResource("14_v3vmf")
+type = "Doom"
+begin = 500
+spawnInterval = 10.0
+spawnNum = 25
+
+[sub_resource type="Resource" id="Resource_aidj5"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_f46ao"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_r5y26"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_gkxdp"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_oyrxb"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_sdes5"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_egllt"]
+script = ExtResource("15_1mn6b")
+
+[sub_resource type="Resource" id="Resource_uhtp4"]
+script = ExtResource("19_0544l")
+
+[sub_resource type="Resource" id="Resource_oj2rj"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_j7oy4"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+
+[sub_resource type="Resource" id="Resource_xsk3t"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_j7oy4")])
+dynamic = SubResource("Resource_oj2rj")
+
+[sub_resource type="Resource" id="Resource_231ld"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_dign7"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+num = 2
+
+[sub_resource type="Resource" id="Resource_10msj"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_dign7")])
+dynamic = SubResource("Resource_231ld")
+
+[sub_resource type="Resource" id="Resource_bdhh1"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_rh02k"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+num = 2
+
+[sub_resource type="Resource" id="Resource_83i7x"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+
+[sub_resource type="Resource" id="Resource_nvnox"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_rh02k"), SubResource("Resource_83i7x")])
+dynamic = SubResource("Resource_bdhh1")
+
+[sub_resource type="Resource" id="Resource_8tbfv"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_gsccm"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 3
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_v2yig"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+num = 2
+
+[sub_resource type="Resource" id="Resource_s10n7"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+
+[sub_resource type="Resource" id="Resource_bq4jk"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_v2yig"), SubResource("Resource_s10n7")])
+dynamic = SubResource("Resource_8tbfv")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_gsccm")])
+
+[sub_resource type="Resource" id="Resource_xt4vr"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_telwe"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+
+[sub_resource type="Resource" id="Resource_337f3"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+
+[sub_resource type="Resource" id="Resource_afd0q"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+num = 2
+
+[sub_resource type="Resource" id="Resource_718ft"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_telwe"), SubResource("Resource_337f3"), SubResource("Resource_afd0q")])
+dynamic = SubResource("Resource_xt4vr")
+
+[sub_resource type="Resource" id="Resource_vp234"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_ifvt8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+
+[sub_resource type="Resource" id="Resource_uxvh5"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_yh4g8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieImpBucket"
+
+[sub_resource type="Resource" id="Resource_tpya8"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_ifvt8"), SubResource("Resource_uxvh5"), SubResource("Resource_yh4g8")])
+dynamic = SubResource("Resource_vp234")
+
+[sub_resource type="Resource" id="Resource_8daov"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_f4b5g"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 4
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_0rmbj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 2
+
+[sub_resource type="Resource" id="Resource_tp8u6"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_vro3g"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_0rmbj"), SubResource("Resource_tp8u6")])
+dynamic = SubResource("Resource_8daov")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_f4b5g")])
+
+[sub_resource type="Resource" id="Resource_hceyl"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_xy4pv"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+
+[sub_resource type="Resource" id="Resource_il0mh"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+
+[sub_resource type="Resource" id="Resource_nk1y4"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+
+[sub_resource type="Resource" id="Resource_pjm8o"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_xy4pv"), SubResource("Resource_il0mh"), SubResource("Resource_nk1y4")])
+dynamic = SubResource("Resource_hceyl")
+
+[sub_resource type="Resource" id="Resource_t836e"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_s7gov"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 2
+
+[sub_resource type="Resource" id="Resource_ivgjg"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+
+[sub_resource type="Resource" id="Resource_ebp4i"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 2
+
+[sub_resource type="Resource" id="Resource_b33rl"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_s7gov"), SubResource("Resource_ivgjg"), SubResource("Resource_ebp4i")])
+dynamic = SubResource("Resource_t836e")
+
+[sub_resource type="Resource" id="Resource_6ohjj"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_xf7q6"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 2
+
+[sub_resource type="Resource" id="Resource_20ckn"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_cjl1f"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 2
+
+[sub_resource type="Resource" id="Resource_8sqpc"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+
+[sub_resource type="Resource" id="Resource_og6a6"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_xf7q6"), SubResource("Resource_20ckn"), SubResource("Resource_cjl1f"), SubResource("Resource_8sqpc")])
+dynamic = SubResource("Resource_6ohjj")
+
+[sub_resource type="Resource" id="Resource_p80h0"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_drmlr"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_6y2ro"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 2
+
+[sub_resource type="Resource" id="Resource_r166m"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_aekvj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 2
+
+[sub_resource type="Resource" id="Resource_dpslr"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+
+[sub_resource type="Resource" id="Resource_tsai6"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_6y2ro"), SubResource("Resource_r166m"), SubResource("Resource_aekvj"), SubResource("Resource_dpslr")])
+dynamic = SubResource("Resource_p80h0")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_drmlr")])
+
+[sub_resource type="Resource" id="Resource_hllin"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_bc0ox"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 2
+
+[sub_resource type="Resource" id="Resource_snoph"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_kfwhu"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_f1sbx"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+
+[sub_resource type="Resource" id="Resource_35ogo"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+
+[sub_resource type="Resource" id="Resource_ceb7m"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_bc0ox"), SubResource("Resource_snoph"), SubResource("Resource_kfwhu"), SubResource("Resource_f1sbx"), SubResource("Resource_35ogo")])
+dynamic = SubResource("Resource_hllin")
+
+[sub_resource type="Resource" id="Resource_uiccr"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_2qgva"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 3
+
+[sub_resource type="Resource" id="Resource_ueepw"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_bew7r"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_avh6t"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_7isjw"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+
+[sub_resource type="Resource" id="Resource_jwot1"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_2qgva"), SubResource("Resource_ueepw"), SubResource("Resource_bew7r"), SubResource("Resource_avh6t"), SubResource("Resource_7isjw")])
+dynamic = SubResource("Resource_uiccr")
+
+[sub_resource type="Resource" id="Resource_am7v3"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_bsus3"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 6
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_l4ajb"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 3
+
+[sub_resource type="Resource" id="Resource_fg3uh"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_2eth8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_txp33"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_svpph"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+
+[sub_resource type="Resource" id="Resource_haev8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+
+[sub_resource type="Resource" id="Resource_83cuv"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_l4ajb"), SubResource("Resource_fg3uh"), SubResource("Resource_2eth8"), SubResource("Resource_txp33"), SubResource("Resource_svpph"), SubResource("Resource_haev8")])
+dynamic = SubResource("Resource_am7v3")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_bsus3")])
+
+[sub_resource type="Resource" id="Resource_davxn"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_ile37"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+num = 3
+
+[sub_resource type="Resource" id="Resource_vluy8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_6ejpk"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_ie1lp"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_y8vu0"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 2
+
+[sub_resource type="Resource" id="Resource_3vfnh"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_ile37"), SubResource("Resource_vluy8"), SubResource("Resource_6ejpk"), SubResource("Resource_ie1lp"), SubResource("Resource_y8vu0")])
+dynamic = SubResource("Resource_davxn")
+
+[sub_resource type="Resource" id="Resource_tk50f"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_oj5ns"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePolestriker"
+
+[sub_resource type="Resource" id="Resource_p0ci0"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_k2ew3"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_yniqf"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_xrlu8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 2
+
+[sub_resource type="Resource" id="Resource_651fc"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+
+[sub_resource type="Resource" id="Resource_4wv7i"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_oj5ns"), SubResource("Resource_p0ci0"), SubResource("Resource_k2ew3"), SubResource("Resource_yniqf"), SubResource("Resource_xrlu8"), SubResource("Resource_651fc")])
+dynamic = SubResource("Resource_tk50f")
+
+[sub_resource type="Resource" id="Resource_88wmy"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_lx7ra"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 6
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_uqmyo"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombiePaperball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_q44qj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_51hd4"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_qdfeg"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 2
+
+[sub_resource type="Resource" id="Resource_f5leu"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+
+[sub_resource type="Resource" id="Resource_q4kd8"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_uqmyo"), SubResource("Resource_q44qj"), SubResource("Resource_51hd4"), SubResource("Resource_qdfeg"), SubResource("Resource_f5leu")])
+dynamic = SubResource("Resource_88wmy")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_lx7ra")])
+
+[sub_resource type="Resource" id="Resource_1duyj"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_rvtjs"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_8qxxx"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_1vbmm"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_6vcds"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_nle73"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+
+[sub_resource type="Resource" id="Resource_01nmd"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_rvtjs"), SubResource("Resource_8qxxx"), SubResource("Resource_1vbmm"), SubResource("Resource_6vcds"), SubResource("Resource_nle73")])
+dynamic = SubResource("Resource_1duyj")
+
+[sub_resource type="Resource" id="Resource_uwpy7"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_oq4kk"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 7
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_dk1mj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_1tsvx"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_k2suv"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_3r88w"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_8d638"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_8tpdo"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_dk1mj"), SubResource("Resource_1tsvx"), SubResource("Resource_k2suv"), SubResource("Resource_3r88w"), SubResource("Resource_8d638")])
+dynamic = SubResource("Resource_uwpy7")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_oq4kk")])
+
+[sub_resource type="Resource" id="Resource_i6igp"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_askmt"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 4
+
+[sub_resource type="Resource" id="Resource_0a1du"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_kwcxr"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_h3a6h"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_osebm"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 3
+
+[sub_resource type="Resource" id="Resource_70y4s"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+
+[sub_resource type="Resource" id="Resource_xo4la"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_askmt"), SubResource("Resource_0a1du"), SubResource("Resource_kwcxr"), SubResource("Resource_h3a6h"), SubResource("Resource_osebm"), SubResource("Resource_70y4s")])
+dynamic = SubResource("Resource_i6igp")
+
+[sub_resource type="Resource" id="Resource_cdkum"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_tlewr"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 2
+
+[sub_resource type="Resource" id="Resource_dick3"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_li4fj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 2
+
+[sub_resource type="Resource" id="Resource_f4thf"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_soueb"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_21ld2"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_vdq3s"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_tlewr"), SubResource("Resource_dick3"), SubResource("Resource_li4fj"), SubResource("Resource_f4thf"), SubResource("Resource_soueb"), SubResource("Resource_21ld2")])
+dynamic = SubResource("Resource_cdkum")
+
+[sub_resource type="Resource" id="Resource_7figc"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_q4q0k"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 8
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_0ax6c"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 3
+
+[sub_resource type="Resource" id="Resource_il785"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_sdrwt"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_xvtmn"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_jiiau"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_axsj6"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_nbifg"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_0ax6c"), SubResource("Resource_il785"), SubResource("Resource_sdrwt"), SubResource("Resource_xvtmn"), SubResource("Resource_jiiau"), SubResource("Resource_axsj6")])
+dynamic = SubResource("Resource_7figc")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_q4q0k")])
+
+[sub_resource type="Resource" id="Resource_jw8de"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_ub4ee"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballFumeShroom"
+num = 2
+
+[sub_resource type="Resource" id="Resource_j2fbj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_5gyqx"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_sjl1d"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_xhfpb"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_5qrim"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_ymnks"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_ub4ee"), SubResource("Resource_j2fbj"), SubResource("Resource_5gyqx"), SubResource("Resource_sjl1d"), SubResource("Resource_xhfpb"), SubResource("Resource_5qrim")])
+dynamic = SubResource("Resource_jw8de")
+
+[sub_resource type="Resource" id="Resource_y67gn"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_8px40"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 9
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_sa7k4"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_yxow5"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_fowvy"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_jcexx"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_aox00"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+
+[sub_resource type="Resource" id="Resource_31puv"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_sa7k4"), SubResource("Resource_yxow5"), SubResource("Resource_fowvy"), SubResource("Resource_jcexx"), SubResource("Resource_aox00")])
+dynamic = SubResource("Resource_y67gn")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_8px40")])
+
+[sub_resource type="Resource" id="Resource_amd3m"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_dphfa"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_m3e1a"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_edor8"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 2
+
+[sub_resource type="Resource" id="Resource_vj2bq"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_b24nw"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_j33l0"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_dphfa"), SubResource("Resource_m3e1a"), SubResource("Resource_edor8"), SubResource("Resource_vj2bq"), SubResource("Resource_b24nw")])
+dynamic = SubResource("Resource_amd3m")
+
+[sub_resource type="Resource" id="Resource_0xs7k"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_sio6w"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 10
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_irfhj"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_lu35k"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_2fpc5"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 3
+
+[sub_resource type="Resource" id="Resource_jynas"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_2lshl"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_8dqlb"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_irfhj"), SubResource("Resource_lu35k"), SubResource("Resource_2fpc5"), SubResource("Resource_jynas"), SubResource("Resource_2lshl")])
+dynamic = SubResource("Resource_0xs7k")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_sio6w")])
+
+[sub_resource type="Resource" id="Resource_7vk6f"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_hi7vc"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_fis3m"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 4
+
+[sub_resource type="Resource" id="Resource_j58qa"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 3
+
+[sub_resource type="Resource" id="Resource_x8hi2"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_jsurp"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_7ne71"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_hi7vc"), SubResource("Resource_fis3m"), SubResource("Resource_j58qa"), SubResource("Resource_x8hi2"), SubResource("Resource_jsurp")])
+dynamic = SubResource("Resource_7vk6f")
+
+[sub_resource type="Resource" id="Resource_xq4td"]
+script = ExtResource("21_gb7yb")
+
+[sub_resource type="Resource" id="Resource_ugxuv"]
+script = ExtResource("24_3xdve")
+gravestoneNames = ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"]
+gravestoneNum = 11
+gravestonePos = Vector4i(6, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_1xa85"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieBalloonJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_ygh5q"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieCatapultFB"
+num = 3
+
+[sub_resource type="Resource" id="Resource_0hg68"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieZambonipult"
+num = 3
+
+[sub_resource type="Resource" id="Resource_nvajs"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieFootballGargantuar"
+num = 2
+
+[sub_resource type="Resource" id="Resource_nq1ar"]
+script = ExtResource("23_gkeiw")
+zombie = "ZombieGargantuarZamboni"
+num = 2
+
+[sub_resource type="Resource" id="Resource_i0idy"]
+script = ExtResource("20_osflc")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("23_gkeiw")]([SubResource("Resource_1xa85"), SubResource("Resource_ygh5q"), SubResource("Resource_0hg68"), SubResource("Resource_nvajs"), SubResource("Resource_nq1ar")])
+dynamic = SubResource("Resource_xq4td")
+eventList = Array[ExtResource("6_lxtwv")]([SubResource("Resource_ugxuv")])
+
+[sub_resource type="Resource" id="Resource_t0cy4"]
+script = ExtResource("16_ll6ww")
+flagWaveInterval = 7
+maxNextWaveHealthPercentage = 0.3
+minNextWaveHealthPercentage = 0.25
+spawnColStart = 10.0
+spawnOverride = SubResource("Resource_uhtp4")
+dynamic = Array[ExtResource("15_1mn6b")]([SubResource("Resource_aidj5"), SubResource("Resource_f46ao"), SubResource("Resource_r5y26"), SubResource("Resource_gkxdp"), SubResource("Resource_oyrxb"), SubResource("Resource_sdes5"), SubResource("Resource_egllt")])
+wave = Array[ExtResource("20_osflc")]([SubResource("Resource_xsk3t"), SubResource("Resource_10msj"), SubResource("Resource_nvnox"), SubResource("Resource_bq4jk"), SubResource("Resource_718ft"), SubResource("Resource_tpya8"), SubResource("Resource_vro3g"), SubResource("Resource_pjm8o"), SubResource("Resource_b33rl"), SubResource("Resource_og6a6"), SubResource("Resource_tsai6"), SubResource("Resource_ceb7m"), SubResource("Resource_jwot1"), SubResource("Resource_83cuv"), SubResource("Resource_3vfnh"), SubResource("Resource_4wv7i"), SubResource("Resource_q4kd8"), SubResource("Resource_01nmd"), SubResource("Resource_8tpdo"), SubResource("Resource_xo4la"), SubResource("Resource_vdq3s"), SubResource("Resource_nbifg"), SubResource("Resource_ymnks"), SubResource("Resource_31puv"), SubResource("Resource_j33l0"), SubResource("Resource_8dqlb"), SubResource("Resource_7ne71"), SubResource("Resource_i0idy")])
+
+[resource]
+script = ExtResource("13_ua15x")
+data = ExtResource("5_khpgg")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "Frontlawn"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventEntry": [],
+"EventInit": [{
+"EventName": "CurrentMapUseStripe",
+"Value": {
+"Row": 5.0
+}
+}],
+"EventReady": [],
+"EventStart": [],
+"RemotePhaseTimeoutSeconds": 10.0
+},
+&"Map": {
+"MapName": "FrontlawnCold"
+},
+&"Mower": {},
+&"PacketBank": {
+"PacketBankName": "GeneralPlant"
+},
+&"PacketPick": {},
+&"Progress": {},
+&"ScreenEffect": {
+"PacketBankMethod": 1.0,
+"StormOpen": false
+},
+&"SeedBank": {
+"ColdDownStart": true,
+"ColdDownUse": true,
+"LimitGridPlantNum": -1.0,
+"Method": "Choose",
+"Packet": ["PlantSunFlowerAngel"]
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 500.0,
+"MovingMethod": "Land",
+"Open": true,
+"SpawnInterval": 10.0,
+"SpawnNum": 25.0,
+"Type": "Doom"
+},
+&"Tutorial": {
+"SaveKey": "",
+"Step": [{
+"BroadCast": {
+"Text": "初始每10秒天降价值50的毁灭阳光
+本关每2-4波红线右侧会随机刷新障碍物",
+"Time": 5.0
+},
+"Condition": []
+}],
+"isCustom": true
+},
+&"Wave": {
+"BeginCol": 20.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.25,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {},
+"Wave": [{
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieImpBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieImpBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieImpBucket"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePaperball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 3.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieImpBucket"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePolestriker"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieImpBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieImpBucket"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 4.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePaperball"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootballFumeShroom"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballFumeShroom"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCatapultFB"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 5.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieBalloonJackson"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCatapultFB"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCatapultFB"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 6.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieZambonipult"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCatapultFB"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombiePolestriker"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieZambonipult"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 6.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombiePaperball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootballGargantuar"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieFootballGargantuar"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 7.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 8.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballFumeShroom"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 9.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 10.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}, {
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["FloorQX", "GraveStoneTargetGhost", "GraveStoneTargetGargantuar", "GraveStoneTargetMagnet", "CloneTank", "GraveStoneTargetSheild"],
+"GravestoneNum": 11.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 6.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieBalloonJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCatapultFB"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieZambonipult"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballGargantuar"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieGargantuarZamboni"
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"MowerUse": true,
+"StormOpen": false
+}
+map = "FrontlawnCold"
+firstRewardValue = "2000"
+eventInit = Array[ExtResource("6_lxtwv")]([SubResource("Resource_5es5s")])
+sunManager = SubResource("Resource_myvk4")
+fogManager = SubResource("Resource_svpgb")
+lookStarManager = SubResource("Resource_yf2q7")
+waveManager = SubResource("Resource_t0cy4")
+isCustomTutorial = true
+customTutorial = SubResource("Resource_hldtr")
+packetBankList = [SubResource("Resource_sv4qt")]
+PacketBank/Name = "GeneralPlant"
+name = "Challenge_Level_Diamond18_2"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "CHALLENGE_LEVEL_DIALMONDNAME_18"
+levelNumber = 2
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

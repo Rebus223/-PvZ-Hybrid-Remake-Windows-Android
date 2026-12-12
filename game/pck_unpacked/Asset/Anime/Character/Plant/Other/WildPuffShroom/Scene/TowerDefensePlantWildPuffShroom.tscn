@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dcsy2u3i10piq"]
+
+[ext_resource type="Script" uid="uid://85bgp7csy8gu" path="res://Asset/Anime/Character/Plant/Other/WildPuffShroom/Scene/TowerDefensePlantWildPuffShroom.cs" id="Resource_o0jzz"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="Resource_4zp0e"]
+[ext_resource type="Resource" uid="uid://d4evlc18lbxlb" path="res://Asset/Anime/Character/Plant/Other/WildPuffShroom/Config/TowerDefensePlantWildPuffShroom.tres" id="Resource_bj8rt"]
+[ext_resource type="PackedScene" uid="uid://d1toffoe4x57g" path="res://Asset/Anime/Character/Plant/Other/WildPuffShroom/WildPuffShroom.tscn" id="Resource_p0414"]
+[ext_resource type="Resource" uid="uid://3o1gslnu8tp0" path="res://Asset/Anime/Character/Plant/Other/WildPuffShroom/Scene/TowerDefensePlantWildPuffShroomComponentSet.tres" id="Resource_j3oma"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="Resource_degf6"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="Resource_xktkp"]
+
+[node name="TowerDefensePlantWildPuffShroom" node_paths=PackedStringArray("sprite") instance=ExtResource("Resource_4zp0e")]
+script = ExtResource("Resource_o0jzz")
+ComponentSet = ExtResource("Resource_j3oma")
+config = ExtResource("Resource_bj8rt")
+HitBoxDefinition = ExtResource("Resource_degf6")
+sprite = NodePath("SpriteGroup/TransformPoint/WildPuffShroom")
+sleepAnimeClip = "Sleep"
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 45)
+scale = Vector2(0.5257826, 0.6400957)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2"]
+position = Vector2(0, 3)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(0, 38.5)
+
+[node name="WildPuffShroom" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_p0414")]
+position = Vector2(-3, -26.5)
+
+[node name="MuzzleSlot" type="Node2D" parent="SpriteGroup/TransformPoint/WildPuffShroom"]
+script = ExtResource("Resource_xktkp")
+followSlotId = 7
+useScale = false
+offset = Vector2(40, 14)
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/WildPuffShroom/MuzzleSlot"]
+
+[editable path="SpriteGroup/TransformPoint/WildPuffShroom"]

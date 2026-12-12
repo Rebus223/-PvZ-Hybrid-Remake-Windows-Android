@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://ph3m3p0ej1f0"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_b1m63"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_vnt3q"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_o64qp"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Script" uid="uid://dcatapultdef1" path="res://Script/Component/TowerDefense/Character/CatapultComponent/CatapultComponentDefinition.cs" id="DefinitionScript"]
+[ext_resource type="PackedScene" uid="uid://bbsti03vlotx6" path="res://Prefab/Particles/Explosion/ZamboniExplosion/ZamboniExplosion.tscn" id="Explosion"]
+[ext_resource type="Resource" uid="uid://bbnqm55bp4otk" path="res://Asset/Anime/Character/Zombie/Chapter6/Zambonipult/Scene/TowerDefenseZombieZambonipultFireComponentDefinition.tres" id="FireDefinition"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+[ext_resource type="Resource" uid="uid://chk6guj0cwr1n" path="res://Script/Component/TowerDefense/Character/CatapultComponent/CatapultComponentStateMachine.tres" id="StateMachine"]
+
+[sub_resource type="Resource" id="CatapultDefinition"]
+script = ExtResource("DefinitionScript")
+projectileNum = 3
+projectileName = "IceBall"
+fireSpeedMultiplier = 1.0
+walkAnimeClip = "Drive"
+explosionEffect = ExtResource("Explosion")
+smokeParticlePath = NodePath("SpriteGroup/TransformPoint/ZamboniSmoke")
+fireSlotPath = NodePath("SpriteGroup/TransformPoint/ZombieZambonipult/FireSlot")
+ComponentTypeId = "CatapultComponent"
+DefinitionId = "builtin.component.catapult.zambonipult"
+InstanceId = "character.catapult"
+WireIndex = 0
+StateMachineDefinition = ExtResource("StateMachine")
+LegacyNodeNames = Array[StringName]([&"CatapultComponent"])
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Smash"
+useParentHitBox = true
+useCheckAreaGridColumn = true
+checkLine = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter6.zambonipult.scene.towerdefensezombiezambonipult.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_b1m63")]([SubResource("CatapultDefinition"), SubResource("Attack0_Definition"), ExtResource("FireDefinition")])
+RemovedInstanceIds = Array[String](["character.ground_move"])

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cboiyyl7me5ta"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_gjpht"]
+[ext_resource type="Script" uid="uid://dat4jcxkn6ilv" path="res://Asset/Anime/Character/Plant/Other/StarPeater/Scene/TowerDefensePlantStarPeater.cs" id="2_dg810"]
+[ext_resource type="Resource" uid="uid://dc2veu7buhtoe" path="res://Asset/Anime/Character/Plant/Other/StarPeater/Config/TowerDefensePlantStarPeater.tres" id="3_rr7ac"]
+[ext_resource type="PackedScene" uid="uid://ce62hnjj2qowb" path="res://Asset/Anime/Character/Plant/Other/StarPeater/StarPeater.tscn" id="4_fo0g0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_drb3f"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_q1nrv"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/StarPeater/Scene/TowerDefensePlantStarPeaterComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantStarPeater" unique_id=1472601311 node_paths=PackedStringArray("sprite") instance=ExtResource("1_gjpht")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_dg810")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "BigStar"
+idleAnimeClip = "BodyIdle"
+config = ExtResource("3_rr7ac")
+sprite = NodePath("SpriteGroup/TransformPoint/StarPeater")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3.5, 38)
+
+[node name="StarPeater" parent="SpriteGroup/TransformPoint" index="0" unique_id=1213213646 instance=ExtResource("4_fo0g0")]
+position = Vector2(-3.5, -38)
+
+[node name="Head1" parent="SpriteGroup/TransformPoint/StarPeater" index="0" unique_id=1033270788]
+
+[node name="Head2" parent="SpriteGroup/TransformPoint/StarPeater" index="1" unique_id=1241584259]
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/StarPeater/Head2" index="0" unique_id=1461046595]
+position = Vector2(21.162, -2.6)
+
+[node name="Head3" parent="SpriteGroup/TransformPoint/StarPeater" index="2" unique_id=1549435524]
+
+[editable path="SpriteGroup/TransformPoint/StarPeater"]

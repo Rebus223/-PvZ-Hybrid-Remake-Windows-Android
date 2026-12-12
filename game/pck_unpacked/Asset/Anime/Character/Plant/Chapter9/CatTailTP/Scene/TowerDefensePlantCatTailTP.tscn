@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cmtqhrkgl54sn"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_vf55w"]
+[ext_resource type="Resource" uid="uid://bp5ie1iuldhqs" path="res://Asset/Anime/Character/Plant/Chapter9/CatTailTP/Scene/TowerDefensePlantCatTailTPComponentSet.tres" id="2_0hcxl"]
+[ext_resource type="Script" uid="uid://bwdyc2igbhphu" path="res://Asset/Anime/Character/Plant/Chapter9/CatTailTP/Scene/TowerDefensePlantCatTailTP.cs" id="3_l7otk"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="4_fobnc"]
+[ext_resource type="Resource" uid="uid://cnke51b0ole54" path="res://Asset/Anime/Character/Plant/Chapter9/CatTailTP/Config/TowerDefensePlantCatTailTP.tres" id="5_int81"]
+[ext_resource type="PackedScene" uid="uid://b1kh7wb0ytbwj" path="res://Asset/Anime/Character/Plant/Chapter9/CatTailTP/CatTailTP.tscn" id="6_7jx5n"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_w6alv"]
+
+[node name="TowerDefensePlantCatTailTP" unique_id=1579871605 node_paths=PackedStringArray("sprite") instance=ExtResource("1_vf55w")]
+script = ExtResource("3_l7otk")
+fireInterval = 5.0
+fireNum = 1
+HitBoxDefinition = ExtResource("4_fobnc")
+ComponentSet = ExtResource("2_0hcxl")
+config = ExtResource("5_int81")
+sprite = NodePath("SpriteGroup/TransformPoint/CatTailTP")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(1, 47)
+scale = Vector2(0.821918, 0.77551)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 36.5)
+
+[node name="CatTailTP" parent="SpriteGroup/TransformPoint" index="0" unique_id=1187376579 instance=ExtResource("6_7jx5n")]
+position = Vector2(1, -36.5)
+trueFrameRate = 180.0
+
+[node name="MouseSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CatTailTP" index="0" unique_id=347826906]
+position = Vector2(-36.515224, -42.59038)
+rotation = 0.05239257
+scale = Vector2(0.795175, 0.80328876)
+skew = 0.054834485
+script = ExtResource("7_w6alv")
+followSlotId = 6
+drawLayerId = 6
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/CatTailTP/MouseSlot" index="0" unique_id=494723715]
+position = Vector2(26.498438, 5.1878395)

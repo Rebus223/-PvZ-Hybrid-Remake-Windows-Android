@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b01uvqvfa2ggr"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_124x33_At_39_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Gold/PeaCannon/Scene/TowerDefensePlantPeaCannonComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_n4oxn"]
+[ext_resource type="Script" uid="uid://bjx26o54dtkh1" path="res://Asset/Anime/Character/Plant/Gold/PeaCannon/Scene/TowerDefensePlantPeaCannon.cs" id="2_uwgyg"]
+[ext_resource type="Resource" uid="uid://cxppa7fuiut8o" path="res://Asset/Anime/Character/Plant/Gold/PeaCannon/Config/TowerDefensePlantPeaCannon.tres" id="3_b83v2"]
+[ext_resource type="Texture2D" uid="uid://c07s22oke4426" path="res://Asset/Texture/Character/Effect/CobCannonTarget.png" id="4_ycn4j"]
+[ext_resource type="Texture2D" uid="uid://x0jtib2i581c" path="res://Asset/Config/Projectile/PeaCobCannon/PeaCobCannonCob/PeaCobCannonCob.png" id="5_k42mn"]
+[ext_resource type="PackedScene" uid="uid://bt6vbbu8yts5v" path="res://Asset/Anime/Character/Plant/Gold/PeaCannon/PeaCannon.tscn" id="6_m3c8d"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_uis6p"]
+
+[node name="TowerDefensePlantPeaCannon" unique_id=1914587403 node_paths=PackedStringArray("sprite") instance=ExtResource("1_n4oxn")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(39, 0)
+script = ExtResource("2_uwgyg")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+restTime = 30.0
+config = ExtResource("3_b83v2")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaCannon")
+Custom = Array[String]([])
+
+[node name="CobCannonTarget" type="Sprite2D" parent="." index="0" unique_id=1711920377]
+visible = false
+z_index = 2048
+position = Vector2(81, 0)
+texture = ExtResource("4_ycn4j")
+
+[node name="PeaCannonCob" type="Sprite2D" parent="." index="1" unique_id=1307829338]
+visible = false
+position = Vector2(-30.681, -70.939926)
+scale = Vector2(0.8804222, 0.8537193)
+texture = ExtResource("5_k42mn")
+centered = false
+
+[node name="ShadowSprite" parent="." index="2" unique_id=1970894107]
+position = Vector2(36.5, 48)
+scale = Vector2(1.8488373, 1)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(37, 42.5)
+
+[node name="PeaCannon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1128723220 instance=ExtResource("6_m3c8d")]
+position = Vector2(-37, -42.5)
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaCannon" index="0" unique_id=1815139906]
+unique_name_in_owner = true
+script = ExtResource("8_uis6p")
+followSlotId = 11
+Layer = 11
+drawLayerId = 11
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c4te3dqbo1usb"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_3zjko"]
+[ext_resource type="Script" uid="uid://cryivt1rxnhw1" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/Scene/TowerDefensePlantMelonPumpkin.cs" id="2_up62m"]
+[ext_resource type="Resource" uid="uid://cg2q502h5d2jl" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/Config/TowerDefensePlantMelonPumpkin.tres" id="3_c9lcx"]
+[ext_resource type="Resource" uid="uid://bqteo8wg3o74u" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/Scene/TowerDefensePlantMelonPumpkinComponentSet.tres" id="4_jwddk"]
+[ext_resource type="PackedScene" uid="uid://hbxn8ehn8alh" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/MelonPumpkin.tscn" id="5_abyw3"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="3_8lvdb"]
+
+[node name="TowerDefensePlantMelonPumpkin" node_paths=PackedStringArray("sprite") instance=ExtResource("1_3zjko")]
+script = ExtResource("2_up62m")
+ComponentSet = ExtResource("4_jwddk")
+config = ExtResource("3_c9lcx")
+sprite = NodePath("SpriteGroup/TransformPoint/MelonPumpkin")
+z_index = -10
+itemLayer = 5
+showHealthOffset = Vector2(0, 16)
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(4, 49)
+
+[node name="MelonPumpkin" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_abyw3")]
+position = Vector2(-4, -49)
+
+[node name="MelonSlot" type="Node2D" parent="SpriteGroup/TransformPoint/MelonPumpkin"]
+script = ExtResource("3_8lvdb")
+followSlotId = 9
+drawLayerId = 9
+offset = Vector2(24, 18)
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/MelonPumpkin/MelonSlot"]
+unique_name_in_owner = true
+
+[editable path="SpriteGroup/TransformPoint/MelonPumpkin"]

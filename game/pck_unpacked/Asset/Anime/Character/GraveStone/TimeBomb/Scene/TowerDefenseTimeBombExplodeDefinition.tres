@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://exxiiyvg48t7"]
+
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="1_def"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="2_evnt"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="3_evnt"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="4_effect"]
+
+[sub_resource type="Resource" id="Resource_explode"]
+script = ExtResource("3_evnt")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[resource]
+script = ExtResource("1_def")
+spritePath = NodePath("SpriteGroup/TransformPoint/TimeBomb")
+explodeEvent = Array[ExtResource("2_evnt")]([SubResource("Resource_explode")])
+explodeEffect = ExtResource("4_effect")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.gravestone.timebomb"
+InstanceId = "character.explode"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://kkv5n665nefb"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_154x33_At_26_n1.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_cxcm5"]
+[ext_resource type="Script" uid="uid://d3twt6uftwydl" path="res://Asset/Anime/Character/Zombie/Chapter2/Zamboni/Scene/Normal/TowerDefenseZombieZamboni.cs" id="2_jilqb"]
+[ext_resource type="Resource" uid="uid://bojy8x64r08hk" path="res://Asset/Anime/Character/Zombie/Chapter2/Zamboni/Config/TowerDefenseZombieZamboni.tres" id="3_hac4k"]
+[ext_resource type="PackedScene" uid="uid://dftoo8ogu8dsd" path="res://Asset/Anime/Character/Zombie/Chapter2/Zamboni/Sprite/Normal/ZombieZamboni.tscn" id="3_jqbrj"]
+[ext_resource type="PackedScene" uid="uid://c64t5qco6f0gu" path="res://Prefab/Particles/Smoke/ZamboniSmoke/ZamboniSmoke.tscn" id="7_dhnu4"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/Zamboni/Scene/Normal/TowerDefenseZombieZamboniComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieZamboni" unique_id=1120911688 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_cxcm5")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_jilqb")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkAnimeClip = "Drive"
+swimAnimeClip = "Drive"
+attackAnimeClip = "Drive"
+dieAnimeClip = "Wheelie&Wheelie2"
+dieWaterAnimeClip = "Wheelie&Wheelie2"
+idleAnimeClip = "Drive"
+sleepAnimeClip = "Drive"
+config = ExtResource("3_hac4k")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieZamboni")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieZamboni/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieZamboni" parent="SpriteGroup/TransformPoint" index="0" unique_id=2008266069 instance=ExtResource("3_jqbrj")]
+position = Vector2(16, -34)
+Animation/MediaReplace/Zombie_zamboni_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter2/Zamboni/DamagePoint/Zombie_zamboni_1.png"
+Animation/MediaReplace/Zombie_zamboni_2.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter2/Zamboni/DamagePoint/Zombie_zamboni_2.png"
+[node name="IceCapMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieZamboni" index="0" unique_id=1987568520]
+unique_name_in_owner = true
+position = Vector2(40, 53)
+
+[node name="ZamboniSmoke" parent="SpriteGroup/TransformPoint" index="1" unique_id=522777376 instance=ExtResource("7_dhnu4")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-55, -42)
+
+[node name="ShadowSprite" parent="." index="3" unique_id=1970894107]
+position = Vector2(17, 45)
+scale = Vector2(3.02326, 1.44444)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieZamboni"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 12
+drawLayerId = -2
+offset = Vector2(25, 23)

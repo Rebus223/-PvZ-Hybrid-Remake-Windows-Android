@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://djo4wgn58oosi"]
+
+[ext_resource type="PackedScene" uid="uid://s74hf6v6x5r7" path="res://Prefab/TowerDefense/Character/TowerDefenseZombieImpBase.tscn" id="1_cqryf"]
+[ext_resource type="Script" uid="uid://dh41mpkx4yjgd" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/Scene/TowerDefenseZombieImpDigger.cs" id="2_smvvh"]
+[ext_resource type="Resource" uid="uid://bs400lyyf88qu" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/Config/TowerDefenseZombieImpDigger.tres" id="3_lafww"]
+[ext_resource type="PackedScene" uid="uid://by2i7x5pkr4nt" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/ZombieImpDigger.tscn" id="3_ynevo"]
+[ext_resource type="Resource" uid="uid://dxwuryvtsr3ui" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/DamagePoint/Config/ZombieImpDiggerDamagePointArm.tres" id="4_npdfw"]
+[ext_resource type="Resource" uid="uid://d0mrldybjkgcs" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/DamagePoint/Config/ZombieImpDiggerDamagePointHead.tres" id="5_i2vgn"]
+[ext_resource type="Resource" uid="uid://61htk7rqrok1" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/Armor/Config/ZombieImpDiggerArmorHardHat.tres" id="6_qs540"]
+[ext_resource type="Resource" uid="uid://cq04q247hjhkp" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/Armor/Config/ZombieImpDiggerArmorPick.tres" id="7_g34h6"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter7/ImpDigger/Scene/TowerDefenseZombieImpDiggerStateMachine.tres" id="state_machine"]
+
+[node name="TowerDefenseZombieImp" unique_id=1845178805 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_cqryf")]
+script = ExtResource("2_smvvh")
+MainStateMachineDefinition = ExtResource("state_machine")
+groan = ""
+waterHeight = 10.0
+invisible = false
+idleAnimeClip = "Walk"
+sleepAnimeClip = "Walk"
+config = ExtResource("3_lafww")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieImpDigger")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieImpDigger/HeadSlot")
+damagePartClip = "0"
+damagePart = {
+"Arm": ExtResource("4_npdfw"),
+"HardHat": ExtResource("6_qs540"),
+"Head": ExtResource("5_i2vgn"),
+"Pick": ExtResource("7_g34h6")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieImpDigger/ArmSlot"),
+"HardHat": NodePath("SpriteGroup/TransformPoint/ZombieImpDigger/HardHatSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieImpDigger/HeadSlot"),
+"Pick": NodePath("SpriteGroup/TransformPoint/ZombieImpDigger/PickSlot")
+}
+currentArmor = Array[String](["HardHat", "Pick"])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 40)
+scale = Vector2(0.906977, 0.944445)
+
+[node name="ZombieImpDigger" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=2012145052 instance=ExtResource("3_ynevo")]
+position = Vector2(-12, -36)
+clip = "Walk"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "res://Asset/AtlasSource/Armor/Texture/Character/Armor/HardHat/ZombieHardHat1.png", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieImpDigger" index="0" unique_id=1325458453]
+drawLayerId = -2
+position = Vector2(2.6269894, -14.070915)
+rotation = 0.18113598
+scale = Vector2(0.9986333, 0.9986333)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieImpDigger" index="1" unique_id=456740192]
+position = Vector2(7.3606653, 18.588158)
+rotation = -0.0056424295
+scale = Vector2(1.0536108, 1.0176578)
+skew = 0.048202515
+
+[node name="HardHatSlot" parent="SpriteGroup/TransformPoint/ZombieImpDigger" index="2" unique_id=137914948]
+position = Vector2(5.840746, -22.57845)
+rotation = 0.21171185
+scale = Vector2(0.7198926, 0.7198926)
+
+[node name="PickSlot" parent="SpriteGroup/TransformPoint/ZombieImpDigger" index="3" unique_id=232158491]
+position = Vector2(-26.037167, 12.615)
+rotation = 0.009832766
+scale = Vector2(0.6399354, 0.6399354)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieImpDigger" index="4" unique_id=1442423573]
+position = Vector2(-84.60916, 10)
+
+[editable path="SpriteGroup/TransformPoint/ZombieImpDigger"]

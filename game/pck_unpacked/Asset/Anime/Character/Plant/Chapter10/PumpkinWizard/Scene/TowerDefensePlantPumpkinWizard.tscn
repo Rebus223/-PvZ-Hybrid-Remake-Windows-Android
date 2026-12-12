@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://te7xgg7kyaaq"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_q8v25"]
+[ext_resource type="Script" uid="uid://ccp42y5jrorcn" path="res://Asset/Anime/Character/Plant/Chapter10/PumpkinWizard/Scene/TowerDefensePlantPumpkinWizard.cs" id="2_jrs3w"]
+[ext_resource type="Resource" uid="uid://b32nlmk553abs" path="res://Asset/Anime/Character/Plant/Chapter10/PumpkinWizard/Config/TowerDefensePlantPumpkinWizard.tres" id="3_nqdol"]
+[ext_resource type="PackedScene" uid="uid://dx4vdyedhoqgi" path="res://Asset/Anime/Character/Plant/Chapter10/PumpkinWizard/PumpkinWizard.tscn" id="4_ljio6"]
+[ext_resource type="Resource" uid="uid://bfm067moxoa2e" path="res://Asset/Anime/Character/Plant/Chapter10/PumpkinWizard/Scene/TowerDefensePlantPumpkinWizardComponentSet.tres" id="5_mz3od"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_gopqh"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_q8v25"]
+
+[node name="TowerDefensePlantPumpkinWizard" unique_id=1549450334 node_paths=PackedStringArray("sprite") instance=ExtResource("1_q8v25")]
+script = ExtResource("2_jrs3w")
+HitBoxDefinition = ExtResource("6_gopqh")
+ComponentSet = ExtResource("5_mz3od")
+config = ExtResource("3_nqdol")
+sprite = NodePath("SpriteGroup/TransformPoint/PumpkinWizard")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 36)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1.5, 38)
+
+[node name="PumpkinWizard" parent="SpriteGroup/TransformPoint" index="0" unique_id=1670679744 instance=ExtResource("4_ljio6")]
+position = Vector2(-1.5, -38)
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", ""])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PumpkinWizard" index="0" unique_id=151276415]
+position = Vector2(29.45192, -55.655293)
+rotation = 0.121681765
+scale = Vector2(0.79997605, 0.76693463)
+script = ExtResource("7_q8v25")
+followSlotId = 2
+drawLayerId = 2
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PumpkinWizard/AdobeAnimateSlot" index="0" unique_id=1309375212]
+position = Vector2(14.995884, 13.010914)

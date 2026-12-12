@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cr7dsbk426e6c"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_fkazw"]
+[ext_resource type="Script" uid="uid://4p5t38kajd4" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicSoul/Scene/TowerDefenseZombieMagicSoul.cs" id="r_1vrfa"]
+[ext_resource type="PackedScene" uid="uid://b8kur7hmkssqh" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicSoul/ZombieMagicSoul.tscn" id="r_ijv3n"]
+[ext_resource type="Resource" uid="uid://bm0rmmegg5o3f" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicSoul/Config/TowerDefenseZombieMagicSoul.tres" id="r_ggsor"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="r_zz89w"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="r_osukr"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter10/MagicSoul/Scene/TowerDefenseZombieMagicSoulTimerComponentDefinition.tres" id="r_tim01"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="r_atkdef"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="r_atksm"]
+
+[sub_resource type="Resource" id="Resource_mgs_atk"]
+script = ExtResource("r_atkdef")
+useParentHitBox = true
+checkLine = true
+eatAudio = "MagicSoulAttack"
+plantDefeatAudio = "MagicSoulAttack"
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter10.magicsoul.scene.towerdefensezombiemagicsoul.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("r_atksm")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="Resource" id="Resource_eg5pe"]
+script = ExtResource("r_zz89w")
+ParentSet = ExtResource("r_osukr")
+RemovedInstanceIds = Array[String](["character.ground_move", "zombie.swim", "character.water_interaction", "zombie.garlic"])
+Components = Array[Resource]([ExtResource("r_tim01"), SubResource("Resource_mgs_atk")])
+
+[node name="TowerDefenseZombieMagicSoul" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("r_fkazw")]
+script = ExtResource("r_1vrfa")
+config = ExtResource("r_ggsor")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieMagicSoul")
+ComponentSet = SubResource("Resource_eg5pe")
+walkAnimeClip = "Idle"
+swimAnimeClip = "Idle"
+attackAnimeClip = "Idle"
+
+[node name="ZombieMagicSoul" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("r_ijv3n")]
+position = Vector2(0, -40)

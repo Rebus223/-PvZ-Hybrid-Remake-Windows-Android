@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://by8q5yy6b41om"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_q3q0m"]
+[ext_resource type="Script" uid="uid://5mgah7kfeg5t" path="res://Asset/Anime/Character/Plant/Diamond/MarigoldG/Scene/TowerDefensePlantMarigoldG.cs" id="2_h08ck"]
+[ext_resource type="Resource" uid="uid://dg07j3rqv7xfg" path="res://Asset/Anime/Character/Plant/Diamond/MarigoldG/Config/TowerDefensePlantMarigoldG.tres" id="9_cp2g1"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_djdjj"]
+[ext_resource type="PackedScene" uid="uid://cr8gp6ve4xr7k" path="res://Asset/Anime/Character/Plant/Diamond/MarigoldG/MarigoldG.tscn" id="10_5mwey"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="12_jo278"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Diamond/MarigoldG/Scene/TowerDefensePlantMarigoldGComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantMarigoldG" unique_id=1931296407 node_paths=PackedStringArray("sprite") instance=ExtResource("1_q3q0m")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_h08ck")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 6.0
+fireNum = 8
+config = ExtResource("9_cp2g1")
+sprite = NodePath("SpriteGroup/TransformPoint/PlantMarigoldG")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-4, 48)
+
+[node name="PlantMarigoldG" parent="SpriteGroup/TransformPoint" index="0" unique_id=1281222331 instance=ExtResource("10_5mwey")]
+position = Vector2(4, -48)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PlantMarigoldG" index="0" unique_id=1212139382]
+script = ExtResource("12_jo278")
+followSlotId = 18
+Layer = 18
+drawLayerId = 18
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PlantMarigoldG/AdobeAnimateSlot" index="0" unique_id=1719736783]
+position = Vector2(18.920084, 18.734049)

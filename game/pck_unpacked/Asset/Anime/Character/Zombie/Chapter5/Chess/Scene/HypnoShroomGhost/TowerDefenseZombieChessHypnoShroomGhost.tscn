@@ -1,0 +1,116 @@
+[gd_scene format=4 uid="uid://cs6jxwsqy5v7b"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieTallIceTrapComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_es6ag"]
+[ext_resource type="Script" uid="uid://bimo55dp3edf" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Scene/HypnoShroomGhost/TowerDefenseZombieChessHypnoShroomGhost.cs" id="2_5vpm1"]
+[ext_resource type="Resource" uid="uid://b0iq54om12xcn" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Config/TowerDefenseZombieChessHypnoShroomGhost.tres" id="3_ghfer"]
+[ext_resource type="Resource" uid="uid://c1xjutrchstc7" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/DamagePoint/Config/ZombieChessDamagePointArm.tres" id="4_p8a73"]
+[ext_resource type="Resource" uid="uid://cwmj4t1ype2i3" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Armor/Config/ZombieChessArmorChess.tres" id="7_dskoo"]
+[ext_resource type="Resource" uid="uid://c8hhv71jnnd2y" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/DamagePoint/Config/ZombieChessDamagePointHead.tres" id="8_fa7gm"]
+[ext_resource type="Resource" uid="uid://5qnngpp2s6rb" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Armor/Config/ZombieChessArmorPogo.tres" id="10_io1rg"]
+[ext_resource type="PackedScene" uid="uid://ojg7v1y2poqt" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Sprite/HypnoShroomGhost/ZombieChessHypnoShroomGhost.tscn" id="12_l53pp"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="14_a8eb6"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Scene/TowerDefenseZombieChessStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/Chess/Scene/TowerDefenseZombieChessComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="ButterSlotScript"]
+
+[node name="TowerDefenseZombieChessHypnoShroomGhost" unique_id=2076286401 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot", "butterSlot") instance=ExtResource("1_es6ag")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_5vpm1")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/ZombieDuckytube")
+waterLineSprite = NodePath("ZombieWaterLine")
+waterHeight = 30.0
+idleAnimeClip = "Pogo"
+config = ExtResource("3_ghfer")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/HeadSlot")
+butterSlot = NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/ButterSlot")
+damagePart = {
+"Arm": ExtResource("4_p8a73"),
+"Chess": ExtResource("7_dskoo"),
+"Head": ExtResource("8_fa7gm"),
+"Pogo": ExtResource("10_io1rg")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/ArmSlot"),
+"Chess": NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/ChessSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/HeadSlot"),
+"Pogo": NodePath("SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost/PogoSlot")
+}
+gravity = 490.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombieChessHypnoShroomGhost" parent="SpriteGroup/TransformPoint" index="0" unique_id=1279910592 instance=ExtResource("12_l53pp")]
+position = Vector2(-23, -44)
+clip = "Pogo"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, false, false, true, true, true, true, false, false, false, false, false, true, true, true, false, false, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="0" unique_id=1858494133]
+position = Vector2(-7.655819, -49.5057)
+rotation = -0.054156512
+clip = "Idle"
+layerVisible = Array[bool]([false, true, false])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])
+followParentSpriteLayerId = 12
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="1" unique_id=554338090]
+position = Vector2(-35.066048, -66.6839)
+rotation = -0.39313608
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="2" unique_id=1495855807]
+drawLayerId = -2
+position = Vector2(-11.858238, -45.703133)
+rotation = -0.14563102
+scale = Vector2(0.7991131, 0.7991131)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="3" unique_id=1041103028]
+position = Vector2(18.503712, -23.403698)
+rotation = -0.22315216
+scale = Vector2(0.74094105, 0.75394213)
+
+[node name="PogoSlot" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="4" unique_id=1733877310]
+position = Vector2(-4.0680866, 3.9392815)
+rotation = 1.1368347
+scale = Vector2(0.6817707, 0.80806035)
+skew = 0.042394996
+
+[node name="ChessSlot" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="5" unique_id=1900335827]
+position = Vector2(-4.5067863, -69.03296)
+rotation = -0.14563102
+scale = Vector2(0.7991131, 0.7991131)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost" index="6" unique_id=659566717]
+position = Vector2(-29.0392, -40)
+scale = Vector2(1, 1)
+
+[node name="ZombieWaterLine" parent="." index="3" unique_id=634896316 instance=ExtResource("14_a8eb6")]
+visible = false
+position = Vector2(11, 16)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[node name="ButterSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost"]
+script = ExtResource("ButterSlotScript")
+followSlotId = 14
+drawLayerId = -2
+offset = Vector2(29.73, -6.35)
+
+[editable path="SpriteGroup/TransformPoint/ZombieChessHypnoShroomGhost"]

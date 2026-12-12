@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bj5i0mqjpvu5w"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_umpxc"]
+[ext_resource type="Script" uid="uid://ckir1ht5kyl43" path="res://Asset/Anime/Character/Plant/Cover/WinterMelon/Scene/TowerDefensePlantWinterMelon.cs" id="2_1driu"]
+[ext_resource type="Resource" uid="uid://3ljw4udpfay7" path="res://Asset/Anime/Character/Plant/Cover/WinterMelon/Config/TowerDefensePlantWinterMelon.tres" id="3_rtc7a"]
+[ext_resource type="PackedScene" uid="uid://53khw1wr1yg3" path="res://Asset/Anime/Character/Plant/Cover/WinterMelon/WinterMelon.tscn" id="4_xw7v8"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_4stbl"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_00rba"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_i2o63"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/WinterMelon/Scene/TowerDefensePlantWinterMelonComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantWinterMelon" unique_id=356319282 node_paths=PackedStringArray("sprite") instance=ExtResource("1_umpxc")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_1driu")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "WinterMelon"
+config = ExtResource("3_rtc7a")
+sprite = NodePath("SpriteGroup/TransformPoint/WinterMelon")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-20.5, 34.5)
+
+[node name="WinterMelon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1219999013 instance=ExtResource("4_xw7v8")]
+position = Vector2(20.5, -34.5)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/WinterMelon" index="0" unique_id=1071773862]
+script = ExtResource("6_4stbl")
+followSlotId = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/WinterMelon/AdobeAnimateSlot" index="0" unique_id=899278228]
+position = Vector2(28.66352, 22.483385)

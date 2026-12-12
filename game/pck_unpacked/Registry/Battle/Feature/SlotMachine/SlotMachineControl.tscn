@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cw2m7v0cwrrt0"]
+
+[ext_resource type="Script" uid="uid://bs8x30ccg1nb7" path="res://Registry/Battle/Feature/SlotMachine/SlotMachineControl.cs" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://b2qj6cv0sml2a" path="res://Asset/Texture/TowerDefense/SlotMachine/SlotMachine_Overlay.png" id="2_overlay"]
+[ext_resource type="Texture2D" uid="uid://t1uyqqfg7n25" path="res://Asset/Texture/TowerDefense/SlotMachine/SlotMachine_Overlay_long.png" id="2_long"]
+[ext_resource type="Texture2D" uid="uid://dp64n0oc3y3mm" path="res://Asset/Texture/TowerDefense/SlotMachine/SlotMachine_Overlay_long_rainbow.png" id="2_mutated"]
+[ext_resource type="AudioStream" uid="uid://b8o5cad4pkmte" path="res://Asset/Audio/Sfx/GUI/SlotMachine/SlotMachine.ogg" id="6_audio"]
+
+[ext_resource type="PackedScene" uid="uid://bvf3briy6w7d0" path="res://Asset/Anime/Effect/SlotMachine/SlotMachine.tscn" id="3_handle"]
+
+[sub_resource type="Theme" id="Theme_status"]
+Label/colors/font_color = Color(1, 0.92, 0.45, 1)
+Label/font_sizes/font_size = 12
+
+[node name="SlotMachineControl" type="Control" unique_id=870704873]
+layout_mode = 3
+anchors_preset = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_slot")
+
+[node name="Layouts" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Classic" type="Control" parent="Layouts"]
+metadata/reel_count = 3
+metadata/reel_spacing = 57.5
+offset_right = 365.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Overlay" type="TextureRect" parent="Layouts/Classic"]
+offset_right = 310.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("2_overlay")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReelArea" type="Control" parent="Layouts/Classic"]
+offset_left = 74.0
+offset_top = 15.0
+offset_right = 234.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Slot" type="Control" parent="Layouts/Classic/ReelArea"]
+offset_right = 45.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Layouts/Classic"]
+offset_left = 47.0
+offset_top = 85.0
+offset_right = 262.0
+offset_bottom = 103.0
+theme = SubResource("Theme_status")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HandlePosition" type="Marker2D" parent="Layouts/Classic"]
+position = Vector2(306, 0)
+
+[node name="Long" type="Control" parent="Layouts"]
+metadata/reel_count = 5
+metadata/reel_spacing = 57.5
+visible = false
+offset_right = 480.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Overlay" type="TextureRect" parent="Layouts/Long"]
+offset_right = 425.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("2_long")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReelArea" type="Control" parent="Layouts/Long"]
+offset_left = 74.0
+offset_top = 15.0
+offset_right = 349.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Slot" type="Control" parent="Layouts/Long/ReelArea"]
+offset_right = 45.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Layouts/Long"]
+offset_left = 47.0
+offset_top = 85.0
+offset_right = 377.0
+offset_bottom = 103.0
+theme = SubResource("Theme_status")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HandlePosition" type="Marker2D" parent="Layouts/Long"]
+position = Vector2(421, 0)
+
+[node name="Mutated" type="Control" parent="Layouts"]
+metadata/reel_count = 5
+metadata/reel_spacing = 57.5
+visible = false
+offset_right = 480.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Overlay" type="TextureRect" parent="Layouts/Mutated"]
+offset_right = 425.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("2_mutated")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReelArea" type="Control" parent="Layouts/Mutated"]
+offset_left = 74.0
+offset_top = 15.0
+offset_right = 349.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Slot" type="Control" parent="Layouts/Mutated/ReelArea"]
+offset_right = 45.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Layouts/Mutated"]
+offset_left = 47.0
+offset_top = 85.0
+offset_right = 377.0
+offset_bottom = 103.0
+theme = SubResource("Theme_status")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HandlePosition" type="Marker2D" parent="Layouts/Mutated"]
+position = Vector2(421, 0)
+
+[node name="Handle" type="Control" parent="."]
+offset_left = 306.0
+offset_right = 306.0
+mouse_filter = 2
+
+[node name="Animation" parent="Handle" instance=ExtResource("3_handle")]
+
+[node name="SlotMachineAudio" type="AudioStreamPlayer" parent="." unique_id=104001]
+unique_name_in_owner = true
+stream = ExtResource("6_audio")

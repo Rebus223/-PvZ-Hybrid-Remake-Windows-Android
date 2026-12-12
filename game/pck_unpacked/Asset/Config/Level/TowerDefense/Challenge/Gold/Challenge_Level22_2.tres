@@ -1,0 +1,496 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://bpxvmynm8ad3m"]
+
+[ext_resource type="Script" uid="uid://ciasl1r6mxl1w" path="res://Core/TutorialManager/Resource/TutorialConfig.cs" id="1_wk18d"]
+[ext_resource type="Script" uid="uid://do4exfdrtmgkl" path="res://Core/TutorialManager/Resource/TutorialStep/TutorialStepConfig.cs" id="2_4k32w"]
+[ext_resource type="Script" uid="uid://fn1fkec8nrfp" path="res://Core/BroadCastManager/Resource/BroadCastConfig.cs" id="3_67eh5"]
+[ext_resource type="Script" uid="uid://be2wh4w4lt5ej" path="res://Core/TutorialManager/Resource/TutorialCondition/TutorialConditionConfig.cs" id="4_1b6um"]
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Challenge/Gold/Challenge_Level22_2.json" id="5_ajfdp"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="6_nbv71"]
+[ext_resource type="Script" uid="uid://clcbxx5mw8t6c" path="res://Registry/Battle/Feature/Event/Resource/Gravestone/TowerDefenseLevelEventGravestoneCreateRandom.cs" id="7_ocibo"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="8_xbq7v"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="9_c7ise"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="10_3mxgp"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="11_f0wr5"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="12_jcm00"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="13_tud68"]
+[ext_resource type="Script" uid="uid://b33l7l1ecdbk2" path="res://Resource/TowerDefense/Character/Override/Property/TowerDefenseCharacterPropertyChangeConfig.cs" id="14_v2quf"]
+[ext_resource type="Script" uid="uid://6sg1n152234o" path="res://Resource/TowerDefense/Character/Override/TowerDefenseCharacterOverride.cs" id="15_mtna1"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="16_4avol"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="17_qxuri"]
+[ext_resource type="Script" uid="uid://huks85pqdgqb" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalConfig.cs" id="18_p6jc2"]
+[ext_resource type="Script" uid="uid://bru304ldtwq3e" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalZombiePoolRoundAddConfig.cs" id="19_hou6j"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="20_pwlyj"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="21_jq7sc"]
+[ext_resource type="Script" uid="uid://cewg6ylngys14" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSunCreate.cs" id="22_72cq7"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="23_t7aoh"]
+[ext_resource type="Script" uid="uid://cikc5vwojvfpa" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnDynamicConfig.cs" id="24_dl77n"]
+[ext_resource type="Script" uid="uid://d1wvq2gegjubw" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelGridSpawnConfig.cs" id="25_x7xld"]
+[ext_resource type="Script" uid="uid://gc0ev0pebyep" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnConfig.cs" id="26_1jvr6"]
+
+[sub_resource type="Resource" id="Resource_afusf"]
+script = ExtResource("3_67eh5")
+broadCastString = "Перемещайте двух снеговиков и отразите 5 волн зомби!
+За убийство зомби даётся 10 солнца!"
+broadCastTime = 5.0
+
+[sub_resource type="Resource" id="Resource_6g1fh"]
+script = ExtResource("2_4k32w")
+broadCastUse = true
+broadCastConfig = SubResource("Resource_afusf")
+
+[sub_resource type="Resource" id="Resource_xv0m3"]
+script = ExtResource("1_wk18d")
+step = Array[ExtResource("2_4k32w")]([SubResource("Resource_6g1fh")])
+
+[sub_resource type="Resource" id="Resource_u4xy6"]
+script = ExtResource("7_ocibo")
+gravestoneNames = ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"]
+gravestoneNum = 6
+gravestonePos = Vector4i(7, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_w75cn"]
+script = ExtResource("8_xbq7v")
+
+[sub_resource type="Resource" id="Resource_p3jiv"]
+script = ExtResource("10_3mxgp")
+
+[sub_resource type="Resource" id="Resource_2bryx"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantJalapeno"
+
+[sub_resource type="Resource" id="Resource_tyq8d"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantIceShroom"
+
+[sub_resource type="Resource" id="Resource_mw6v7"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantSnowBlover"
+
+[sub_resource type="Resource" id="Resource_vbwwx"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantCoffeeBlover"
+
+[sub_resource type="Resource" id="Resource_hu0mg"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantIceBomb"
+
+[sub_resource type="Resource" id="Resource_vkq1c"]
+script = ExtResource("11_f0wr5")
+packetName = "PlantWallnutBowling"
+
+[sub_resource type="Resource" id="Resource_paf23"]
+script = ExtResource("15_mtna1")
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_d52f5"]
+script = ExtResource("12_jcm00")
+packetName = "PlantSnowManPea"
+gridPos = Vector2i(2, 2)
+characterOverride = SubResource("Resource_paf23")
+
+[sub_resource type="Resource" id="Resource_108tw"]
+script = ExtResource("15_mtna1")
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_dvmn5"]
+script = ExtResource("12_jcm00")
+packetName = "PlantSnowManPeaRed"
+gridPos = Vector2i(2, 4)
+characterOverride = SubResource("Resource_108tw")
+
+[sub_resource type="Resource" id="Resource_glrff"]
+script = ExtResource("17_qxuri")
+open = false
+begin = 0
+
+[sub_resource type="Resource" id="Resource_66eme"]
+script = ExtResource("19_hou6j")
+round = 1
+zombieList = ["ZombieNormalSnowPea", "ZombieShadow", "ZombieNormalCone", "ZombieNormalWallnut"]
+
+[sub_resource type="Resource" id="Resource_bvsee"]
+script = ExtResource("19_hou6j")
+round = 2
+zombieList = ["ZombieSleeper", "ZombieShadow", "ZombieNormalCone", "ZombieNormalGatlingPea", "ZombieNormalWallnut"]
+
+[sub_resource type="Resource" id="Resource_etib1"]
+script = ExtResource("19_hou6j")
+round = 3
+zombieList = ["ZombieNormalSnowPea", "ZombieJackbox", "ZombieJackson", "ZombieShadow", "ZombieNormalCone", "ZombieSleeper", "ZombieNormalGatlingPea", "ZombieNormalWallnut"]
+
+[sub_resource type="Resource" id="Resource_x02xv"]
+script = ExtResource("19_hou6j")
+round = 4
+zombieList = ["ZombieNormalSnowPea", "ZombieJackson", "ZombieJackbox", "ZombieSleeper", "ZombieNormalCone", "ZombieShadow", "ZombieNormalGatlingPea", "ZombieFootball", "ZombieNormalWallnut", "ZombieGargantuar"]
+
+[sub_resource type="Resource" id="Resource_m4liw"]
+script = ExtResource("18_p6jc2")
+roundLimit = 5
+pointIncrementPerWave = 100
+pointIncrementPerBigWave = 150
+pointIncrementPerRound = 500
+pointBegin = 0
+pointMax = 5000
+pointBigWaveScale = 1.25
+zombiePoolBase = ["ZombieNormal"]
+zombiePoolRoundAdd = Array[ExtResource("19_hou6j")]([SubResource("Resource_66eme"), SubResource("Resource_bvsee"), SubResource("Resource_etib1"), SubResource("Resource_x02xv")])
+
+[sub_resource type="Resource" id="Resource_28iab"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_hmtnq"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_wlamt"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_5bpua"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_5g3a7"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_onvxq"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_qbffc"]
+script = ExtResource("20_pwlyj")
+
+[sub_resource type="Resource" id="Resource_chf53"]
+script = ExtResource("22_72cq7")
+num = 10.0
+dieCreate = true
+
+[sub_resource type="Resource" id="Resource_56tlx"]
+script = ExtResource("15_mtna1")
+dieEvent = Array[ExtResource("13_tud68")]([SubResource("Resource_chf53")])
+
+[sub_resource type="Resource" id="Resource_shu3k"]
+script = ExtResource("24_dl77n")
+points = 200
+zombiePool = Array[String](["ZombieNormal"])
+
+[sub_resource type="Resource" id="Resource_prmxn"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_shu3k")
+
+[sub_resource type="Resource" id="Resource_jcaxn"]
+script = ExtResource("24_dl77n")
+points = 200
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone"])
+
+[sub_resource type="Resource" id="Resource_j13uj"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_jcaxn")
+
+[sub_resource type="Resource" id="Resource_arr4c"]
+script = ExtResource("24_dl77n")
+points = 300
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone"])
+
+[sub_resource type="Resource" id="Resource_equ4w"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_arr4c")
+
+[sub_resource type="Resource" id="Resource_g1ybu"]
+script = ExtResource("24_dl77n")
+points = 300
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone"])
+
+[sub_resource type="Resource" id="Resource_bfkvx"]
+script = ExtResource("7_ocibo")
+gravestoneNames = ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"]
+gravestoneNum = 3
+gravestonePos = Vector4i(7, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_r4ch1"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_g1ybu")
+eventList = Array[ExtResource("6_nbv71")]([SubResource("Resource_bfkvx")])
+
+[sub_resource type="Resource" id="Resource_imh2b"]
+script = ExtResource("24_dl77n")
+points = 400
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"])
+
+[sub_resource type="Resource" id="Resource_b2y0a"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_imh2b")
+
+[sub_resource type="Resource" id="Resource_326th"]
+script = ExtResource("24_dl77n")
+points = 400
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"])
+
+[sub_resource type="Resource" id="Resource_dnnoa"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_326th")
+
+[sub_resource type="Resource" id="Resource_ba10g"]
+script = ExtResource("24_dl77n")
+points = 500
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"])
+
+[sub_resource type="Resource" id="Resource_6q3qa"]
+script = ExtResource("7_ocibo")
+gravestoneNames = ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"]
+gravestoneNum = 4
+gravestonePos = Vector4i(7, 1, 9, 5)
+
+[sub_resource type="Resource" id="Resource_x2jbw"]
+script = ExtResource("23_t7aoh")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_ba10g")
+eventList = Array[ExtResource("6_nbv71")]([SubResource("Resource_6q3qa")])
+
+[sub_resource type="Resource" id="Resource_gvqat"]
+script = ExtResource("21_jq7sc")
+flagWaveInterval = 7
+maxNextWaveHealthPercentage = 0.3
+minNextWaveHealthPercentage = 0.15
+beginCol = 10.0
+spawnColStart = 10.0
+spawnOverride = SubResource("Resource_56tlx")
+dynamic = Array[ExtResource("20_pwlyj")]([SubResource("Resource_28iab"), SubResource("Resource_hmtnq"), SubResource("Resource_wlamt"), SubResource("Resource_5bpua"), SubResource("Resource_5g3a7"), SubResource("Resource_onvxq"), SubResource("Resource_qbffc")])
+wave = Array[ExtResource("23_t7aoh")]([SubResource("Resource_prmxn"), SubResource("Resource_j13uj"), SubResource("Resource_equ4w"), SubResource("Resource_r4ch1"), SubResource("Resource_b2y0a"), SubResource("Resource_dnnoa"), SubResource("Resource_x2jbw")])
+isCustomSurvival = true
+customSurvival = SubResource("Resource_m4liw")
+
+[resource]
+script = ExtResource("16_4avol")
+data = ExtResource("5_ajfdp")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "Loonboon"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventEntry": [],
+"EventInit": [],
+"EventReady": [],
+"EventStart": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"],
+"GravestoneNum": 6.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 7.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}],
+"RemotePhaseTimeoutSeconds": 10.0
+},
+&"Map": {
+"MapName": "FrontlawnNightCold"
+},
+&"Mower": {},
+&"PacketBank": {
+"PacketBankName": ""
+},
+&"PacketPick": {},
+&"PreSpawn": {
+"Packet": [{
+"CharacterOverride": {
+"CanMowerMove": true
+},
+"GridPos": [2.0, 2.0],
+"Name": "PlantSnowManPea"
+}, {
+"CharacterOverride": {
+"CanMowerMove": true
+},
+"GridPos": [2.0, 4.0],
+"Name": "PlantSnowManPeaRed"
+}]
+},
+&"Progress": {},
+&"ScreenEffect": {
+"PacketBankMethod": 2.0,
+"StormOpen": false
+},
+&"SeedBank": {
+"ColdDownStart": false,
+"ColdDownUse": true,
+"LimitGridPlantNum": -1.0,
+"Method": "Preset",
+"Packet": ["PlantJalapeno", "PlantIceShroom", "PlantSnowBlover", "PlantCoffeeBlover", "PlantIceBomb", "PlantWallnutBowling"]
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 0.0,
+"MovingMethod": "Land",
+"Open": false,
+"SpawnInterval": 12.0,
+"SpawnNum": 50.0
+},
+&"Tutorial": {
+"SaveKey": "",
+"Step": [{
+"BroadCast": {
+"Text": "移动两个雪人, 抵御 5 轮僵尸的进攻 !
+击杀一只僵尸可获得 10 点阳光 !",
+"Time": 5.0
+},
+"Condition": []
+}],
+"isCustom": true
+},
+&"Wave": {
+"BeginCol": 10.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.15,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {
+"DieEvent": [{
+"EventName": "SunCreate",
+"Value": {
+"ByCamp": false,
+"DieCreate": true,
+"FromPacket": false,
+"FromPacketPercentage": 1.0,
+"MustForzen": false,
+"Num": 10.0
+}
+}]
+},
+"Survival": {
+"PointBegin": 0.0,
+"PointBigWaveScale": 1.25,
+"PointIncrementPerBigWave": 150.0,
+"PointIncrementPerRound": 500.0,
+"PointIncrementPerWave": 100.0,
+"PointMax": 5000.0,
+"Pointregin": 0.0,
+"RoundLimit": 5.0,
+"ZombiePoolSetting": {
+"ZombiePoolBase": ["ZombieNormal"],
+"ZombiePoolRoundAdd": [{
+"Round": "1",
+"Zombie": ["ZombieNormalSnowPea", "ZombieShadow", "ZombieNormalCone", "ZombieNormalWallnut"]
+}, {
+"Round": "2",
+"Zombie": ["ZombieSleeper", "ZombieShadow", "ZombieNormalCone", "ZombieNormalGatlingPea", "ZombieNormalWallnut"]
+}, {
+"Round": "3",
+"Zombie": ["ZombieNormalSnowPea", "ZombieJackbox", "ZombieJackson", "ZombieShadow", "ZombieNormalCone", "ZombieSleeper", "ZombieNormalGatlingPea", "ZombieNormalWallnut"]
+}, {
+"Round": "4",
+"Zombie": ["ZombieNormalSnowPea", "ZombieJackson", "ZombieJackbox", "ZombieSleeper", "ZombieNormalCone", "ZombieShadow", "ZombieNormalGatlingPea", "ZombieFootball", "ZombieNormalWallnut", "ZombieGargantuar"]
+}]
+}
+},
+"Wave": [{
+"Dynamic": {
+"Point": 200.0,
+"ZombiePool": ["ZombieNormal"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": []
+}, {
+"Dynamic": {
+"Point": 200.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": []
+}, {
+"Dynamic": {
+"Point": 300.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": []
+}, {
+"Dynamic": {
+"Point": 300.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"],
+"GravestoneNum": 3.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 7.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}]
+}, {
+"Dynamic": {
+"Point": 400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": []
+}, {
+"Dynamic": {
+"Point": 400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": []
+}, {
+"Dynamic": {
+"Point": 500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalSnowPea"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [{
+"EventName": "GravestoneCreateRandom",
+"Value": {
+"GravestoneNames": ["GraveStoneTarget", "GraveStoneTargetSun", "GraveStoneTargetCold"],
+"GravestoneNum": 4.0,
+"GravestonePos": {
+"w": 5.0,
+"x": 7.0,
+"y": 1.0,
+"z": 9.0
+}
+}
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"MowerUse": true,
+"StormOpen": false
+}
+map = "FrontlawnNightCold"
+backgroundMusic = "Loonboon"
+firstRewardValue = "2000"
+eventStart = Array[ExtResource("6_nbv71")]([SubResource("Resource_u4xy6")])
+preSpawnList = Array[ExtResource("12_jcm00")]([SubResource("Resource_d52f5"), SubResource("Resource_dvmn5")])
+packetColdDownStart = false
+packetBankMethod = 2
+sunManager = SubResource("Resource_glrff")
+fogManager = SubResource("Resource_w75cn")
+lookStarManager = SubResource("Resource_p3jiv")
+waveManager = SubResource("Resource_gvqat")
+isCustomTutorial = true
+customTutorial = SubResource("Resource_xv0m3")
+packetBankList = [SubResource("Resource_2bryx"), SubResource("Resource_tyq8d"), SubResource("Resource_mw6v7"), SubResource("Resource_vbwwx"), SubResource("Resource_hu0mg"), SubResource("Resource_vkq1c")]
+name = "Challenge_Level22_2"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "CHALLENGE_LEVEL_NAME_22"
+levelNumber = 2
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

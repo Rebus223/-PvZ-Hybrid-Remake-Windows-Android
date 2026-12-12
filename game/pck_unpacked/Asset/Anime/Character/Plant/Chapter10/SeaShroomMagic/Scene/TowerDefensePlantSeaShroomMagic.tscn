@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bmq0ppby0m321"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_6cqyb"]
+[ext_resource type="Script" uid="uid://cws3pciqgdmsw" path="res://Asset/Anime/Character/Plant/Chapter10/SeaShroomMagic/Scene/TowerDefensePlantSeaShroomMagic.cs" id="2_6cqyb"]
+[ext_resource type="Resource" uid="uid://beb4j1kjqw7kk" path="res://Asset/Anime/Character/Plant/Chapter10/SeaShroomMagic/Config/TowerDefensePlantSeaShroomMagic.tres" id="3_6cqyb"]
+[ext_resource type="PackedScene" uid="uid://882nab8xaani" path="res://Asset/Anime/Character/Plant/Chapter10/SeaShroomMagic/SeaShroomMagic.tscn" id="4_6cqyb"]
+[ext_resource type="Resource" uid="uid://po4rqro80wo1" path="res://Asset/Anime/Character/Plant/Chapter10/SeaShroomMagic/Scene/TowerDefensePlantSeaShroomMagicComponentSet.tres" id="5_6cqyb"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_6cqyb"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_6cqyb"]
+
+[node name="TowerDefensePlantSeaShroomMagic" unique_id=1019234509 node_paths=PackedStringArray("sprite") instance=ExtResource("1_6cqyb")]
+script = ExtResource("2_6cqyb")
+HitBoxDefinition = ExtResource("6_6cqyb")
+ComponentSet = ExtResource("5_6cqyb")
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_6cqyb")
+sprite = NodePath("SpriteGroup/TransformPoint/SeaShroomMagic")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-2, 42.5)
+
+[node name="SeaShroomMagic" parent="SpriteGroup/TransformPoint" index="0" unique_id=645437303 instance=ExtResource("4_6cqyb")]
+position = Vector2(2, -42.5)
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SeaShroomMagic" index="0" unique_id=781526031]
+position = Vector2(16.473137, 21.327007)
+scale = Vector2(0.69999695, 0.69999695)
+script = ExtResource("7_6cqyb")
+followSlotId = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/SeaShroomMagic/AdobeAnimateSlot" index="0" unique_id=545835030]
+position = Vector2(4.3850574, 8.6657715)

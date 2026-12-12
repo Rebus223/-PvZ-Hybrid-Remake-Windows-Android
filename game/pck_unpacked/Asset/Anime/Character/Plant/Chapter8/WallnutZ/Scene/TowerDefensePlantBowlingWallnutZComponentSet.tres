@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c6uvk2pw41hfq"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_bodfo"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="BowlingHurtScript"]
+[ext_resource type="Script" uid="uid://cghdgwf4bcxx7" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentDefinition.cs" id="DefinitionScript"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="EventBase"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantBowlingWaterEnvironmentComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+[ext_resource type="Resource" uid="uid://dfm5r4mn8aoo6" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentStateMachine.tres" id="StateMachine"]
+
+[sub_resource type="Resource" id="BowlingHurtEvent"]
+script = ExtResource("BowlingHurtScript")
+
+[sub_resource type="Resource" id="BowlingDefinition"]
+script = ExtResource("DefinitionScript")
+useParentHitBox = true
+hitEvent = Array[ExtResource("EventBase")]([SubResource("BowlingHurtEvent")])
+spritePath = NodePath("SpriteGroup/TransformPoint/WallnutZ")
+ComponentTypeId = "BowlingComponent"
+DefinitionId = "builtin.component.bowling.plant.wallnut_z"
+InstanceId = "character.bowling"
+WireIndex = 0
+StateMachineDefinition = ExtResource("StateMachine")
+LegacyNodeNames = Array[StringName]([&"BowlingComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_bodfo")]([SubResource("BowlingDefinition")])

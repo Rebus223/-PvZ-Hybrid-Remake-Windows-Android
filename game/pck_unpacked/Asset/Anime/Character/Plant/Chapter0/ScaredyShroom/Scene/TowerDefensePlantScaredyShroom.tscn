@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bk8gxmptw25cs"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter0/ScaredyShroom/Scene/TowerDefensePlantScaredyShroomComponentSet.tres" id="ComponentSet"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_f73m1"]
+[ext_resource type="Script" uid="uid://dtpajmi4206oe" path="res://Asset/Anime/Character/Plant/Chapter0/ScaredyShroom/Scene/TowerDefensePlantScaredyShroom.cs" id="2_tclho"]
+[ext_resource type="Resource" uid="uid://4rnkaxhue0gg" path="res://Asset/Anime/Character/Plant/Chapter0/ScaredyShroom/Config/TowerDefensePlantScaredyShroom.tres" id="3_4upuc"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_cgjls"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="4_nyd6v"]
+[ext_resource type="PackedScene" uid="uid://cyb566tfwaah" path="res://Asset/Anime/Character/Plant/Chapter0/ScaredyShroom/ScaredyShroom.tscn" id="4_vw8wf"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_yoij3"]
+
+[node name="TowerDefensePlantScaredyShroom" unique_id=1719351787 node_paths=PackedStringArray("sprite") instance=ExtResource("1_f73m1")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_tclho")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Puff"
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_4upuc")
+sprite = NodePath("SpriteGroup/TransformPoint/ScaredyShroom")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 45)
+scale = Vector2(0.604651, 0.555556)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 38)
+
+[node name="ScaredyShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=593959745 instance=ExtResource("4_vw8wf")]
+position = Vector2(6.5, -38)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/ScaredyShroom" index="0" unique_id=674254203]
+skew = 0.0604378
+script = ExtResource("5_yoij3")
+followSlotId = 5
+drawLayerId = 5
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ScaredyShroom/AdobeAnimateSlot2" index="0" unique_id=654355863]
+position = Vector2(5.93026, 7.1119)

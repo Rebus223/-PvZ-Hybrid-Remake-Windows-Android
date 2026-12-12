@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmsxn3ejrv6t8"]
+
+[ext_resource type="Material" uid="uid://dc0wt7ertepld" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tres" id="1_wpejl"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="2_wv9ny"]
+[ext_resource type="Texture2D" uid="uid://dv5x6ax2qiod0" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="3_99het"]
+[ext_resource type="Material" uid="uid://bh13xbva13dr2" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosionSide.tres" id="4_i2czm"]
+[ext_resource type="Texture2D" uid="uid://dx65auo03b1m" path="res://Prefab/Particles/Explosion/SpikeBombExplosion/ExplosionPowieSpike.png" id="5_nn7qu"]
+
+[node name="SpikeBombExplosion" type="GPUParticles2D"]
+emitting = false
+amount = 32
+texture = ExtResource("3_99het")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("1_wpejl")
+script = ExtResource("2_wv9ny")
+
+[node name="CherryBombExplosionSide" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 12
+texture = ExtResource("3_99het")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("4_i2czm")
+
+[node name="Sprite2D" type="Sprite2D" parent="CherryBombExplosionSide"]
+texture = ExtResource("5_nn7qu")

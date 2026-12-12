@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cydrslbbu6hh1"]
+
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseGravestone.tscn" id="1_rvh4m"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/GraveStone/WorkerSign/Scene/TowerDefenseWorkerSign.cs" id="2_fe074"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/GraveStone/WorkerSign/Config/TowerDefenseWorkerSign.tres" id="3_uc5b0"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/GraveStone/WorkerSign/WorkerSign.tscn" id="4_jyckb"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/Character/Effect/Shadow.png" id="5_sc5r8"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseCharacterComponentSet.tres" id="6_dwjue"]
+
+[node name="TowerDefenseWorkerSign" node_paths=PackedStringArray("sprite") instance=ExtResource("1_rvh4m")]
+script = ExtResource("2_fe074")
+ComponentSet = ExtResource("6_dwjue")
+rise = false
+config = ExtResource("3_uc5b0")
+sprite = NodePath("SpriteGroup/TransformPoint/WorkerSign")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 25)
+texture = ExtResource("5_sc5r8")
+
+[node name="WorkerSign" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_jyckb")]
+position = Vector2(0, 10)

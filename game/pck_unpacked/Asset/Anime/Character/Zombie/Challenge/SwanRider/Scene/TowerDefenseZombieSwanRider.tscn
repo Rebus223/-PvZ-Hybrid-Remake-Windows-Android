@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dykruf1ynyydf"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_64x33_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_n1pff"]
+[ext_resource type="Script" uid="uid://mfaegankgt46" path="res://Asset/Anime/Character/Zombie/Challenge/SwanRider/Scene/TowerDefenseZombieSwanRider.cs" id="2_kydro"]
+[ext_resource type="Resource" uid="uid://bo682qdbchokh" path="res://Asset/Anime/Character/Zombie/Challenge/SwanRider/Config/TowerDefenseZombieSwanRider.tres" id="3_2afjr"]
+[ext_resource type="PackedScene" uid="uid://4m0sixsbcnom" path="res://Asset/Anime/Character/Zombie/Challenge/SwanRider/ZombieSwanRider.tscn" id="4_s6xwh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/SwanRider/Scene/TowerDefenseZombieSwanRiderStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/SwanRider/Scene/TowerDefenseZombieSwanRiderComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="HeadSlotScript"]
+[node name="TowerDefenseZombieSwanRider" unique_id=2016841854 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_n1pff")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_kydro")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+walkSpeedScale = 1.5
+inSwimAnimeClip = "Jump"
+swimAnimeClip = "Swim"
+outSwimAnimeClip = "OutWater"
+attackAnimeClip = ""
+waterHeight = 25.0
+config = ExtResource("3_2afjr")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSwanRider")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSwanRider/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieSwanRider" parent="SpriteGroup/TransformPoint" index="0" unique_id=957327467 instance=ExtResource("4_s6xwh")]
+position = Vector2(-12, -33)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieSwanRider" index="0" unique_id=40988141]
+position = Vector2(-44.1338, -40)
+
+[node name="HeadSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieSwanRider"]
+script = ExtResource("HeadSlotScript")
+followSlotId = 26
+drawLayerId = -2
+offset = Vector2(25, 23)

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://crc0b5gp3fw5h"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_e21uq"]
+[ext_resource type="Script" uid="uid://c6bupx13m3uju" path="res://Asset/Anime/Character/Plant/Cover/GatlingPot/Scene/TowerDefensePlantGatlingPot.cs" id="2_to74o"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_bqpyd"]
+[ext_resource type="Resource" uid="uid://blw3qqib04u35" path="res://Asset/Anime/Character/Plant/Cover/GatlingPot/Config/TowerDefensePlantGatlingPot.tres" id="3_navy2"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="4_dbvoi"]
+[ext_resource type="PackedScene" uid="uid://dskoovkqhxy7k" path="res://Asset/Anime/Character/Plant/Cover/GatlingPot/GatlingPot.tscn" id="4_to74o"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_pgn7x"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/GatlingPot/Scene/TowerDefensePlantGatlingPotComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_03b71"]
+[ext_resource type="Texture2D" uid="uid://b5fatcmdsnbal" path="res://Asset/Texture/Character/Effect/PotShadow.png" id="PotShadowTexture"]
+
+[sub_resource type="Resource" id="Resource_f738e"]
+script = ExtResource("script_03b71")
+projectileName = &"Pea"
+catapultHeight = 400.0
+
+[node name="TowerDefensePlantGatlingPot" unique_id=1503711879 node_paths=PackedStringArray("sprite") instance=ExtResource("1_e21uq")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_to74o")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileData = SubResource("Resource_f738e")
+config = ExtResource("3_navy2")
+sprite = NodePath("SpriteGroup/TransformPoint/GatlingPot")
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 66)
+scale = Vector2(0.821918, 0.77551)
+texture = ExtResource("PotShadowTexture")
+offset = Vector2(0, -24.5)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3.5, 59)
+
+[node name="GatlingPot" parent="SpriteGroup/TransformPoint" index="0" unique_id=679921016 instance=ExtResource("4_to74o")]
+position = Vector2(-3.5, -59)
+trueFrameRate = 180.0
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/GatlingPot" index="0" unique_id=2066416411]
+script = ExtResource("5_pgn7x")
+followSlotId = 2
+useScale = false
+Layer = 2
+drawLayerId = 2
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/GatlingPot/PotSlot" index="0" unique_id=1833780492]
+position = Vector2(32, 0)
+
+[node name="MouseSlot" type="Node2D" parent="SpriteGroup/TransformPoint/GatlingPot" index="1" unique_id=814033812]
+script = ExtResource("5_pgn7x")
+followSlotId = 4
+useRotate = false
+useSkew = false
+Layer = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/GatlingPot/MouseSlot" index="0" unique_id=1478111550]
+position = Vector2(30.7571, 30.6602)

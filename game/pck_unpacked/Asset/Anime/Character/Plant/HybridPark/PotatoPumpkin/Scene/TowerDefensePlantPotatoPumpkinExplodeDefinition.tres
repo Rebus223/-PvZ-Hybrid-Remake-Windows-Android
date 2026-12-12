@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://ccpmohbbup16j"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_oyc7o"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="Resource_iv0ll"]
+[ext_resource type="PackedScene" uid="uid://b74tprgu84lfy" path="res://Prefab/Particles/Explosion/PotatoPumpkinExplosion/PotatoPumpkinExplosion.tscn" id="Resource_rv992"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="Resource_otvhz"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_29t8s"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="Resource_ugd30"]
+
+[sub_resource type="Resource" id="Resource_lgpyf"]
+script = ExtResource("Resource_iv0ll")
+type = "Mine"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="Resource_oq0od"]
+size = Vector2(200, 98)
+
+[sub_resource type="Resource" id="Resource_x3w0f"]
+script = ExtResource("Resource_29t8s")
+Geometry = SubResource("Resource_oq0od")
+
+[resource]
+script = ExtResource("Resource_otvhz")
+explodeOnce = false
+reload = true
+explodeAnimeClips = ""
+explodeAudio = "MineExplosion"
+explodeEvent = Array[ExtResource("Resource_oyc7o")]([SubResource("Resource_lgpyf")])
+explodeEffect = ExtResource("Resource_rv992")
+explodeShape = SubResource("Resource_x3w0f")
+explodeRange = Vector2(1.25, 0.5)
+scaleExplodeShapeToMapGrid = false
+checkLineRange = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.hybridpark.potatopumpkin.scene.towerdefenseplantpotatopumpkin.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_ugd30")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

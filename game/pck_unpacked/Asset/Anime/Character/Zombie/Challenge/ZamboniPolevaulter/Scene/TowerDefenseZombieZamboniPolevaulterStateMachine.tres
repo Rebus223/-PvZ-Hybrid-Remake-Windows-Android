@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://dulo022urc6rc"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs"  id="1_lsp2r"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs"  id="2_n28au"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs"  id="3_onpub"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres"  id="4_s257c"]
+
+[sub_resource type="Resource"  id="Resource_715gh"]
+script = ExtResource("2_n28au")
+StableId = "zombie.zambonipolevaulter.jump"
+DisplayName = &"Jump"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource"  id="Resource_5omhb"]
+script = ExtResource("3_onpub")
+StableId = "zombie.zambonipolevaulter.to_jump"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonipolevaulter.jump"
+EventName = &"ToJump"
+DeclarationOrder = 2
+
+[sub_resource type="Resource"  id="Resource_st5ji"]
+script = ExtResource("3_onpub")
+StableId = "character.to_sleep"
+SourceStateId = "character.root"
+TargetStateId = "character.sleep"
+EventName = &"ToSleep"
+DeclarationOrder = 3
+
+[sub_resource type="Resource"  id="Resource_tibxu"]
+script = ExtResource("3_onpub")
+StableId = "character.to_component"
+SourceStateId = "character.root"
+TargetStateId = "character.component"
+EventName = &"ToComponent"
+DeclarationOrder = 4
+
+[sub_resource type="Resource"  id="Resource_e6fhp"]
+script = ExtResource("3_onpub")
+StableId = "zombie.to_walk"
+SourceStateId = "character.root"
+TargetStateId = "zombie.walk"
+EventName = &"ToWalk"
+DeclarationOrder = 5
+
+[sub_resource type="Resource"  id="Resource_2g6u7"]
+script = ExtResource("3_onpub")
+StableId = "zombie.to_attack"
+SourceStateId = "character.root"
+TargetStateId = "zombie.attack"
+EventName = &"ToAttack"
+DeclarationOrder = 6
+
+[sub_resource type="Resource"  id="Resource_2r6fo"]
+script = ExtResource("3_onpub")
+StableId = "zombie.to_garlic"
+SourceStateId = "character.root"
+TargetStateId = "zombie.garlic"
+EventName = &"ToGarlic"
+DeclarationOrder = 7
+
+[sub_resource type="Resource"  id="Resource_xrvfk"]
+script = ExtResource("3_onpub")
+StableId = "zombie.to_die"
+SourceStateId = "character.root"
+TargetStateId = "zombie.die"
+EventName = &"ToDie"
+DeclarationOrder = 8
+
+[resource]
+script = ExtResource("1_lsp2r")
+DefinitionId = "builtin.character.zombie.zambonipolevaulter"
+BaseDefinition = ExtResource("4_s257c")
+States = Array[ExtResource("2_n28au")]([SubResource("Resource_715gh")])
+Transitions = Array[ExtResource("3_onpub")]([SubResource("Resource_5omhb"), SubResource("Resource_st5ji"), SubResource("Resource_tibxu"), SubResource("Resource_e6fhp"), SubResource("Resource_2g6u7"), SubResource("Resource_2r6fo"), SubResource("Resource_xrvfk")])

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ca0dt5yab3ihg"]
+
+[ext_resource type="Resource" uid="uid://dd7lrnycongkc" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/Scene/TowerDefenseZombieDivineMageStateMachine.tres" id="r_1gm09"]
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_4oewj"]
+[ext_resource type="Resource" uid="uid://yp4o75lxti2p" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/Config/TowerDefenseZombieDivineMage.tres" id="r_07btl"]
+[ext_resource type="Texture2D" uid="uid://rhf7qtj7ebm5" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/Effect/Zombie_DivineMage_sheild.png" id="r_9nwze"]
+[ext_resource type="Script" uid="uid://do1pp0emfw3m0" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/Scene/TowerDefenseZombieDivineMage.cs" id="r_f7paf"]
+[ext_resource type="PackedScene" uid="uid://bifsunjflqsp5" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/ZombieDivineMage.tscn" id="r_l3rcc"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/Scene/TowerDefenseZombieDivineMageComponentSet.tres" id="r_set01"]
+[ext_resource type="Resource" uid="uid://dvnenx56qciom" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/DamagePoint/Config/ZombieDivineMageDamagePointHead.tres" id="r_vt4b7"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="r_water"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="r_yg7n1"]
+[ext_resource type="Resource" uid="uid://dlq1l0a45gqhe" path="res://Asset/Anime/Character/Zombie/Chapter10/DivineMage/DamagePoint/Config/ZombieDivineMageDamagePointArm.tres" id="r_z6y8u"]
+
+[node name="TowerDefenseZombieDivineMage" unique_id=805665575 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("r_4oewj")]
+script = ExtResource("r_f7paf")
+shieldTexture = ExtResource("r_9nwze")
+walkSpeedScale = 1.5
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieDivineMage/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+HitBoxDefinition = ExtResource("r_yg7n1")
+MainStateMachineDefinition = ExtResource("r_1gm09")
+ComponentSet = ExtResource("r_set01")
+config = ExtResource("r_07btl")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDivineMage")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDivineMage/HeadSlot")
+damagePart = {
+"Arm": ExtResource("r_z6y8u"),
+"Head": ExtResource("r_vt4b7")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDivineMage/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDivineMage/HeadSlot")
+}
+currentArmor = Array[String](["DivineMageBall"])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDivineMage" parent="SpriteGroup/TransformPoint" index="0" unique_id=1062192393 instance=ExtResource("r_l3rcc")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDivineMage" index="0" unique_id=1090349165]
+position = Vector2(-18.950203, -53.60028)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDivineMage" index="1" unique_id=349070896]
+position = Vector2(3.5645514, -5.9281383)
+rotation = -0.052705355
+scale = Vector2(0.7997638, 0.7997638)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieDivineMage" index="3" unique_id=1956536430]
+position = Vector2(-13.126616, -43.42674)
+rotation = -0.07484621
+offset = Vector2(-3, 35)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1600000001 instance=ExtResource("r_water")]
+visible = false
+position = Vector2(-5, -55)
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieDivineMage"]

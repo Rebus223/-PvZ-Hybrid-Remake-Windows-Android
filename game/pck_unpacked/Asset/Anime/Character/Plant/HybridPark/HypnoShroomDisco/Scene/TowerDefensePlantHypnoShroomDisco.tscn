@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dcub6jaro1788"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_mqxa0"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_o5asv"]
+[ext_resource type="Script" uid="uid://dyjqdd3i2prc2" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoShroomDisco/Scene/TowerDefensePlantHypnoShroomDisco.cs" id="3_cdhwu"]
+[ext_resource type="Resource" uid="uid://u2o83qtasfro" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoShroomDisco/Config/TowerDefensePlantHypnoShroomDisco.tres" id="4_jmv5i"]
+[ext_resource type="PackedScene" uid="uid://bdftekvl51pig" path="res://Asset/Anime/Character/Plant/HybridPark/HypnoShroomDisco/HypnoShroomDisco.tscn" id="5_v6n45"]
+[ext_resource type="Script" uid="uid://t2vws1g0y0g2" path="res://Script/Component/TowerDefense/Character/DancingComponent/DancingComponentDefinition.cs" id="6_mtwo8"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="7_luddi"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="8_i6yua"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="9_k5027"]
+[ext_resource type="Texture2D" uid="uid://deadkw1wbm3aw" path="res://Asset/Texture/Character/Effect/Spotlight.png" id="10_spotlight"]
+[ext_resource type="Texture2D" uid="uid://dw20amg6idui7" path="res://Asset/Texture/Character/Effect/Spotlight2.png" id="11_spotlight_floor"]
+
+[sub_resource type="Resource" id="Resource_evdj0"]
+script = ExtResource("6_mtwo8")
+ComponentTypeId = "DancingComponent"
+DefinitionId = "builtin.component.dancing.hypno_backup"
+InstanceId = "character.dancing"
+WireIndex = 0
+summonMode = 1
+dancerPacketName = "PlantHypnoShroomBackup"
+dancerRiseDuration = 0.6
+horizontalGridDistance = 1.0
+spotlightPath = NodePath("FrontEffectNode/Spotlight")
+spotlight2Path = NodePath("BackEffectNode/Spotlight2")
+
+[sub_resource type="Resource" id="Resource_pymfq"]
+script = ExtResource("6_mtwo8")
+ComponentTypeId = "DancingComponent"
+DefinitionId = "builtin.component.dancing.hypno_copy"
+InstanceId = "character.dancing.hypno_copy"
+summonMode = 2
+dancerRiseDuration = 0.6
+horizontalGridDistance = 1.0
+
+[sub_resource type="Resource" id="Resource_hybrb"]
+script = ExtResource("7_luddi")
+ParentSet = ExtResource("8_i6yua")
+Components = Array[ExtResource("9_k5027")]([SubResource("Resource_evdj0")])
+
+[node name="TowerDefensePlantHypnoShroomDisco" unique_id=680376732 node_paths=PackedStringArray("sprite") instance=ExtResource("2_o5asv")]
+script = ExtResource("3_cdhwu")
+ComponentSet = SubResource("Resource_hybrb")
+copySummonDefinition = SubResource("Resource_pymfq")
+HitBoxDefinition = ExtResource("1_mqxa0")
+sleepAnimeClip = "Sleep"
+config = ExtResource("4_jmv5i")
+sprite = NodePath("SpriteGroup/TransformPoint/HypnoShroomDisco")
+
+[node name="Spotlight2" type="Sprite2D" parent="BackEffectNode" parent_id_path=PackedInt32Array(1929493585) index="0"]
+visible = false
+position = Vector2(-5, 33)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("11_spotlight_floor")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 38)
+
+[node name="HypnoShroomDisco" parent="SpriteGroup/TransformPoint" index="0" unique_id=1595046620 instance=ExtResource("5_v6n45")]
+position = Vector2(0, -38)
+trueFrameRate = 180.0
+Animation/Clip = "Idle"
+
+[node name="Spotlight" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0"]
+visible = false
+position = Vector2(2, -200)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("10_spotlight")
+
+[node name="ShadowSprite" parent="." index="3" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)

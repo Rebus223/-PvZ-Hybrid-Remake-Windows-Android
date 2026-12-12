@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bm70jiwpho6x1"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_j2bca"]
+[ext_resource type="Script" uid="uid://cwprqi86mnpq3" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/Scene/TowerDefenseZombieJackGene.cs" id="2_nl8j3"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="3_kb707"]
+[ext_resource type="Resource" uid="uid://df0nedfn4ayb0" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/Scene/TowerDefenseZombieJackGeneStateMachine.tres" id="4_6nbln"]
+[ext_resource type="Resource" uid="uid://dkdplexydpa2y" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/Config/TowerDefenseZombieJackGene.tres" id="7_eu56d"]
+[ext_resource type="Resource" uid="uid://d03jlndjifn10" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/DamagePoint/Config/ZombieJackGeneDamagePointArm.tres" id="8_e31ej"]
+[ext_resource type="Resource" uid="uid://b3saplq2yxk8i" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/DamagePoint/Config/ZombieJackGeneDamagePointHead.tres" id="12_fe0h8"]
+[ext_resource type="PackedScene" uid="uid://b6tpfhxtn2mmw" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/ZombieJackGene.tscn" id="16_yessw"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="17_y7i7i"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="22_base"]
+[ext_resource type="Script" uid="uid://cg5hp7wq9tk2v" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventGeneExplode.cs" id="23_gene"]
+[ext_resource type="Resource" uid="uid://7d0t50ijdgpl" path="res://Asset/Anime/Character/Zombie/Chapter9/JackGene/Armor/Config/ZombieJackGeneArmorJackGenebox.tres" id="24_armor"]
+
+[sub_resource type="Resource" id="Resource_gene"]
+script = ExtResource("23_gene")
+metadata/_custom_type_script = "uid://cg5hp7wq9tk2v"
+plantTransformName = "PlantPeaShooterSingle"
+zombieTransformName = "ZombieNormal"
+
+[node name="TowerDefenseZombieJackGene" unique_id=707227448 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_j2bca")]
+script = ExtResource("2_nl8j3")
+eventList = Array[ExtResource("22_base")]([SubResource("Resource_gene")])
+walkSpeedScale = 1.5
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieJackGene/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 30.0
+HitBoxDefinition = ExtResource("3_kb707")
+MainStateMachineDefinition = ExtResource("4_6nbln")
+config = ExtResource("7_eu56d")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieJackGene")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieJackGene/HeadSlot")
+damagePart = {
+"Arm": ExtResource("8_e31ej"),
+"Head": ExtResource("12_fe0h8"),
+"JackGenebox": ExtResource("24_armor")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieJackGene/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieJackGene/HeadSlot"),
+"JackGenebox": NodePath("SpriteGroup/TransformPoint/ZombieJackGene/JackboxSlot")
+}
+currentArmor = Array[String](["JackGenebox"])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombieJackGene" parent="SpriteGroup/TransformPoint" index="0" unique_id=2074973536 instance=ExtResource("16_yessw")]
+position = Vector2(-15, -50)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieJackGene" index="0" unique_id=689780723]
+position = Vector2(-14.638727, -50.374306)
+rotation = -0.033056933
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieJackGene" index="1" unique_id=594168424]
+drawLayerId = -2
+position = Vector2(-21.966295, -52.13293)
+rotation = -0.070713185
+scale = Vector2(0.79969925, 0.79969925)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieJackGene" index="2" unique_id=745828890]
+position = Vector2(5.424223, -6.054206)
+rotation = -0.1940621
+scale = Vector2(0.7467872, 0.7467872)
+
+[node name="JackboxSlot" parent="SpriteGroup/TransformPoint/ZombieJackGene" index="3" unique_id=731500717]
+position = Vector2(-9.18466, -14.532743)
+rotation = -0.16574967
+scale = Vector2(0.670184, 0.670184)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=783003573 instance=ExtResource("17_y7i7i")]
+visible = false
+position = Vector2(-12, -66)
+offset = Vector2(-28, 18)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieJackGene"]

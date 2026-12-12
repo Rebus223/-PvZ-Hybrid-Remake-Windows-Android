@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c8o1altqqqoj3"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_64x33_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_auerj"]
+[ext_resource type="Script" uid="uid://fq53s8w1f6cl" path="res://Asset/Anime/Character/Plant/Chapter4/PumpkinSun/Scene/TowerDefensePlantPumpkinSun.cs" id="2_mubhm"]
+[ext_resource type="Resource" uid="uid://df8fea3ftnfs0" path="res://Asset/Anime/Character/Plant/Chapter4/PumpkinSun/Config/TowerDefensePlantPumpkinSun.tres" id="7_vkrat"]
+[ext_resource type="PackedScene" uid="uid://g4dwhhbd3yr0" path="res://Asset/Anime/Character/Plant/Chapter4/PumpkinSun/PumpkinSun.tscn" id="8_kjflj"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="10_t8wjw"]
+[ext_resource type="PackedScene" uid="uid://br7muxuvxx77s" path="res://Asset/Anime/Splat/Spike/SpikeSplats.tscn" id="12_16auw"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_cplve"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="12_woewp"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="13_pshrt"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter4/PumpkinSun/Scene/TowerDefensePlantPumpkinSunComponentSet.tres" id="ComponentSet"]
+
+[sub_resource type="Resource" id="Resource_psh1"]
+script = ExtResource("13_pshrt")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="Resource_psh2"]
+script = ExtResource("13_pshrt")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.pumpkin_sun"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+eventList = Array[ExtResource("12_woewp")]([SubResource("Resource_psh1"), SubResource("Resource_psh2")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("12_16auw")
+
+[sub_resource type="Resource" id="PeriodicComponentSet"]
+script = ExtResource("PeriodicComponentSetScript")
+ParentSet = ExtResource("ComponentSet")
+Components = Array[Resource]([SubResource("PeriodicDefinition")])
+
+[node name="TowerDefensePlantPumpkinSun" unique_id=1924796222 node_paths=PackedStringArray("sprite") instance=ExtResource("1_auerj")]
+ComponentSet = SubResource("PeriodicComponentSet")
+showHealthOffset = Vector2(0, 16)
+z_index = -10
+script = ExtResource("2_mubhm")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 50
+fireInterval = 1.5
+fireNum = 2
+config = ExtResource("7_vkrat")
+sprite = NodePath("SpriteGroup/TransformPoint/PumpkinSun")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2.5, 49)
+
+[node name="PumpkinSun" parent="SpriteGroup/TransformPoint" index="0" unique_id=1917458751 instance=ExtResource("8_kjflj")]
+position = Vector2(-3.5, -47)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, false, false, false, false, false, false, true, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Node2D" parent="SpriteGroup/TransformPoint/PumpkinSun" index="0" unique_id=942061831]
+z_index = -2
+
+[node name="Back" parent="SpriteGroup/TransformPoint/PumpkinSun/Node2D" index="0" unique_id=601062090]
+clip = "Idle"
+layerVisible = Array[bool]([true, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PumpkinSun" index="1" unique_id=1586061451]
+script = ExtResource("10_t8wjw")
+followSlotId = 5
+drawLayerId = 5
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PumpkinSun/AdobeAnimateSlot" index="0" unique_id=574318839]
+position = Vector2(14.400771, 20.320202)
+
+[editable path="SpriteGroup/TransformPoint/PumpkinSun"]

@@ -1,0 +1,50 @@
+[gd_scene format=4 uid="uid://d4fhj4dbwdu5j"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_4i3sy"]
+[ext_resource type="Script" uid="uid://b1swhbm37kloc" path="res://Asset/Anime/Character/Item/Ladder/Scene/TowerDefenseItemLadder.cs" id="2_40u0b"]
+[ext_resource type="Resource" uid="uid://cvp7icdrs0cf6" path="res://Asset/Anime/Character/Item/Ladder/Config/TowerDefenseItemLadder.tres" id="3_3pgrm"]
+[ext_resource type="PackedScene" uid="uid://b3j878ksst3c3" path="res://Asset/Anime/Character/Item/Ladder/Ladder.tscn" id="4_3pgrm"]
+[ext_resource type="Resource" uid="uid://kck8h8xr4un3" path="res://Asset/Anime/Character/Item/Ladder/Armor/Config/ItemLadderArmorLadder.tres" id="4_e1lrs"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_e1lrs"]
+
+[node name="TowerDefenseItemLadder" unique_id=1544481930 node_paths=PackedStringArray("sprite") instance=ExtResource("1_4i3sy")]
+z_index = -9
+script = ExtResource("2_40u0b")
+canCheckTarget = true
+invisible = false
+config = ExtResource("3_3pgrm")
+sprite = NodePath("SpriteGroup/TransformPoint/Ladder")
+camp = 2
+damagePartClip = "0"
+damagePart = {
+"Ladder": ExtResource("4_e1lrs")
+}
+damagePartSlot = {
+"Ladder": NodePath("SpriteGroup/TransformPoint/Ladder/AdobeAnimateSlot")
+}
+currentArmor = Array[String](["Ladder"])
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(12, 36)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="Ladder" parent="SpriteGroup/TransformPoint" index="0" unique_id=942846965 instance=ExtResource("4_3pgrm")]
+position = Vector2(0, -37)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String]([""])
+mediaReplaceUse = Array[bool]([false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Ladder" index="0" unique_id=899534814]
+script = ExtResource("6_e1lrs")
+followSlotId = 1
+drawLayerId = 1
+offset = Vector2(50, 65)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[editable path="SpriteGroup/TransformPoint/Ladder"]

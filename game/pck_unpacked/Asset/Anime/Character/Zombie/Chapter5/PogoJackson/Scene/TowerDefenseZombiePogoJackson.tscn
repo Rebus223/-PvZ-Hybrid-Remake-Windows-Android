@@ -1,0 +1,106 @@
+[gd_scene format=4 uid="uid://cu5bi7rcmgb22"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_e6spd"]
+[ext_resource type="Script" uid="uid://bapvqixq8x7w7" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/Scene/TowerDefenseZombiePogoJackson.cs" id="2_kuehw"]
+[ext_resource type="Resource" uid="uid://b0kjm8iptig86" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/Config/TowerDefenseZombiePogoJackson.tres" id="3_3oiyt"]
+[ext_resource type="Resource" uid="uid://cxl2pti0kpuhm" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/DamagePoint/Config/ZombiePogoJacksonDamagePointArm.tres" id="4_dudvj"]
+[ext_resource type="Resource" uid="uid://b40s537hrjo2k" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/Armor/Config/ZombiePogoJacksonArmorPogo.tres" id="6_b8hl7"]
+[ext_resource type="Resource" uid="uid://b1rgkwletrxg5" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/DamagePoint/Config/ZombiePogoJacksonDamagePointHead.tres" id="8_g6iw3"]
+[ext_resource type="Texture2D" uid="uid://dw20amg6idui7" path="res://Asset/Texture/Character/Effect/Spotlight2.png" id="11_h4ff5"]
+[ext_resource type="PackedScene" uid="uid://14entud0oglo" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/ZombiePogoJackson.tscn" id="12_awkwc"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="14_jai04"]
+[ext_resource type="Texture2D" uid="uid://deadkw1wbm3aw" path="res://Asset/Texture/Character/Effect/Spotlight.png" id="15_dgonk"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/Scene/TowerDefenseZombiePogoJacksonStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/PogoJackson/Scene/TowerDefenseZombiePogoJacksonComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombiePogoJackson" unique_id=1393774867 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_e6spd")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_kuehw")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+dancerPacketName = ""
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson/ZombieDuckytube")
+waterLineSprite = NodePath("ZombieWaterLine")
+garlicReplace = "Zombie_jackson_head.png"
+waterHeight = 25.0
+idleAnimeClip = "Pogo"
+sleepAnimeClip = "Walk"
+config = ExtResource("3_3oiyt")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_dudvj"),
+"Head": ExtResource("8_g6iw3"),
+"Pogo": ExtResource("6_b8hl7")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson/HeadSlot"),
+"Pogo": NodePath("SpriteGroup/TransformPoint/ZombiePogoJackson/PogoSlot")
+}
+currentArmor = Array[String](["Pogo"])
+gravity = 490.0
+
+[node name="Spotlight2" type="Sprite2D" parent="BackEffectNode" parent_id_path=PackedInt32Array(1929493585) index="0" unique_id=1080226591]
+unique_name_in_owner = true
+visible = false
+position = Vector2(14, 33)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("11_h4ff5")
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombiePogoJackson" parent="SpriteGroup/TransformPoint" index="0" unique_id=140421934 instance=ExtResource("12_awkwc")]
+position = Vector2(-12, -33)
+clip = "Pogo"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombiePogoJackson" index="0" unique_id=78815427]
+position = Vector2(-6.5535774, -42.15215)
+rotation = -0.043265708
+clip = "Idle"
+layerVisible = Array[bool]([false, true, false])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])
+followParentSpriteLayerId = 16
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePogoJackson" index="1" unique_id=1049989550]
+drawLayerId = -2
+position = Vector2(4.1951084, 51.03974)
+rotation = 0.15287234
+scale = Vector2(0.7991885, 0.7991885)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePogoJackson" index="2" unique_id=1886707833]
+position = Vector2(-21.050522, -48.301178)
+rotation = -0.3315011
+scale = Vector2(0.7986946, 0.7986946)
+
+[node name="PogoSlot" parent="SpriteGroup/TransformPoint/ZombiePogoJackson" index="3" unique_id=1332235768]
+position = Vector2(-13.271696, 16.677563)
+scale = Vector2(0.79984367, 0.79970086)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePogoJackson" index="4" unique_id=206156427]
+position = Vector2(-70.66333, -38.73)
+
+[node name="ZombieWaterLine" parent="." index="3" unique_id=1504891509 instance=ExtResource("14_jai04")]
+visible = false
+position = Vector2(6, 16)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false])
+
+[node name="Spotlight" type="Sprite2D" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=975164967]
+unique_name_in_owner = true
+visible = false
+position = Vector2(17, -200)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("15_dgonk")
+
+[editable path="SpriteGroup/TransformPoint/ZombiePogoJackson"]

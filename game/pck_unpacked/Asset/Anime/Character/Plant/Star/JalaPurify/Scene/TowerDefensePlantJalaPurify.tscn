@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b0g3jnsrr735v"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_nfhnj"]
+[ext_resource type="Script" uid="uid://bvvgfyryond4i" path="res://Asset/Anime/Character/Plant/Star/JalaPurify/Scene/TowerDefensePlantJalaPurify.cs" id="2_0o5q0"]
+[ext_resource type="Resource" uid="uid://cvx5gfaoi0ar5" path="res://Asset/Anime/Character/Plant/Star/JalaPurify/Config/TowerDefensePlantJalaPurify.tres" id="3_4ch0p"]
+[ext_resource type="PackedScene" uid="uid://covdwuymvlb3i" path="res://Asset/Anime/Character/Plant/Star/JalaPurify/JalaPurify.tscn" id="4_pjx1y"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/JalaPurify/Scene/TowerDefensePlantJalaPurifyComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_cehla"]
+[ext_resource type="Script" uid="uid://gipegvuhbsl3" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventPurify.cs" id="8_wy5gg"]
+
+[sub_resource type="Resource" id="Resource_o2pov"]
+script = ExtResource("8_wy5gg")
+metadata/_custom_type_script = "uid://gipegvuhbsl3"
+
+[node name="TowerDefensePlantJalaPurify" unique_id=850170915 node_paths=PackedStringArray("sprite") instance=ExtResource("1_nfhnj")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_0o5q0")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_4ch0p")
+sprite = NodePath("SpriteGroup/TransformPoint/JalaPurify")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-11, 39)
+
+[node name="JalaPurify" parent="SpriteGroup/TransformPoint" index="0" unique_id=984086370 instance=ExtResource("4_pjx1y")]
+position = Vector2(11, -39)
+offset = Vector2(-39.990627, -39.95434)

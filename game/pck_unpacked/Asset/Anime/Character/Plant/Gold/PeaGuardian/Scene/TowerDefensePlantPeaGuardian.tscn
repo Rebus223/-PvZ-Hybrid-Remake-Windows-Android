@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ckk2auf0l3r60"]
+
+[ext_resource type="Script" uid="uid://b34ofukhpqjsl" path="res://Asset/Anime/Character/Plant/Gold/PeaGuardian/Scene/TowerDefensePlantPeaGuardian.cs" id="Resource_d5i4m"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="Resource_iwqwa"]
+[ext_resource type="Resource" uid="uid://dxci2c7omg6lr" path="res://Asset/Anime/Character/Plant/Gold/PeaGuardian/Config/TowerDefensePlantPeaGuardian.tres" id="Resource_gd0y8"]
+[ext_resource type="PackedScene" uid="uid://cse7gf3vn3bnd" path="res://Asset/Anime/Character/Plant/Gold/PeaGuardian/PeaGuardian.tscn" id="Resource_tagq8"]
+[ext_resource type="Resource" uid="uid://bx4vj1rkwxb" path="res://Asset/Anime/Character/Plant/Gold/PeaGuardian/Scene/TowerDefensePlantPeaGuardianComponentSet.tres" id="Resource_rd5nc"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="Resource_11san"]
+[ext_resource type="Resource" uid="uid://b32rdvyvxn4ru" path="res://Asset/Anime/Character/Plant/Gold/PeaGuardian/Scene/TowerDefensePlantPeaGuardianStateMachine.tres" id="Resource_d1jb7"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Resource_88z8i"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="Resource_u0n3i"]
+
+[sub_resource type="Resource" id="Resource_l9uou"]
+script = ExtResource("Resource_88z8i")
+projectileName = &"ShadowPea"
+baseDamage = 40.0
+scale = Vector2(1, 1)
+collisionFlags = 1
+fireMethodFlags = 1
+
+[sub_resource type="Resource" id="Resource_tl4xu"]
+script = ExtResource("Resource_88z8i")
+projectileName = &"ShadowPea"
+baseDamage = 20.0
+scale = Vector2(0.5, 0.5)
+collisionFlags = 2
+fireMethodFlags = 1
+
+[sub_resource type="Resource" id="Resource_w2zol"]
+script = ExtResource("Resource_88z8i")
+projectileName = &"ShadowPea"
+baseDamage = 80.0
+scale = Vector2(2, 2)
+collisionFlags = 1
+fireMethodFlags = 1
+
+[node name="TowerDefensePlantPeaGuardian" node_paths=PackedStringArray("sprite") instance=ExtResource("Resource_iwqwa")]
+script = ExtResource("Resource_d5i4m")
+MainStateMachineDefinition = ExtResource("Resource_d1jb7")
+deathSpriteScene = ExtResource("Resource_tagq8")
+shadowPea = SubResource("Resource_l9uou")
+miniShadowPea = SubResource("Resource_tl4xu")
+giantShadowPea = SubResource("Resource_w2zol")
+ComponentSet = ExtResource("Resource_rd5nc")
+config = ExtResource("Resource_gd0y8")
+HitBoxDefinition = ExtResource("Resource_11san")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaGuardian")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(2, 44.5)
+
+[node name="PeaGuardian" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_tagq8")]
+position = Vector2(-2, -44.5)
+
+[node name="MuzzleSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaGuardian"]
+script = ExtResource("Resource_u0n3i")
+followSlotId = 6
+useScale = false
+offset = Vector2(33, 25)
+
+[node name="AirMuzzleSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaGuardian"]
+script = ExtResource("Resource_u0n3i")
+followSlotId = 12
+drawLayerId = 12
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaGuardian/MuzzleSlot"]
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaGuardian/AirMuzzleSlot"]
+position = Vector2(9, 13)
+
+[editable path="SpriteGroup/TransformPoint/PeaGuardian"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ctx5ymhlfijpx"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/WallnutHole/Scene/TowerDefensePlantBowlingWallnutHoleComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_ucits"]
+[ext_resource type="Script" uid="uid://b0svqoe8du8c7" path="res://Asset/Anime/Character/Plant/Chapter7/WallnutHole/Scene/TowerDefensePlantBowlingWallnutHole.cs" id="2_umosw"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_fl05h"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="4_us6j6"]
+[ext_resource type="Resource" uid="uid://cujyustv2tqtb" path="res://Asset/Anime/Character/Plant/Chapter7/WallnutHole/Config/TowerDefensePlantWallnutHoleBowling.tres" id="5_aa36g"]
+[ext_resource type="PackedScene" uid="uid://bxtf5yi0yrtwc" path="res://Asset/Anime/Character/Plant/Chapter7/WallnutHole/WallnutHole.tscn" id="6_16vkt"]
+[ext_resource type="Script" uid="uid://bnjk36vrtiyu5" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventDestroy.cs" id="7_fn1p4"]
+
+[sub_resource type="Resource" id="Resource_fn1p4"]
+script = ExtResource("4_us6j6")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[sub_resource type="Resource" id="Resource_1m1m1"]
+script = ExtResource("7_fn1p4")
+metadata/_custom_type_script = "uid://bnjk36vrtiyu5"
+
+[node name="TowerDefensePlantBowlingWallnutHole" unique_id=1963444191 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ucits")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_umosw")
+config = ExtResource("5_aa36g")
+sprite = NodePath("SpriteGroup/TransformPoint/WallnutHole")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(3, 35.5)
+
+[node name="WallnutHole" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1704347098 instance=ExtResource("6_16vkt")]
+position = Vector2(-3, -35.5)
+clip = "Roll"

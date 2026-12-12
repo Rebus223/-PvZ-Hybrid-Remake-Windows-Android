@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://nqqixraqpcg0"]
+
+[ext_resource type="PackedScene" uid="uid://cqp8sea4puuqa" path="res://Prefab/Particles/Splats/PeaColaSkill/PeaColaSkill.tscn" id="1_cctg6"]
+[ext_resource type="Script" uid="uid://c8yfcd32ep7x3" path="res://Asset/Anime/Character/Plant/Other/PeaCola/Scene/TowerDefensePlantPeaCola.cs" id="1_p0hf0"]
+[ext_resource type="Resource" uid="uid://sijmimtd85qh" path="res://Asset/Anime/Character/Plant/Other/PeaCola/Config/TowerDefensePlantPeaCola.tres" id="2_pulhw"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="3_kfzqo"]
+[ext_resource type="PackedScene" uid="uid://c4mhhmo7t8v0g" path="res://Asset/Anime/Character/Plant/Other/PeaCola/PeaCola.tscn" id="4_wgk7s"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="5_sl19j"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_slot"]
+
+[ext_resource type="Resource" uid="uid://psm54m8g3uar" path="res://Asset/Anime/Character/Plant/Other/PeaCola/Config/PeaColaHaste.tres" id="7_phast"]
+
+[node name="TowerDefensePlantPeaCola" unique_id=1665263385 node_paths=PackedStringArray("sprite") instance=ExtResource("3_kfzqo")]
+script = ExtResource("1_p0hf0")
+fountainScene = ExtResource("1_cctg6")
+fountainHaste = ExtResource("7_phast")
+HitBoxDefinition = ExtResource("5_sl19j")
+config = ExtResource("2_pulhw")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaCola")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-2, 38)
+
+[node name="PeaCola" parent="SpriteGroup/TransformPoint" index="0" unique_id=1496730300 instance=ExtResource("4_wgk7s")]
+position = Vector2(8, -39)
+trueFrameRate = 180.0
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="MuzzleSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaCola" index="0" unique_id=637446116]
+script = ExtResource("6_slot")
+followSlotId = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="PeaMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaCola/MuzzleSlot" index="0" unique_id=2065969216]
+position = Vector2(28.9, 15)
+
+[node name="FountainMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaCola/MuzzleSlot" index="1" unique_id=1430735577]
+position = Vector2(20, 24.75)
+
+[node name="StrawSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaCola" index="1"]
+script = ExtResource("6_slot")
+followSlotId = 16
+drawLayerId = 16
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="BubbleMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaCola/StrawSlot" unique_id=986904703]
+position = Vector2(58.55, 27)

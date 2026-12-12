@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dvsetvffcihqf"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n1p5_n2.tres" id="r_czzaj"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_vpzgk"]
+[ext_resource type="Script" uid="uid://mw5i0ck6mnpm" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/Scene/TowerDefenseZombieSiren.cs" id="r_eciwb"]
+[ext_resource type="Resource" uid="uid://bl3pe1pncas6q" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/Config/TowerDefenseZombieSiren.tres" id="r_e8j1h"]
+[ext_resource type="Resource" uid="uid://byb7y1suaxxdd" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/DamagePoint/Config/ZombieSirenDamagePointArm.tres" id="r_ybpc0"]
+[ext_resource type="Resource" uid="uid://c47qs7ocyq752" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/DamagePoint/Config/ZombieSirenDamagePointHead.tres" id="r_59suw"]
+[ext_resource type="PackedScene" uid="uid://dog0uax606y80" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/ZombieSiren.tscn" id="r_wsuil"]
+[ext_resource type="Resource" uid="uid://fuk1f5e8bbux" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/Scene/TowerDefenseZombieSirenStateMachine.tres" id="r_lkp7p"]
+
+[ext_resource type="Resource" uid="uid://bux70yde2aine" path="res://Asset/Anime/Character/Zombie/Chapter10/Siren/Scene/TowerDefenseZombieSirenComponentSet.tres" id="r_il7fk"]
+[ext_resource type="Script" path="res://Extends/AdobeAnimateSprite/AdobeAnimateSpriteBase.cs" id="WaterLineScript"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter3/SeaDemon/ZombieSeaDemon.tres" id="SeaDemonWaterAnimation"]
+
+[node name="TowerDefenseZombieSiren" node_paths=PackedStringArray("waterLineSprite", "sprite", "headSlot") instance=ExtResource("r_vpzgk")]
+ComponentSet = ExtResource("r_il7fk")
+script = ExtResource("r_eciwb")
+HitBoxDefinition = ExtResource("r_czzaj")
+MainStateMachineDefinition = ExtResource("r_lkp7p")
+walkSpeedScale = 1.0
+useAttackDps = false
+inSwimAnimeClip = "IntoPool"
+swimAnimeClip = "Swim"
+outSwimAnimeClip = "Outpool"
+attackAnimeClip = "Attack"
+attackWaterAnimeClip = "WaterAttack"
+dieWaterAnimeClip = "WaterDeath"
+waterHeight = 25.0
+config = ExtResource("r_e8j1h")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSiren")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSiren/HeadSlot")
+damagePart = {
+"Arm": ExtResource("r_ybpc0"),
+"Head": ExtResource("r_59suw")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieSiren/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieSiren/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieSiren" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("r_wsuil")]
+position = Vector2(0, -33)
+
+[node name="ZombieWaterLine" type="Node2D" parent="SpriteGroup/TransformPoint" index="1"]
+visible = false
+position = Vector2(0, -33)
+script = ExtResource("WaterLineScript")
+flashAnimeData = ExtResource("SeaDemonWaterAnimation")
+offset = Vector2(-50, -80)
+clip = "Swim"
+layerVisible = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false])

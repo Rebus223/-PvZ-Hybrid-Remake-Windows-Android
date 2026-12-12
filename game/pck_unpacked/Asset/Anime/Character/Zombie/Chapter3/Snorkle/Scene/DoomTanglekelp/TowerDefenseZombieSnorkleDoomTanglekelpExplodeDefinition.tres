@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://cc1v6t2p5i3yi"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="14_ct2a2"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="15_55ug3"]
+[ext_resource type="PackedScene" uid="uid://0hfxonqijrv0" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosion.tscn" id="16_6g6fk"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_rtuxn"]
+script = ExtResource("15_55ug3")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(400, 490)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+explodeAnimeTimeScale = 1.5
+explodeAudio = "ExplodeDoomShroom"
+explodeEvent = Array[ExtResource("14_ct2a2")]([SubResource("Resource_rtuxn")])
+explodeEffect = ExtResource("16_6g6fk")
+explodeShape = SubResource("ExplodePreviewShape")
+explodeRange = Vector2(3.5, 3.5)
+screenColorBlinkUse = true
+craterCreateUse = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.zombie.chapter3.snorkle.scene.doomtanglekelp.towerdefensezombiesnorkledoomtanglekelp.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

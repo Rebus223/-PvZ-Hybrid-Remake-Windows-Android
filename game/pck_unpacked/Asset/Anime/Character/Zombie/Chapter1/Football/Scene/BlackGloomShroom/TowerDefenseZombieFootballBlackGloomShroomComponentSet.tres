@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://d1l555ggof3fs"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_ivocc"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_sa6yu"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AttackCollisionShapeScript"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+useParentHitBox = true
+attackInterval = 2.0
+checkLine = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter1.football.scene.blackgloomshroom.towerdefensezombiefootballblackgloomshroom.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[sub_resource type="RectangleShape2D" id="AttackCollisionGeometry_0"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="AttackCollisionShape_0"]
+script = ExtResource("AttackCollisionShapeScript")
+Geometry = SubResource("AttackCollisionGeometry_0")
+LocalTransform = Transform2D(1, 0, 0, 1, -0.5, -2.5)
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("AttackCollisionShapeScript")]([SubResource("AttackCollisionShape_0")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/Head")
+attackIntervalBase = 2.0
+attackInterval = 2.0
+spliceIdleAnimeClips = "Idle"
+checkAll = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter1.football.scene.blackgloomshroom.towerdefensezombiefootballblackgloomshroom.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_ivocc")]([SubResource("Attack0_Definition"), SubResource("Attack1_Definition")])

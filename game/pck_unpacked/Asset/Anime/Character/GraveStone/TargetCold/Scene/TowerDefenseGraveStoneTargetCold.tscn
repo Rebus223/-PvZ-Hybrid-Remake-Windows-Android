@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c0ar07i7dju5p"]
+
+[ext_resource type="PackedScene" uid="uid://jm05awl7yeg" path="res://Prefab/TowerDefense/Character/TowerDefenseGravestone.tscn" id="1_wc7gb"]
+[ext_resource type="Script" uid="uid://cbgdy0jf1tnsn" path="res://Asset/Anime/Character/GraveStone/TargetCold/Scene/TowerDefenseGraveStoneTargetCold.cs" id="2_41um5"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_c0e7b"]
+[ext_resource type="Script" uid="uid://bpobxkjerypff" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventForzen.cs" id="4_41um5"]
+[ext_resource type="Resource" uid="uid://dxgmcxo8r3vkg" path="res://Asset/Anime/Character/GraveStone/TargetCold/Config/TowerDefenseGraveStoneTargetCold.tres" id="5_7laa4"]
+[ext_resource type="PackedScene" uid="uid://dstkpvrkoq7yl" path="res://Asset/Anime/Character/GraveStone/TargetCold/GraveStoneTargetCold.tscn" id="6_tlhjf"]
+[sub_resource type="Resource" id="Resource_7laa4"]
+script = ExtResource("4_41um5")
+time = 3.0
+metadata/_custom_type_script = "uid://bpobxkjerypff"
+
+[node name="TowerDefenseGraveStoneTargetCold" node_paths=PackedStringArray("sprite") instance=ExtResource("1_wc7gb")]
+script = ExtResource("2_41um5")
+eventList = Array[ExtResource("3_c0e7b")]([SubResource("Resource_7laa4")])
+config = ExtResource("5_7laa4")
+sprite = NodePath("SpriteGroup/TransformPoint/GraveStoneTargetCold")
+PreviewDamagePointPersontage = 1.0
+
+[node name="GraveStoneTargetCold" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("6_tlhjf")]
+position = Vector2(0, -18)
+Animation/MediaReplace/TargetStones5_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/GraveStone/TargetCold/DamagePoint/TargetStones5_1.png"
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(0, 26)

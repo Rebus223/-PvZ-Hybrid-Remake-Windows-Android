@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://bnp683rfc7cwo"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_cuv3r"]
+[ext_resource type="Script" uid="uid://cj6kkit862s5s" path="res://Asset/Anime/Character/Plant/Chapter7/StressShroom/Scene/TowerDefensePlantStressShroom.cs" id="2_p7s82"]
+[ext_resource type="Resource" uid="uid://dqstsaq6e1qoq" path="res://Asset/Anime/Character/Plant/Chapter7/StressShroom/Config/TowerDefensePlantStressShroom.tres" id="3_bmg20"]
+[ext_resource type="PackedScene" uid="uid://bm2khyncadbg8" path="res://Asset/Anime/Character/Plant/Chapter7/StressShroom/StressShroom.tscn" id="4_or8uh"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_fymtv"]
+[ext_resource type="Texture2D" uid="uid://bgqrj8e8qsgw8" path="res://Asset/Config/Projectile/Puff/Sprite/PuffShroom/ProjectilePuffShroomPuff.png" id="7_jnl50"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_bpvf8"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="10_kn6rw"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/StressShroom/Scene/TowerDefensePlantStressShroomComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Curve" id="Curve_8wwub"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.589744, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4p3xn"]
+curve = SubResource("Curve_8wwub")
+
+[sub_resource type="Curve" id="Curve_snlq4"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 38.1566), 0.0, 0.0, 0, 0, Vector2(0.535897, 100), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rw0y7"]
+curve = SubResource("Curve_snlq4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxw42"]
+lifetime_randomness = 0.38
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 1.0
+flatness = 0.552
+initial_velocity_min = 240.58
+initial_velocity_max = 788.5
+gravity = Vector3(0, 0, 0)
+damping_min = 3.199
+damping_max = 36.884
+damping_curve = SubResource("CurveTexture_rw0y7")
+scale_min = 0.6
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_4p3xn")
+
+[sub_resource type="Resource" id="Resource_rw0y7"]
+script = ExtResource("10_kn6rw")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[node name="TowerDefensePlantStressShroom" unique_id=1723293125 node_paths=PackedStringArray("sprite") instance=ExtResource("1_cuv3r")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_p7s82")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+level = 1
+idleAnimeClip = "Idle1"
+sleepAnimeClip = "Sleep1"
+config = ExtResource("3_bmg20")
+sprite = NodePath("SpriteGroup/TransformPoint/StressShroom")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 45)
+scale = Vector2(1.2093, 1.47222)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 38)
+
+[node name="StressShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=798667950 instance=ExtResource("4_or8uh")]
+position = Vector2(-1.5, -38)
+clip = "Idle1"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/StressShroom" index="0" unique_id=641422380]
+skew = -0.10756242
+script = ExtResource("6_fymtv")
+followSlotId = 9
+drawLayerId = 9
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot" index="0" unique_id=1995692599]
+position = Vector2(9.025894, 11.193742)
+
+[node name="FireParticles" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot" index="1" unique_id=241888988]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(8.79036, 13.2048)
+rotation = 3.1415927
+scale = Vector2(1.21982, 1.28157)
+emitting = false
+amount = 64
+texture = ExtResource("7_jnl50")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/StressShroom" index="1" unique_id=986000954]
+script = ExtResource("6_fymtv")
+followSlotId = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot2" index="0" unique_id=384391998]
+position = Vector2(13.500204, 11.472543)
+
+[node name="FireParticles2" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot2" index="1" unique_id=2115986173]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(13.500204, 13.251907)
+rotation = -1.5707964
+scale = Vector2(1.21982, 1.28157)
+skew = 0.0306022
+emitting = false
+amount = 64
+texture = ExtResource("7_jnl50")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")
+
+[node name="AdobeAnimateSlot3" type="Node2D" parent="SpriteGroup/TransformPoint/StressShroom" index="2" unique_id=1643037094]
+skew = 0.1075623
+script = ExtResource("6_fymtv")
+followSlotId = 7
+drawLayerId = 7
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot3" index="0" unique_id=1719210372]
+position = Vector2(9.482687, 11.788972)
+
+[node name="FireParticles3" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot3" index="1" unique_id=1785963566]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(8.79036, 13.2048)
+rotation = -3.1415927
+scale = Vector2(1.21982, 1.28157)
+skew = 0.0306022
+emitting = false
+amount = 64
+texture = ExtResource("7_jnl50")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")
+
+[node name="AdobeAnimateSlot4" type="Node2D" parent="SpriteGroup/TransformPoint/StressShroom" index="3" unique_id=770507518]
+script = ExtResource("6_fymtv")
+followSlotId = 11
+drawLayerId = 11
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot4" index="0" unique_id=1682271314]
+position = Vector2(14.500221, 14.462753)
+
+[node name="FireParticles4" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/StressShroom/AdobeAnimateSlot4" index="1" unique_id=966660314]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(14.500221, 13.320473)
+rotation = 1.5707964
+scale = Vector2(1.21982, 1.28157)
+skew = 0.0306022
+emitting = false
+amount = 64
+texture = ExtResource("7_jnl50")
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_bxw42")

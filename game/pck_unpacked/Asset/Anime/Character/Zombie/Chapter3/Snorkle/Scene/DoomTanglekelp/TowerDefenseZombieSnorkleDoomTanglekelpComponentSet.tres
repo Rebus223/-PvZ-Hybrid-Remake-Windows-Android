@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://dopn5ygbeikm4"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_y6xff"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/TanglekelpComponent/Definitions/ZombieSnorkleDoomTanglekelpDefinition.tres" id="3_tanglekelp"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_uoso5"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_uswla"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Resource" uid="uid://cc1v6t2p5i3yi" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Scene/DoomTanglekelp/TowerDefenseZombieSnorkleDoomTanglekelpExplodeDefinition.tres" id="ExplodeDefinition"]
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+useParentHitBox = true
+checkIntreval = 0
+checkLine = true
+fliterLadder = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter3.snorkle.scene.doomtanglekelp.towerdefensezombiesnorkledoomtanglekelp.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_y6xff")]([ExtResource("3_tanglekelp"), ExtResource("ExplodeDefinition"), SubResource("Attack0_Definition")])

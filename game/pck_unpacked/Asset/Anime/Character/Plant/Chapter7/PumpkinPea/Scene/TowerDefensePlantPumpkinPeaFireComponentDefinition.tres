@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://cjqh2vq7e1i24"]
+
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_2ywga"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_wht0t"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_u0r7l"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="7_ftfg6"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="8_jhnoe"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="9_anmps"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="AabbRay2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_72690"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="Resource" id="AabbRay2DResource_forward"]
+script = ExtResource("AabbRay2DResource")
+
+[sub_resource type="Resource" id="AabbRay2DResource_backward"]
+script = ExtResource("AabbRay2DResource")
+TargetPosition = Vector2(-2000, 0)
+
+[sub_resource type="Resource" id="Resource_e513d"]
+script = ExtResource("script_72690")
+projectileName = &"Pea"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_ldipu"]
+script = ExtResource("8_jhnoe")
+projectileData = SubResource("Resource_e513d")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_ci2ye"]
+script = ExtResource("7_ftfg6")
+projectile = SubResource("Resource_ldipu")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_0gq7f"]
+script = ExtResource("9_anmps")
+firePosId = 1
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_koqoo"]
+script = ExtResource("9_anmps")
+speed = -300.0
+projectileFlip = true
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/PumpkinPea/Marker2D"), NodePath("SpriteGroup/TransformPoint/PumpkinPea/Marker2D2")])
+spritePath = NodePath("SpriteGroup/TransformPoint/PumpkinPea")
+checkRayResources = Array[ExtResource("AabbRay2DResource")]([SubResource("AabbRay2DResource_forward"), SubResource("AabbRay2DResource_backward")])
+fireAnimeTimeScale = 2.0
+fireInterval = 2.0
+fireCheckList = Array[ExtResource("7_ftfg6")]([SubResource("Resource_ci2ye")])
+fireProjectileList = Array[ExtResource("9_anmps")]([SubResource("Resource_0gq7f"), SubResource("Resource_koqoo")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter7.pumpkin_pea"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

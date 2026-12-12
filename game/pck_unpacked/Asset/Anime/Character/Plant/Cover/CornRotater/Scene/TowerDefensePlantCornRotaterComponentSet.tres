@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://04vrgx0afvg3"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_1efmx"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="3_3jq8c"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_nqwgm"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_h7brr"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="7_1j73b"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="ComponentSetScript"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_8_q8452"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_9_vbsno"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_10_j2l8x"]
+[ext_resource type="Script" uid="uid://bi6p43no6bcyx" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeightItem.cs" id="Fire_12_ccclt"]
+[ext_resource type="Script" uid="uid://6pte6bht2hgs" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeight.cs" id="Fire_14_55iry"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_70063"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+
+[sub_resource type="Resource" id="Fire_Resource_fe5yx"]
+script = ExtResource("Fire_script_70063")
+projectileName = &"FriedKernel"
+baseDamage = 20.0
+collisionFlags = 11
+fireMethodFlags = 32
+metadata/_custom_type_script = "uid://cw4vt8l6l82xs"
+
+[sub_resource type="Resource" id="Fire_Resource_lsrgq"]
+script = ExtResource("Fire_script_70063")
+projectileName = &"FriedKernel"
+baseDamage = 20.0
+collisionFlags = 11
+fireMethodFlags = 32
+metadata/_custom_type_script = "uid://cw4vt8l6l82xs"
+
+[sub_resource type="Resource" id="Fire_Resource_d44f0"]
+script = ExtResource("Fire_9_vbsno")
+projectileData = SubResource("Fire_Resource_lsrgq")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_21cos"]
+script = ExtResource("Fire_12_ccclt")
+projectileResource = SubResource("Fire_Resource_d44f0")
+weight = 0.75
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Fire_Resource_2k36q"]
+script = ExtResource("Fire_script_70063")
+projectileName = &"Butter"
+baseDamage = 40.0
+damageFlags = 2
+collisionFlags = 11
+fireMethodFlags = 32
+metadata/_custom_type_script = "uid://cw4vt8l6l82xs"
+
+[sub_resource type="Resource" id="Fire_Resource_u4cuu"]
+script = ExtResource("Fire_9_vbsno")
+projectileData = SubResource("Fire_Resource_2k36q")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_f832p"]
+script = ExtResource("Fire_12_ccclt")
+projectileResource = SubResource("Fire_Resource_u4cuu")
+weight = 0.25
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Fire_Resource_pnm5j"]
+script = ExtResource("Fire_14_55iry")
+projectileData = SubResource("Fire_Resource_fe5yx")
+projectileWeight = Array[ExtResource("Fire_12_ccclt")]([SubResource("Fire_Resource_21cos"), SubResource("Fire_Resource_f832p")])
+metadata/_custom_type_script = "uid://6pte6bht2hgs"
+
+[sub_resource type="Resource" id="Fire_Resource_nh8oh"]
+script = ExtResource("Fire_8_q8452")
+projectile = SubResource("Fire_Resource_pnm5j")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_ccclt"]
+script = ExtResource("Fire_10_j2l8x")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/CornRotater/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/CornRotater")
+fireAnimeTimeScale = 2.0
+onlyEmitSignal = true
+fireInterval = 3.0
+fireCheckList = Array[ExtResource("Fire_8_q8452")]([SubResource("Fire_Resource_nh8oh")])
+fireProjectileList = Array[ExtResource("Fire_10_j2l8x")]([SubResource("Fire_Resource_ccclt")])
+readyConfirmProjectile = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.cover.cornrotater"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("ComponentSetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_1efmx")]([SubResource("FireDefinition")])

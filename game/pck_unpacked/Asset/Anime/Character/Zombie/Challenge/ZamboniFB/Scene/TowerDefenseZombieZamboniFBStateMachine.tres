@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://hvypbad05jta"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="4_base"]
+
+[sub_resource type="Resource" id="State_zombie_walk"]
+script = ExtResource("2_state")
+StableId = "zombie.walk"
+DisplayName = &"Walk"
+Kind = 1
+ParentId = "character.root"
+InitialChildId = "zombie.zambonifb.approach"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_approach"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.approach"
+DisplayName = &"Approach"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_ready"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.ready"
+DisplayName = &"Ready"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_start"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.start"
+DisplayName = &"Start"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_dash"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.dash"
+DisplayName = &"Dash"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_impact"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.impact"
+DisplayName = &"Impact"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_dash_over"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.dash_over"
+DisplayName = &"DashOver"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="State_cruise"]
+script = ExtResource("2_state")
+StableId = "zombie.zambonifb.cruise"
+DisplayName = &"Cruise"
+ParentId = "zombie.walk"
+
+[sub_resource type="Resource" id="Transition_to_approach"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_drive"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.approach"
+EventName = &"ToDrive"
+DeclarationOrder = 10
+
+[sub_resource type="Resource" id="Transition_to_ready"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_ready"
+SourceStateId = "zombie.zambonifb.approach"
+TargetStateId = "zombie.zambonifb.ready"
+EventName = &"ToReady"
+DeclarationOrder = 11
+
+[sub_resource type="Resource" id="Transition_to_start"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_start"
+SourceStateId = "zombie.zambonifb.ready"
+TargetStateId = "zombie.zambonifb.start"
+EventName = &"ToStart"
+DeclarationOrder = 12
+
+[sub_resource type="Resource" id="Transition_to_dash"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_dash"
+SourceStateId = "zombie.zambonifb.start"
+TargetStateId = "zombie.zambonifb.dash"
+EventName = &"ToDash"
+DeclarationOrder = 13
+
+[sub_resource type="Resource" id="Transition_to_impact"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_impact"
+SourceStateId = "zombie.zambonifb.dash"
+TargetStateId = "zombie.zambonifb.impact"
+EventName = &"ToImpact"
+DeclarationOrder = 14
+
+[sub_resource type="Resource" id="Transition_dash_to_over"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.dash_to_over"
+SourceStateId = "zombie.zambonifb.dash"
+TargetStateId = "zombie.zambonifb.dash_over"
+EventName = &"ToDashOver"
+DeclarationOrder = 15
+
+[sub_resource type="Resource" id="Transition_impact_to_over"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.impact_to_over"
+SourceStateId = "zombie.zambonifb.impact"
+TargetStateId = "zombie.zambonifb.dash_over"
+EventName = &"ToDashOver"
+DeclarationOrder = 16
+
+[sub_resource type="Resource" id="Transition_to_cruise"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.to_cruise"
+SourceStateId = "zombie.zambonifb.dash_over"
+TargetStateId = "zombie.zambonifb.cruise"
+EventName = &"ToCruise"
+DeclarationOrder = 17
+
+[sub_resource type="Resource" id="Transition_restore_ready"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_ready"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.ready"
+EventName = &"ToRestoreReady"
+DeclarationOrder = 20
+
+[sub_resource type="Resource" id="Transition_restore_start"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_start"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.start"
+EventName = &"ToRestoreStart"
+DeclarationOrder = 21
+
+[sub_resource type="Resource" id="Transition_restore_dash"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_dash"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.dash"
+EventName = &"ToRestoreDash"
+DeclarationOrder = 22
+
+[sub_resource type="Resource" id="Transition_restore_impact"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_impact"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.impact"
+EventName = &"ToRestoreImpact"
+DeclarationOrder = 23
+
+[sub_resource type="Resource" id="Transition_restore_over"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_over"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.dash_over"
+EventName = &"ToRestoreDashOver"
+DeclarationOrder = 24
+
+[sub_resource type="Resource" id="Transition_restore_cruise"]
+script = ExtResource("3_transition")
+StableId = "zombie.zambonifb.restore_cruise"
+SourceStateId = "character.root"
+TargetStateId = "zombie.zambonifb.cruise"
+EventName = &"ToRestoreCruise"
+DeclarationOrder = 25
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.character.zombie.zambonifb"
+BaseDefinition = ExtResource("4_base")
+States = Array[ExtResource("2_state")]([SubResource("State_zombie_walk"), SubResource("State_approach"), SubResource("State_ready"), SubResource("State_start"), SubResource("State_dash"), SubResource("State_impact"), SubResource("State_dash_over"), SubResource("State_cruise")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_to_approach"), SubResource("Transition_to_ready"), SubResource("Transition_to_start"), SubResource("Transition_to_dash"), SubResource("Transition_to_impact"), SubResource("Transition_dash_to_over"), SubResource("Transition_impact_to_over"), SubResource("Transition_to_cruise"), SubResource("Transition_restore_ready"), SubResource("Transition_restore_start"), SubResource("Transition_restore_dash"), SubResource("Transition_restore_impact"), SubResource("Transition_restore_over"), SubResource("Transition_restore_cruise")])

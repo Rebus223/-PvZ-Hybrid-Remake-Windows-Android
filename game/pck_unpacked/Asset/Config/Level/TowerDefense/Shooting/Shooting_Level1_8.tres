@@ -1,0 +1,4107 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://s38dlgook3xe"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Shooting/Shooting_Level1_8.json" id="1_xka4u"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="2_3vx57"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="4_5n0ig"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="5_fi0mi"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="6_pw11n"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_swxyc"]
+[ext_resource type="Script" uid="uid://b33l7l1ecdbk2" path="res://Resource/TowerDefense/Character/Override/Property/TowerDefenseCharacterPropertyChangeConfig.cs" id="8_mnrdy"]
+[ext_resource type="Script" uid="uid://6sg1n152234o" path="res://Resource/TowerDefense/Character/Override/TowerDefenseCharacterOverride.cs" id="9_5kp58"]
+[ext_resource type="Script" uid="uid://c7j5bti5h1mnm" path="res://Registry/Behavior/Card/Action/CardActionBehaviorDefinition.cs" id="10_es7xr"]
+[ext_resource type="Script" uid="uid://bs4450j4g7ip6" path="res://Registry/Battle/Feature/PacketBank/Resource/Packet/Override/TowerDefensePacketOverride.cs" id="11_f47oy"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="12_yf0bn"]
+[ext_resource type="Script" uid="uid://b3bhhocoa2t5u" path="res://Registry/Behavior/Card/Action/CardActionBehaviorChangePacket.cs" id="13_b6pcu"]
+[ext_resource type="Script" uid="uid://brkchxrnnlcqf" path="res://Registry/Behavior/Card/Action/CardActionBehaviorDelete.cs" id="14_23tln"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="15_wf57f"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="16_nmeqf"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="17_1vv43"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="18_dudbj"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="19_fd0cr"]
+[ext_resource type="Script" uid="uid://cewg6ylngys14" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSunCreate.cs" id="20_fljpn"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="21_cgf7j"]
+[ext_resource type="Script" uid="uid://cikc5vwojvfpa" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnDynamicConfig.cs" id="22_h6qux"]
+[ext_resource type="Script" uid="uid://d1wvq2gegjubw" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelGridSpawnConfig.cs" id="23_hf1ho"]
+[ext_resource type="Script" uid="uid://gc0ev0pebyep" path="res://Resource/TowerDefense/Level/Spawn/TowerDefenseLevelSpawnConfig.cs" id="24_8kjf0"]
+
+[sub_resource type="Resource" id="Resource_b6pcu"]
+script = ExtResource("4_5n0ig")
+
+[sub_resource type="Resource" id="Resource_ti5ea"]
+script = ExtResource("6_pw11n")
+
+[sub_resource type="Resource" id="Resource_nuhwl"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.34
+
+[sub_resource type="Resource" id="Resource_c8kbh"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_3vx57"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_nuhwl"), SubResource("Resource_c8kbh")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_dklpn"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.5
+
+[sub_resource type="Resource" id="Resource_5n0ig"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_fi0mi"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_dklpn"), SubResource("Resource_5n0ig")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_pw11n"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.39
+
+[sub_resource type="Resource" id="Resource_swxyc"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_mnrdy"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_pw11n"), SubResource("Resource_swxyc")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_5kp58"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.25
+
+[sub_resource type="Resource" id="Resource_es7xr"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 3.0
+
+[sub_resource type="Resource" id="Resource_f47oy"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_5kp58"), SubResource("Resource_es7xr")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_yf0bn"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.4
+
+[sub_resource type="Resource" id="Resource_uhw04"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_23tln"]
+script = ExtResource("8_mnrdy")
+propertyName = "projectileName"
+value = "MelonLine"
+
+[sub_resource type="Resource" id="Resource_wf57f"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_yf0bn"), SubResource("Resource_uhw04"), SubResource("Resource_23tln")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_nmeqf"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.4
+
+[sub_resource type="Resource" id="Resource_1vv43"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_dudbj"]
+script = ExtResource("8_mnrdy")
+propertyName = "projectileName"
+value = "WinterMelonLine"
+
+[sub_resource type="Resource" id="Resource_fd0cr"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_nmeqf"), SubResource("Resource_1vv43"), SubResource("Resource_dudbj")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_fljpn"]
+script = ExtResource("14_23tln")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_cgf7j"]
+script = ExtResource("11_f47oy")
+type = 0
+cost = 4105
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_fljpn")])
+plantCover = Array[String](["PlantPeaWell"])
+characterOverride = SubResource("Resource_fd0cr")
+
+[sub_resource type="Resource" id="Resource_h6qux"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaWell"
+override = SubResource("Resource_cgf7j")
+
+[sub_resource type="Resource" id="Resource_hf1ho"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_h6qux")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_8kjf0"]
+script = ExtResource("11_f47oy")
+type = 0
+cost = 3455
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_hf1ho")])
+plantCover = Array[String](["PlantPeaWell"])
+characterOverride = SubResource("Resource_wf57f")
+
+[sub_resource type="Resource" id="Resource_cbgo0"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaWell"
+override = SubResource("Resource_8kjf0")
+
+[sub_resource type="Resource" id="Resource_dic7i"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_cbgo0")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_efv8h"]
+script = ExtResource("11_f47oy")
+type = 0
+cost = 2455
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_dic7i")])
+plantCover = Array[String](["PlantPeaWell"])
+characterOverride = SubResource("Resource_f47oy")
+
+[sub_resource type="Resource" id="Resource_0ns21"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaWell"
+override = SubResource("Resource_efv8h")
+
+[sub_resource type="Resource" id="Resource_0dp06"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_0ns21")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_mq3s4"]
+script = ExtResource("11_f47oy")
+cost = 1750
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_0dp06")])
+plantCover = Array[String](["PlantGatlingPea"])
+characterOverride = SubResource("Resource_mnrdy")
+
+[sub_resource type="Resource" id="Resource_gmaoy"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaWell"
+override = SubResource("Resource_mq3s4")
+
+[sub_resource type="Resource" id="Resource_v4e6f"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_gmaoy")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_wm5ly"]
+script = ExtResource("11_f47oy")
+cost = 1005
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_v4e6f")])
+plantCover = Array[String](["PlantPeaShooterSingle"])
+characterOverride = SubResource("Resource_fi0mi")
+
+[sub_resource type="Resource" id="Resource_vj88c"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantGatlingPea"
+override = SubResource("Resource_wm5ly")
+
+[sub_resource type="Resource" id="Resource_puqqi"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_vj88c")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_ql0rp"]
+script = ExtResource("11_f47oy")
+cost = 160
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_puqqi")])
+characterOverride = SubResource("Resource_3vx57")
+
+[sub_resource type="Resource" id="Resource_2vcp3"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaShooterSingle"
+override = SubResource("Resource_ql0rp")
+
+[sub_resource type="Resource" id="Resource_1jr4b"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.75
+
+[sub_resource type="Resource" id="Resource_kh2vs"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_7mveq"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_1jr4b"), SubResource("Resource_kh2vs")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_b1rok"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.5
+
+[sub_resource type="Resource" id="Resource_u6fqu"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 2.0
+
+[sub_resource type="Resource" id="Resource_hd1te"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_b1rok"), SubResource("Resource_u6fqu")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_0tb7x"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireInterval"
+value = 0.25
+
+[sub_resource type="Resource" id="Resource_qe7ad"]
+script = ExtResource("8_mnrdy")
+propertyName = "fireNum"
+value = 3.0
+
+[sub_resource type="Resource" id="Resource_4dlnh"]
+script = ExtResource("9_5kp58")
+propertyChange = Array[ExtResource("8_mnrdy")]([SubResource("Resource_0tb7x"), SubResource("Resource_qe7ad")])
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_355n5"]
+script = ExtResource("14_23tln")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_h47u8"]
+script = ExtResource("11_f47oy")
+cost = 740
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_355n5")])
+plantCover = Array[String](["PlantPeaLilyPad"])
+characterOverride = SubResource("Resource_4dlnh")
+
+[sub_resource type="Resource" id="Resource_6ureg"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaLilyPad"
+override = SubResource("Resource_h47u8")
+
+[sub_resource type="Resource" id="Resource_opr18"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_6ureg")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_yjixh"]
+script = ExtResource("11_f47oy")
+cost = 580
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_opr18")])
+plantCover = Array[String](["PlantPeaLilyPad"])
+characterOverride = SubResource("Resource_hd1te")
+
+[sub_resource type="Resource" id="Resource_5vlfk"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaLilyPad"
+override = SubResource("Resource_yjixh")
+
+[sub_resource type="Resource" id="Resource_kvk30"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_5vlfk")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_f5hy3"]
+script = ExtResource("11_f47oy")
+cost = 75
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_kvk30")])
+characterOverride = SubResource("Resource_7mveq")
+
+[sub_resource type="Resource" id="Resource_xqogg"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPeaLilyPad"
+override = SubResource("Resource_f5hy3")
+
+[sub_resource type="Resource" id="Resource_ew1eb"]
+script = ExtResource("9_5kp58")
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_xguvo"]
+script = ExtResource("9_5kp58")
+hitpointScale = 1.5
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_3kj8i"]
+script = ExtResource("9_5kp58")
+hitpointScale = 2.0
+canMowerMove = true
+
+[sub_resource type="Resource" id="Resource_qe1s1"]
+script = ExtResource("14_23tln")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_rrgn1"]
+script = ExtResource("11_f47oy")
+cost = 605
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_qe1s1")])
+characterOverride = SubResource("Resource_3kj8i")
+
+[sub_resource type="Resource" id="Resource_3ifgj"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPumpkinFireIce"
+override = SubResource("Resource_rrgn1")
+
+[sub_resource type="Resource" id="Resource_q82s1"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_3ifgj")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_kff8t"]
+script = ExtResource("11_f47oy")
+cost = 420
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_q82s1")])
+plantCover = Array[String](["PlantPumpkin"])
+characterOverride = SubResource("Resource_xguvo")
+
+[sub_resource type="Resource" id="Resource_2403n"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPumpkinFire"
+override = SubResource("Resource_kff8t")
+
+[sub_resource type="Resource" id="Resource_wxvbf"]
+script = ExtResource("13_b6pcu")
+levelPacketConfig = SubResource("Resource_2403n")
+BehaviorTypeId = &"card"
+DefinitionId = null
+InstanceId = null
+
+[sub_resource type="Resource" id="Resource_wl2hm"]
+script = ExtResource("11_f47oy")
+cost = 220
+useSucceededActions = Array[ExtResource("10_es7xr")]([SubResource("Resource_wxvbf")])
+characterOverride = SubResource("Resource_ew1eb")
+
+[sub_resource type="Resource" id="Resource_5k4vc"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantPumpkin"
+override = SubResource("Resource_wl2hm")
+
+[sub_resource type="Resource" id="Resource_8mvme"]
+script = ExtResource("9_5kp58")
+
+[sub_resource type="Resource" id="Resource_l8lra"]
+script = ExtResource("11_f47oy")
+cost = 0
+characterOverride = SubResource("Resource_8mvme")
+
+[sub_resource type="Resource" id="Resource_3r3jd"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantLilyPad"
+override = SubResource("Resource_l8lra")
+
+[sub_resource type="Resource" id="Resource_qhuiq"]
+script = ExtResource("9_5kp58")
+
+[sub_resource type="Resource" id="Resource_u2bic"]
+script = ExtResource("11_f47oy")
+cost = 300
+characterOverride = SubResource("Resource_qhuiq")
+
+[sub_resource type="Resource" id="Resource_awmi2"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantTanglekelp"
+override = SubResource("Resource_u2bic")
+
+[sub_resource type="Resource" id="Resource_3x1n5"]
+script = ExtResource("9_5kp58")
+
+[sub_resource type="Resource" id="Resource_aciad"]
+script = ExtResource("11_f47oy")
+cost = 1200
+characterOverride = SubResource("Resource_3x1n5")
+
+[sub_resource type="Resource" id="Resource_4qtkc"]
+script = ExtResource("12_yf0bn")
+packetName = "PlantJalaTorch"
+override = SubResource("Resource_aciad")
+
+[sub_resource type="Resource" id="Resource_wvfka"]
+script = ExtResource("17_1vv43")
+
+[sub_resource type="Resource" id="Resource_hiu1e"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_fxhan"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_6qf6u"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_0fw7d"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_1fkaj"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_fs802"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_042by"]
+script = ExtResource("18_dudbj")
+
+[sub_resource type="Resource" id="Resource_mbpxb"]
+script = ExtResource("20_fljpn")
+num = 50.0
+
+[sub_resource type="Resource" id="Resource_tmaw1"]
+script = ExtResource("9_5kp58")
+dieEvent = Array[ExtResource("7_swxyc")]([SubResource("Resource_mbpxb")])
+
+[sub_resource type="Resource" id="Resource_vadb5"]
+script = ExtResource("22_h6qux")
+points = 800
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_i1iru"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_vadb5")
+
+[sub_resource type="Resource" id="Resource_bs4en"]
+script = ExtResource("22_h6qux")
+points = 800
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_gb8wh"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_bs4en")
+
+[sub_resource type="Resource" id="Resource_xkkxt"]
+script = ExtResource("22_h6qux")
+points = 800
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_byhy7"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+dynamic = SubResource("Resource_xkkxt")
+
+[sub_resource type="Resource" id="Resource_7dfm5"]
+script = ExtResource("22_h6qux")
+points = 1600
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_jnd03"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_3hlif"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_f1avw"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_jnd03"), SubResource("Resource_3hlif")])
+dynamic = SubResource("Resource_7dfm5")
+
+[sub_resource type="Resource" id="Resource_6ig2f"]
+script = ExtResource("22_h6qux")
+points = 1600
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_tfccj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_l8r4f"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_jsr3t"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_tfccj"), SubResource("Resource_l8r4f")])
+dynamic = SubResource("Resource_6ig2f")
+
+[sub_resource type="Resource" id="Resource_6oijm"]
+script = ExtResource("22_h6qux")
+points = 2000
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_vfaxj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_6mdfs"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_k6pto"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+
+[sub_resource type="Resource" id="Resource_uhqbt"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_vfaxj"), SubResource("Resource_6mdfs"), SubResource("Resource_k6pto")])
+dynamic = SubResource("Resource_6oijm")
+
+[sub_resource type="Resource" id="Resource_m73me"]
+script = ExtResource("22_h6qux")
+points = 2100
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_mwg0s"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_w4rqj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+
+[sub_resource type="Resource" id="Resource_ougcb"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+
+[sub_resource type="Resource" id="Resource_yq8go"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+
+[sub_resource type="Resource" id="Resource_ks2b8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+
+[sub_resource type="Resource" id="Resource_bxqql"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_mwg0s"), SubResource("Resource_w4rqj"), SubResource("Resource_ougcb"), SubResource("Resource_yq8go"), SubResource("Resource_ks2b8")])
+dynamic = SubResource("Resource_m73me")
+
+[sub_resource type="Resource" id="Resource_3y721"]
+script = ExtResource("22_h6qux")
+points = 2500
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_1vjy2"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_lp37t"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+
+[sub_resource type="Resource" id="Resource_xjdan"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+
+[sub_resource type="Resource" id="Resource_rmu0j"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_1n2sr"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+
+[sub_resource type="Resource" id="Resource_pdtg5"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_1vjy2"), SubResource("Resource_lp37t"), SubResource("Resource_xjdan"), SubResource("Resource_rmu0j"), SubResource("Resource_1n2sr")])
+dynamic = SubResource("Resource_3y721")
+
+[sub_resource type="Resource" id="Resource_kg37h"]
+script = ExtResource("22_h6qux")
+points = 2700
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_ivkfo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+
+[sub_resource type="Resource" id="Resource_7usb8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+
+[sub_resource type="Resource" id="Resource_6e587"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_5u6b0"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_8a2oc"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_csei6"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+
+[sub_resource type="Resource" id="Resource_3aibf"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_ivkfo"), SubResource("Resource_7usb8"), SubResource("Resource_6e587"), SubResource("Resource_5u6b0"), SubResource("Resource_8a2oc"), SubResource("Resource_csei6")])
+dynamic = SubResource("Resource_kg37h")
+
+[sub_resource type="Resource" id="Resource_br3an"]
+script = ExtResource("22_h6qux")
+points = 3200
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_wpk6k"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_2fd84"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+
+[sub_resource type="Resource" id="Resource_f1di8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_rg8l8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_mwbqa"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 2
+
+[sub_resource type="Resource" id="Resource_xg67v"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_hgp6y"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_c4v5n"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_wpk6k"), SubResource("Resource_2fd84"), SubResource("Resource_f1di8"), SubResource("Resource_rg8l8"), SubResource("Resource_mwbqa"), SubResource("Resource_xg67v"), SubResource("Resource_hgp6y")])
+dynamic = SubResource("Resource_br3an")
+
+[sub_resource type="Resource" id="Resource_efvmg"]
+script = ExtResource("22_h6qux")
+points = 3250
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_q2bup"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_pdixo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 2
+
+[sub_resource type="Resource" id="Resource_lmpb8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_6gbee"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_6ol7a"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_swhy3"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 3
+
+[sub_resource type="Resource" id="Resource_njwdd"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_hteyx"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_q2bup"), SubResource("Resource_pdixo"), SubResource("Resource_lmpb8"), SubResource("Resource_6gbee"), SubResource("Resource_6ol7a"), SubResource("Resource_swhy3"), SubResource("Resource_njwdd")])
+dynamic = SubResource("Resource_efvmg")
+
+[sub_resource type="Resource" id="Resource_nvxoo"]
+script = ExtResource("22_h6qux")
+points = 3300
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_02ufb"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_rbyer"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 2
+
+[sub_resource type="Resource" id="Resource_84biw"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_3edgq"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_ovg03"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 2
+
+[sub_resource type="Resource" id="Resource_sjaod"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 3
+
+[sub_resource type="Resource" id="Resource_86ghs"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_1gqtc"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_02ufb"), SubResource("Resource_rbyer"), SubResource("Resource_84biw"), SubResource("Resource_3edgq"), SubResource("Resource_ovg03"), SubResource("Resource_sjaod"), SubResource("Resource_86ghs")])
+dynamic = SubResource("Resource_nvxoo")
+
+[sub_resource type="Resource" id="Resource_lt6f3"]
+script = ExtResource("22_h6qux")
+points = 3350
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_7744i"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_4wkvd"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+
+[sub_resource type="Resource" id="Resource_454f4"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+
+[sub_resource type="Resource" id="Resource_snmdk"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 2
+
+[sub_resource type="Resource" id="Resource_p0vv5"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 2
+
+[sub_resource type="Resource" id="Resource_hdt20"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_qpmso"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+
+[sub_resource type="Resource" id="Resource_xiaqk"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_14wex"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_7744i"), SubResource("Resource_4wkvd"), SubResource("Resource_454f4"), SubResource("Resource_snmdk"), SubResource("Resource_p0vv5"), SubResource("Resource_hdt20"), SubResource("Resource_qpmso"), SubResource("Resource_xiaqk")])
+dynamic = SubResource("Resource_lt6f3")
+
+[sub_resource type="Resource" id="Resource_84u1n"]
+script = ExtResource("22_h6qux")
+points = 3400
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_c41d8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 2
+
+[sub_resource type="Resource" id="Resource_emrpi"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 2
+
+[sub_resource type="Resource" id="Resource_qwijk"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+
+[sub_resource type="Resource" id="Resource_u4fa7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_pfulk"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_2eo3v"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 2
+
+[sub_resource type="Resource" id="Resource_cg63o"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 2
+
+[sub_resource type="Resource" id="Resource_h7aac"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_w04qa"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_c41d8"), SubResource("Resource_emrpi"), SubResource("Resource_qwijk"), SubResource("Resource_u4fa7"), SubResource("Resource_pfulk"), SubResource("Resource_2eo3v"), SubResource("Resource_cg63o"), SubResource("Resource_h7aac")])
+dynamic = SubResource("Resource_84u1n")
+
+[sub_resource type="Resource" id="Resource_aht0v"]
+script = ExtResource("22_h6qux")
+points = 3450
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_ure48"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_xivg3"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_brwll"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_d05bk"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_bfu5q"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_uvdyy"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_i0llo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 2
+
+[sub_resource type="Resource" id="Resource_koh44"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_lvpsv"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_ure48"), SubResource("Resource_xivg3"), SubResource("Resource_brwll"), SubResource("Resource_d05bk"), SubResource("Resource_bfu5q"), SubResource("Resource_uvdyy"), SubResource("Resource_i0llo"), SubResource("Resource_koh44")])
+dynamic = SubResource("Resource_aht0v")
+
+[sub_resource type="Resource" id="Resource_u25y4"]
+script = ExtResource("22_h6qux")
+points = 3500
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_7d1x5"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_0mjt4"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_qtgl4"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+
+[sub_resource type="Resource" id="Resource_503n7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_23bhv"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_cjjhb"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_1okx1"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 2
+
+[sub_resource type="Resource" id="Resource_wufge"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_dpet0"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_7d1x5"), SubResource("Resource_0mjt4"), SubResource("Resource_qtgl4"), SubResource("Resource_503n7"), SubResource("Resource_23bhv"), SubResource("Resource_cjjhb"), SubResource("Resource_1okx1"), SubResource("Resource_wufge")])
+dynamic = SubResource("Resource_u25y4")
+
+[sub_resource type="Resource" id="Resource_8atcb"]
+script = ExtResource("22_h6qux")
+points = 3550
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_jnbtw"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_e4crd"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_xne4f"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_imwh6"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_8ni4l"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_87h58"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 3
+
+[sub_resource type="Resource" id="Resource_v6up7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 2
+
+[sub_resource type="Resource" id="Resource_b50vq"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_6g3nn"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_jnbtw"), SubResource("Resource_e4crd"), SubResource("Resource_xne4f"), SubResource("Resource_imwh6"), SubResource("Resource_8ni4l"), SubResource("Resource_87h58"), SubResource("Resource_v6up7"), SubResource("Resource_b50vq")])
+dynamic = SubResource("Resource_8atcb")
+
+[sub_resource type="Resource" id="Resource_8ejnq"]
+script = ExtResource("22_h6qux")
+points = 3600
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_usgso"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_c488a"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_nfivv"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_65q2p"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 4
+
+[sub_resource type="Resource" id="Resource_rebcc"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 4
+
+[sub_resource type="Resource" id="Resource_ihys7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_h4r1u"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_bjqov"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_o6wbc"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_usgso"), SubResource("Resource_c488a"), SubResource("Resource_nfivv"), SubResource("Resource_65q2p"), SubResource("Resource_rebcc"), SubResource("Resource_ihys7"), SubResource("Resource_h4r1u"), SubResource("Resource_bjqov")])
+dynamic = SubResource("Resource_8ejnq")
+
+[sub_resource type="Resource" id="Resource_3wadm"]
+script = ExtResource("22_h6qux")
+points = 3650
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_ho0ts"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_16uae"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_rgel7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_lbpef"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 4
+
+[sub_resource type="Resource" id="Resource_dn364"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 4
+
+[sub_resource type="Resource" id="Resource_o0tby"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_8neak"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_2iwhj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 3
+
+[sub_resource type="Resource" id="Resource_jqwl2"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_ho0ts"), SubResource("Resource_16uae"), SubResource("Resource_rgel7"), SubResource("Resource_lbpef"), SubResource("Resource_dn364"), SubResource("Resource_o0tby"), SubResource("Resource_8neak"), SubResource("Resource_2iwhj")])
+dynamic = SubResource("Resource_3wadm")
+
+[sub_resource type="Resource" id="Resource_yw8bt"]
+script = ExtResource("22_h6qux")
+points = 3700
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_bxhg3"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_5sa3h"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_q6q8b"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 2
+
+[sub_resource type="Resource" id="Resource_mv845"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 4
+
+[sub_resource type="Resource" id="Resource_dadhh"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 4
+
+[sub_resource type="Resource" id="Resource_psq1x"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_yucsa"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 2
+
+[sub_resource type="Resource" id="Resource_njxia"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_ikxt6"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_bxhg3"), SubResource("Resource_5sa3h"), SubResource("Resource_q6q8b"), SubResource("Resource_mv845"), SubResource("Resource_dadhh"), SubResource("Resource_psq1x"), SubResource("Resource_yucsa"), SubResource("Resource_njxia")])
+dynamic = SubResource("Resource_yw8bt")
+
+[sub_resource type="Resource" id="Resource_xxuh5"]
+script = ExtResource("22_h6qux")
+points = 3800
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_hg0lg"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_p7eku"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 4
+
+[sub_resource type="Resource" id="Resource_snkqv"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 4
+
+[sub_resource type="Resource" id="Resource_3c0cd"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 5
+
+[sub_resource type="Resource" id="Resource_002ko"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 5
+
+[sub_resource type="Resource" id="Resource_ben7q"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_lbyeo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_wi08l"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_u0y8v"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_hg0lg"), SubResource("Resource_p7eku"), SubResource("Resource_snkqv"), SubResource("Resource_3c0cd"), SubResource("Resource_002ko"), SubResource("Resource_ben7q"), SubResource("Resource_lbyeo"), SubResource("Resource_wi08l")])
+dynamic = SubResource("Resource_xxuh5")
+
+[sub_resource type="Resource" id="Resource_aggvh"]
+script = ExtResource("22_h6qux")
+points = 3850
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_uqmxh"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 3
+
+[sub_resource type="Resource" id="Resource_uynxg"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 3
+
+[sub_resource type="Resource" id="Resource_r7xt8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_xaemy"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 3
+
+[sub_resource type="Resource" id="Resource_s751e"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 3
+
+[sub_resource type="Resource" id="Resource_nubuv"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 4
+
+[sub_resource type="Resource" id="Resource_eyjlc"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_8o2vl"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_d5y5q"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_uqmxh"), SubResource("Resource_uynxg"), SubResource("Resource_r7xt8"), SubResource("Resource_xaemy"), SubResource("Resource_s751e"), SubResource("Resource_nubuv"), SubResource("Resource_eyjlc"), SubResource("Resource_8o2vl")])
+dynamic = SubResource("Resource_aggvh")
+
+[sub_resource type="Resource" id="Resource_4clfb"]
+script = ExtResource("22_h6qux")
+points = 4400
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_24yr2"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_i7pxv"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 4
+
+[sub_resource type="Resource" id="Resource_acend"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_ugbte"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 5
+
+[sub_resource type="Resource" id="Resource_4vrvo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 5
+
+[sub_resource type="Resource" id="Resource_orlnb"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 6
+
+[sub_resource type="Resource" id="Resource_pgvv1"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_ts3k0"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_hkp6u"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_24yr2"), SubResource("Resource_i7pxv"), SubResource("Resource_acend"), SubResource("Resource_ugbte"), SubResource("Resource_4vrvo"), SubResource("Resource_orlnb"), SubResource("Resource_pgvv1"), SubResource("Resource_ts3k0")])
+dynamic = SubResource("Resource_4clfb")
+
+[sub_resource type="Resource" id="Resource_lnbxy"]
+script = ExtResource("22_h6qux")
+points = 4500
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_728t5"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 4
+
+[sub_resource type="Resource" id="Resource_idvri"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 4
+
+[sub_resource type="Resource" id="Resource_y32s7"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_8nc7k"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 5
+
+[sub_resource type="Resource" id="Resource_6ogoj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 5
+
+[sub_resource type="Resource" id="Resource_0keoo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 5
+
+[sub_resource type="Resource" id="Resource_ek634"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 4
+
+[sub_resource type="Resource" id="Resource_1igmt"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 5
+
+[sub_resource type="Resource" id="Resource_chpul"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_728t5"), SubResource("Resource_idvri"), SubResource("Resource_y32s7"), SubResource("Resource_8nc7k"), SubResource("Resource_6ogoj"), SubResource("Resource_0keoo"), SubResource("Resource_ek634"), SubResource("Resource_1igmt")])
+dynamic = SubResource("Resource_lnbxy")
+
+[sub_resource type="Resource" id="Resource_p7l31"]
+script = ExtResource("22_h6qux")
+points = 4600
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_4xw2e"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 5
+
+[sub_resource type="Resource" id="Resource_0255p"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 5
+
+[sub_resource type="Resource" id="Resource_wwf55"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 3
+
+[sub_resource type="Resource" id="Resource_kt54n"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 6
+
+[sub_resource type="Resource" id="Resource_mo6x6"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 6
+
+[sub_resource type="Resource" id="Resource_r34vr"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 6
+
+[sub_resource type="Resource" id="Resource_df5oi"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 5
+
+[sub_resource type="Resource" id="Resource_dh7p5"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 6
+
+[sub_resource type="Resource" id="Resource_w1ryk"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_4xw2e"), SubResource("Resource_0255p"), SubResource("Resource_wwf55"), SubResource("Resource_kt54n"), SubResource("Resource_mo6x6"), SubResource("Resource_r34vr"), SubResource("Resource_df5oi"), SubResource("Resource_dh7p5")])
+dynamic = SubResource("Resource_p7l31")
+
+[sub_resource type="Resource" id="Resource_holqf"]
+script = ExtResource("22_h6qux")
+points = 4700
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_46qcu"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 5
+
+[sub_resource type="Resource" id="Resource_qxog8"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 5
+
+[sub_resource type="Resource" id="Resource_wbjlm"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 4
+
+[sub_resource type="Resource" id="Resource_xmd75"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 7
+
+[sub_resource type="Resource" id="Resource_yucpm"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 7
+
+[sub_resource type="Resource" id="Resource_ursp2"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 5
+
+[sub_resource type="Resource" id="Resource_b0aj6"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 3
+
+[sub_resource type="Resource" id="Resource_48nmy"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 4
+
+[sub_resource type="Resource" id="Resource_x0dhd"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_46qcu"), SubResource("Resource_qxog8"), SubResource("Resource_wbjlm"), SubResource("Resource_xmd75"), SubResource("Resource_yucpm"), SubResource("Resource_ursp2"), SubResource("Resource_b0aj6"), SubResource("Resource_48nmy")])
+dynamic = SubResource("Resource_holqf")
+
+[sub_resource type="Resource" id="Resource_6yruw"]
+script = ExtResource("22_h6qux")
+points = 4900
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_nm2j3"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 5
+
+[sub_resource type="Resource" id="Resource_fulmo"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 5
+
+[sub_resource type="Resource" id="Resource_jc7xb"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 4
+
+[sub_resource type="Resource" id="Resource_5nmi3"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 8
+
+[sub_resource type="Resource" id="Resource_0wbrx"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 8
+
+[sub_resource type="Resource" id="Resource_fysab"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 5
+
+[sub_resource type="Resource" id="Resource_n02rj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 4
+
+[sub_resource type="Resource" id="Resource_6sx58"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 6
+
+[sub_resource type="Resource" id="Resource_x3syv"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_nm2j3"), SubResource("Resource_fulmo"), SubResource("Resource_jc7xb"), SubResource("Resource_5nmi3"), SubResource("Resource_0wbrx"), SubResource("Resource_fysab"), SubResource("Resource_n02rj"), SubResource("Resource_6sx58")])
+dynamic = SubResource("Resource_6yruw")
+
+[sub_resource type="Resource" id="Resource_48knh"]
+script = ExtResource("22_h6qux")
+points = 5000
+zombiePool = Array[String](["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"])
+
+[sub_resource type="Resource" id="Resource_23ece"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieJackson"
+num = 5
+
+[sub_resource type="Resource" id="Resource_uhboe"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinMJ"
+num = 5
+
+[sub_resource type="Resource" id="Resource_k684w"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphiSN"
+num = 5
+
+[sub_resource type="Resource" id="Resource_oegcj"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootball"
+num = 10
+
+[sub_resource type="Resource" id="Resource_8133h"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieFootballBlack"
+num = 10
+
+[sub_resource type="Resource" id="Resource_1umdf"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieSnorkle"
+num = 5
+
+[sub_resource type="Resource" id="Resource_1uof4"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieCaptain"
+num = 5
+
+[sub_resource type="Resource" id="Resource_x1tqg"]
+script = ExtResource("24_8kjf0")
+zombie = "ZombieDolphinrider"
+num = 10
+
+[sub_resource type="Resource" id="Resource_joypd"]
+script = ExtResource("21_cgf7j")
+dynamicPlantfood = Array[int]([0, 0, 0, 0, 0, 0, 0])
+spawn = Array[ExtResource("24_8kjf0")]([SubResource("Resource_23ece"), SubResource("Resource_uhboe"), SubResource("Resource_k684w"), SubResource("Resource_oegcj"), SubResource("Resource_8133h"), SubResource("Resource_1umdf"), SubResource("Resource_1uof4"), SubResource("Resource_x1tqg")])
+dynamic = SubResource("Resource_48knh")
+
+[sub_resource type="Resource" id="Resource_a6y28"]
+script = ExtResource("19_fd0cr")
+flagWaveInterval = 7
+maxNextWaveHealthPercentage = 0.3
+minNextWaveHealthPercentage = 0.15
+spawnColStart = 10.0
+spawnOverride = SubResource("Resource_tmaw1")
+dynamic = Array[ExtResource("18_dudbj")]([SubResource("Resource_hiu1e"), SubResource("Resource_fxhan"), SubResource("Resource_6qf6u"), SubResource("Resource_0fw7d"), SubResource("Resource_1fkaj"), SubResource("Resource_fs802"), SubResource("Resource_042by")])
+wave = Array[ExtResource("21_cgf7j")]([SubResource("Resource_i1iru"), SubResource("Resource_gb8wh"), SubResource("Resource_byhy7"), SubResource("Resource_f1avw"), SubResource("Resource_jsr3t"), SubResource("Resource_uhqbt"), SubResource("Resource_bxqql"), SubResource("Resource_pdtg5"), SubResource("Resource_3aibf"), SubResource("Resource_c4v5n"), SubResource("Resource_hteyx"), SubResource("Resource_1gqtc"), SubResource("Resource_14wex"), SubResource("Resource_w04qa"), SubResource("Resource_lvpsv"), SubResource("Resource_dpet0"), SubResource("Resource_6g3nn"), SubResource("Resource_o6wbc"), SubResource("Resource_jqwl2"), SubResource("Resource_ikxt6"), SubResource("Resource_u0y8v"), SubResource("Resource_d5y5q"), SubResource("Resource_hkp6u"), SubResource("Resource_chpul"), SubResource("Resource_w1ryk"), SubResource("Resource_x0dhd"), SubResource("Resource_x3syv"), SubResource("Resource_joypd")])
+
+[resource]
+script = ExtResource("16_nmeqf")
+data = ExtResource("1_xka4u")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "FireMode"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventInit": [],
+"EventReady": [],
+"EventStart": []
+},
+&"Map": {
+"MapName": "BackyardFull"
+},
+&"Mower": {},
+&"PacketBank": {
+"PacketBankName": "GeneralPlant"
+},
+&"PacketPick": {},
+&"Progress": {},
+&"ScreenEffect": {
+"PacketBankMethod": 2,
+"StormOpen": false
+},
+&"SeedBank": {
+"ColdDownStart": true,
+"ColdDownUse": true,
+"Method": "PRESET",
+"Packet": [{
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.34
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 160,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.5
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 1005,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaShooterSingle"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.39
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 1750,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantGatlingPea"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.25
+}, {
+"PropertyName": "fireNum",
+"Value": 3.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 2455,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaWell"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "WHITE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.4
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}, {
+"PropertyName": "projectileName",
+"Value": "MelonLine"
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 3455,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaWell"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "WHITE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.4
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}, {
+"PropertyName": "projectileName",
+"Value": "WinterMelonLine"
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 4105,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaWell"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "WHITE",
+"UseSucceededActions": [{
+"ActionId": "Delete",
+"Configuration": {}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaWell"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaWell"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaWell"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaWell"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantGatlingPea"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaShooterSingle"
+}, {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.75
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 75,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.5
+}, {
+"PropertyName": "fireNum",
+"Value": 2.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 580,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaLilyPad"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [{
+"PropertyName": "fireInterval",
+"Value": 0.25
+}, {
+"PropertyName": "fireNum",
+"Value": 3.0
+}],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 740,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPeaLilyPad"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "Delete",
+"Configuration": {}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaLilyPad"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaLilyPad"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPeaLilyPad"
+}, {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 220,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": 1.5,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 420,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String](["PlantPumpkin"]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "ChangePacket",
+"Configuration": {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"CanMowerMove": true,
+"DieEvent": [],
+"HitpointScale": 2.0,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 605,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [{
+"ActionId": "Delete",
+"Configuration": {}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPumpkinFireIce"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPumpkinFire"
+}
+}],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantPumpkin"
+}, {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 0,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantLilyPad"
+}, {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 300,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantTanglekelp"
+}, {
+"Override": {
+"CharacterOverride": {
+"AnimeSpeedScale": [-1.0, -1.0],
+"Armor": [],
+"DieEvent": [],
+"HitpointScale": -1.0,
+"Invisible": false,
+"PropertyChange": [],
+"Scale": -1.0,
+"SpawnEvent": [],
+"WalkSpeedScale": [-1.0, -1.0]
+},
+"Cost": 1200,
+"CostMultiple": -1.0,
+"CostRise": -1,
+"CoverCanDirectPlant": false,
+"Hypnoses": false,
+"IslimitGridNum": true,
+"PacketCooldown": -1.0,
+"PlantCover": Array[String]([]),
+"PressedActions": [],
+"StartingCooldown": -1.0,
+"Type": "NOONE",
+"UseSucceededActions": [],
+"WavePointCost": -1,
+"Weight": -1
+},
+"PacketName": "PlantJalaTorch"
+}],
+"PlantColumn": false
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 300.0,
+"MovingMethod": "Land",
+"Open": true,
+"SpawnInterval": 12.0,
+"SpawnNum": 50.0
+},
+&"Wave": {
+"BeginCol": 20.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.15,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {
+"DieEvent": [{
+"EventName": "SunCreate",
+"Value": {
+"FromPacket": false,
+"Num": 50.0
+}
+}]
+},
+"Wave": [{
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 1600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}]
+}, {
+"Dynamic": {
+"Point": 1600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}]
+}, {
+"Dynamic": {
+"Point": 2000.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2100.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3200.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3250.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3300.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3350.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3450.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3550.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3650.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3850.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4900.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 5000.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"BeginCol": 20.0,
+"Dynamic": [{}, {}, {}, {}, {}, {}, {}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.3,
+"MinNextWaveHealthPercentage": 0.15,
+"MowerUse": true,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 10.0,
+"SpawnOverride": {
+"DieEvent": [{
+"EventName": "SunCreate",
+"Value": {
+"FromPacket": false,
+"Num": 50.0
+}
+}]
+},
+"StormOpen": false,
+"Wave": [{
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": []
+}, {
+"Dynamic": {
+"Point": 1600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}]
+}, {
+"Dynamic": {
+"Point": 1600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}]
+}, {
+"Dynamic": {
+"Point": 2000.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2100.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 2700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3200.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3250.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3300.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3350.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3450.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 1.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3550.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3650.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3800.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 3850.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4400.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4500.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4600.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4700.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 7.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 3.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 4900.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 8.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 6.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}, {
+"Dynamic": {
+"Point": 5000.0,
+"ZombiePool": ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket", "ZombieDuck"]
+},
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Event": [],
+"Spawn": [{
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieJackson"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphinMJ"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieDolphiSN"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieFootballBlack"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieSnorkle"
+}, {
+"Line": -1.0,
+"Num": 5.0,
+"Zombie": "ZombieCaptain"
+}, {
+"Line": -1.0,
+"Num": 10.0,
+"Zombie": "ZombieDolphinrider"
+}]
+}]
+}
+map = "BackyardFull"
+backgroundMusic = "FireMode"
+firstRewardValue = "2000"
+packetBankMethod = 2
+sunManager = SubResource("Resource_wvfka")
+fogManager = SubResource("Resource_b6pcu")
+lookStarManager = SubResource("Resource_ti5ea")
+waveManager = SubResource("Resource_a6y28")
+packetBankList = [SubResource("Resource_2vcp3"), SubResource("Resource_xqogg"), SubResource("Resource_5k4vc"), SubResource("Resource_3r3jd"), SubResource("Resource_awmi2"), SubResource("Resource_4qtkc")]
+name = "Shooting_Level1_8"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "Фонтан превращений"
+levelNumber = 8
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

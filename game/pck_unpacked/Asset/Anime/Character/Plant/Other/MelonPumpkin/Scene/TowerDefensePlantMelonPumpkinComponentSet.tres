@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bqteo8wg3o74u"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_i1gui"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="2_n8lge"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_ru7ij"]
+[ext_resource type="Script" uid="uid://ccpgsyt10e5yd" path="res://Script/Component/TowerDefense/Character/CharacterTimerComponent/CharacterTimerComponentDefinition.cs" id="4_uf3s3"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_w0rr5"]
+[ext_resource type="Script" uid="uid://bqq3tx3dedomy" path="res://Script/Component/TowerDefense/Character/MousePressComponent/MousePressComponentDefinition.cs" id="6_0sexo"]
+
+[sub_resource type="Resource" id="Resource_02wm1"]
+script = ExtResource("4_uf3s3")
+timerDictionary = {"Grow": 10.0, "Check": 0.25}
+ComponentTypeId = "CharacterTimerComponent"
+DefinitionId = "builtin.component.melon_pumpkin.timer"
+InstanceId = "character.timer"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6zi2d"]
+size = Vector2(80, 64)
+
+[sub_resource type="Resource" id="Resource_buudm"]
+script = ExtResource("5_w0rr5")
+Geometry = SubResource("RectangleShape2D_6zi2d")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -12)
+
+[sub_resource type="Resource" id="Resource_n910n"]
+script = ExtResource("6_0sexo")
+clickShape = SubResource("Resource_buudm")
+enableDoublePress = false
+ComponentTypeId = "MousePressComponent"
+DefinitionId = "builtin.component.melon_pumpkin.click"
+InstanceId = "character.mouse_press"
+[resource]
+script = ExtResource("1_i1gui")
+ParentSet = ExtResource("3_ru7ij")
+Components = Array[ExtResource("2_n8lge")]([SubResource("Resource_02wm1"), SubResource("Resource_n910n")])

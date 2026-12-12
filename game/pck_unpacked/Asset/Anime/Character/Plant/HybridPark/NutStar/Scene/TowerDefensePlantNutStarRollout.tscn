@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://8k08fsi7uapi"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_plant"]
+[ext_resource type="Script" uid="uid://bxsc7psci6lli" path="res://Asset/Anime/Character/Plant/HybridPark/NutStar/Scene/TowerDefensePlantNutStarRollout.cs" id="2_script"]
+[ext_resource type="Resource" uid="uid://cbm8lj1iqtmxx" path="res://Asset/Anime/Character/Plant/HybridPark/NutStar/Config/TowerDefensePlantNutStarRollout.tres" id="3_config"]
+[ext_resource type="Resource" uid="uid://cbrw5f534itl0" path="res://Asset/Anime/Character/Plant/HybridPark/NutStar/Scene/TowerDefensePlantNutStarRolloutComponentSet.tres" id="4_components"]
+[ext_resource type="PackedScene" uid="uid://bn4xlafsr03e" path="res://Asset/Anime/Character/Plant/HybridPark/NutStar/NutStarRollout.tscn" id="5_sprite"]
+
+[node name="TowerDefensePlantNutStarRollout" node_paths=PackedStringArray("sprite") instance=ExtResource("1_plant")]
+script = ExtResource("2_script")
+config = ExtResource("3_config")
+ComponentSet = ExtResource("4_components")
+sprite = NodePath("SpriteGroup/TransformPoint/NutStarRollout")
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(0, 41)
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 30)
+texture = null
+
+[node name="NutStarRollout" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_sprite")]
+position = Vector2(0, -31)

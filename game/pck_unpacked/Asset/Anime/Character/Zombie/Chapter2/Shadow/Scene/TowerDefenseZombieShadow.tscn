@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cpmd7kfms67yv"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_dhgkj"]
+[ext_resource type="Script" uid="uid://c8c2vd4puajvk" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Scene/TowerDefenseZombieShadow.cs" id="2_4g3h2"]
+[ext_resource type="Resource" uid="uid://bcgvhwmu1020r" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Config/TowerDefenseZombieShadow.tres" id="3_4g3h2"]
+[ext_resource type="Resource" uid="uid://1cogj8ner6h6" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/DamagePoint/Config/ZombieShadowDamagePointArm.tres" id="4_yryqs"]
+[ext_resource type="Resource" uid="uid://k8y20erfth8o" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/DamagePoint/Config/ZombieShadowDamagePointHead.tres" id="5_gxwfk"]
+[ext_resource type="Resource" uid="uid://cbjvmh71r1qfa" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Armor/Config/ZombieShadowArmorBucket.tres" id="6_xrxi7"]
+[ext_resource type="PackedScene" uid="uid://balyn7bceplb6" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/ZombieShadow.tscn" id="6_yryqs"]
+[ext_resource type="Resource" uid="uid://b3g1oxi2rpcdx" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Armor/Config/ZombieShadowArmorCone.tres" id="7_j2ej3"]
+[ext_resource type="Resource" uid="uid://dp6casqdcdfr4" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Armor/Config/ZombieShadowArmorHelmet.tres" id="8_n1d8g"]
+[ext_resource type="Resource" uid="uid://d45m6j8pimxa" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Armor/Config/ZombieShadowArmorBlackHelmet.tres" id="9_01l7y"]
+[ext_resource type="Resource" uid="uid://qy2pul4n7dsy" path="res://Asset/Anime/Character/Zombie/Chapter2/Shadow/Armor/Config/ZombieShadowArmorSpecialHelmet.tres" id="10_mho2q"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="12_j2ej3"]
+
+[node name="TowerDefenseZombieShadow" unique_id=1524170513 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_dhgkj")]
+script = ExtResource("2_4g3h2")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieShadow/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 20.0
+config = ExtResource("3_4g3h2")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieShadow")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_yryqs"),
+"BlackHelmet": ExtResource("9_01l7y"),
+"Bucket": ExtResource("6_xrxi7"),
+"Cone": ExtResource("7_j2ej3"),
+"Head": ExtResource("5_gxwfk"),
+"Helmet": ExtResource("8_n1d8g"),
+"SpecialHelmet": ExtResource("10_mho2q")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieShadow/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieShadow/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieShadow" parent="SpriteGroup/TransformPoint" index="0" unique_id=807062470 instance=ExtResource("6_yryqs")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieShadow" index="0"]
+trueFrameRate = 180.0
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieShadow" index="1"]
+drawLayerId = -2
+position = Vector2(-15.408846, -44.08899)
+rotation = -0.07818104
+scale = Vector2(0.79978496, 0.79978496)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieShadow" index="2"]
+position = Vector2(3.8993711, 2.0983658)
+rotation = -0.052687123
+scale = Vector2(0.7997579, 0.7997579)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieShadow" index="3"]
+position = Vector2(-40, -80)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1243304301 instance=ExtResource("12_j2ej3")]
+visible = false
+position = Vector2(-2, -37)
+trueFrameRate = 180.0
+
+[editable path="SpriteGroup/TransformPoint/ZombieShadow"]

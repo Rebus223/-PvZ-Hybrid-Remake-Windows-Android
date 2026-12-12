@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://dl32dw4rgbith"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_m3z2x"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="2_94uvu"]
+[ext_resource type="PackedScene" uid="uid://cmsxn3ejrv6t8" path="res://Prefab/Particles/Explosion/SpikeBombExplosion/SpikeBombExplosion.tscn" id="3_ch4t2"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="4_eq9jq"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_8euoc"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="6_k0fr5"]
+
+[sub_resource type="Resource" id="7_ngaui"]
+script = ExtResource("2_94uvu")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="8_vdkjg"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="9_g1arp"]
+script = ExtResource("5_8euoc")
+Geometry = SubResource("8_vdkjg")
+
+[resource]
+script = ExtResource("4_eq9jq")
+spritePath = NodePath("SpriteGroup/TransformPoint/SpikeBomb")
+explodeEvent = Array[ExtResource("1_m3z2x")]([SubResource("7_ngaui")])
+explodeEffect = ExtResource("3_ch4t2")
+explodeShape = SubResource("9_g1arp")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.hybridpark.spikebomb.scene.towerdefenseplantspikebomb.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("6_k0fr5")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

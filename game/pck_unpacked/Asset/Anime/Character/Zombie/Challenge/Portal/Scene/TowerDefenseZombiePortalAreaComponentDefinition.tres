@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterAabbAreaComponentDefinition" format=3 uid="uid://by5tbcq6pof57"]
+
+[ext_resource type="Script" uid="uid://8sqrqrup4i58" path="res://Script/Component/TowerDefense/Character/CharacterAabbAreaComponent/CharacterAabbAreaComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="2_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal_query"]
+size = Vector2(72.5, 77)
+
+[sub_resource type="Resource" id="AabbShape2DResource_portal_query"]
+script = ExtResource("2_shape")
+Geometry = SubResource("RectangleShape2D_portal_query")
+LocalTransform = Transform2D(1, 0, 0, 1, -6.25, 0.5)
+
+[resource]
+script = ExtResource("1_definition")
+shapeResources = Array[ExtResource("2_shape")]([SubResource("AabbShape2DResource_portal_query")])
+collisionLayer = 0
+collisionMask = 3
+ComponentTypeId = "CharacterAabbAreaComponent"
+DefinitionId = "builtin.component.character_aabb_area.zombie.portal"
+InstanceId = "character.aabb_area.0"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"Area2D"])

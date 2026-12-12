@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dhjljfscjp4jw"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_imltn"]
+[ext_resource type="Script" uid="uid://csw6md7d8p33w" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Scene/BlackGloomShroom/TowerDefenseZombieFootballBlackGloomShroom.cs" id="2_adeqt"]
+[ext_resource type="Resource" uid="uid://cw43id6ynffo5" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Config/TowerDefenseZombieFootballBlackGloomShroom.tres" id="3_46loo"]
+[ext_resource type="Resource" uid="uid://b8w8htp4yuf7k" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/DamagePoint/Config/ZombieFootballDamagePointArm.tres" id="4_vjayx"]
+[ext_resource type="Resource" uid="uid://d0c6qmcgnjnb0" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/DamagePoint/Config/ZombieFootballDamagePointHead.tres" id="6_bau73"]
+[ext_resource type="Resource" uid="uid://dedieta5uv0ct" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Armor/Config/ZombieFootballGloomShroomArmorHelmet.tres" id="6_qwffp"]
+[ext_resource type="Resource" uid="uid://bdqvjthyoys55" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Armor/Config/ZombieFootballGloomShroomArmorBlackHelmet.tres" id="7_unube"]
+[ext_resource type="PackedScene" uid="uid://co7x7udagux7a" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Sprite/BlackGloomShroom/ZombieFootballBlackGloomShroom.tscn" id="8_46loo"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Football/Scene/BlackGloomShroom/TowerDefenseZombieFootballBlackGloomShroomComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="ButterSlotScript"]
+
+[node name="TowerDefenseZombieFootballBlackGloomShroom" unique_id=598906549 node_paths=PackedStringArray("sprite", "headSlot", "butterSlot") instance=ExtResource("1_imltn")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_adeqt")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 2.0
+walkSpeedScale = 2.0
+swimAnimeClip = "Swim"
+dieWaterAnimeClip = "SwimDeath"
+garlicReplace = "Zombie_football_head.png"
+config = ExtResource("3_46loo")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/HeadSlot")
+butterSlot = NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/ButterSlot")
+damagePart = {
+"Arm": ExtResource("4_vjayx"),
+"BlackHelmet": ExtResource("7_unube"),
+"Head": ExtResource("6_bau73"),
+"Helmet": ExtResource("6_qwffp")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/HelmentSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom/HelmentSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieFootballBlackGloomShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=859133807 instance=ExtResource("8_46loo")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom" index="0" unique_id=795001496]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom" index="1" unique_id=1859030246]
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom" index="2" unique_id=1454029380]
+
+[node name="HelmentSlot" parent="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom" index="3" unique_id=137893895]
+
+[node name="ButterSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom"]
+script = ExtResource("ButterSlotScript")
+followSlotId = 17
+drawLayerId = -2
+offset = Vector2(35.27, 4.78)
+
+[editable path="SpriteGroup/TransformPoint/ZombieFootballBlackGloomShroom"]

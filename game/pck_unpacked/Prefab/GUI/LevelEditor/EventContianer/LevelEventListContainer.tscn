@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckl0f8r55y857"]
+
+[ext_resource type="Script" uid="uid://bss7jjw8x8edk" path="res://Prefab/GUI/LevelEditor/EventContianer/LevelEventListContainer.cs" id="1_xt88s"]
+[ext_resource type="PackedScene" uid="uid://bml60wmq62jay" path="res://Prefab/GUI/Button/MainButton.tscn" id="3_5uwqj"]
+[ext_resource type="FontFile" uid="uid://coqskwlqtnypf" path="res://Asset/Font/fzkt.ttf" id="4_ru_font"]
+
+[sub_resource type="Theme" id="Theme_event_list_ru"]
+default_font = ExtResource("4_ru_font")
+default_font_size = 16
+
+[node name="LevelEventListContainer" type="ScrollContainer"]
+theme = SubResource("Theme_event_list_ru")
+offset_right = 288.0
+offset_bottom = 82.0
+scroll_deadzone = 20
+script = ExtResource("1_xt88s")
+
+[node name="VboxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VboxContainer"]
+layout_mode = 2
+mouse_filter = 1
+text = "События инициализации"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EventContainer" type="VBoxContainer" parent="VboxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddEventButton" parent="VboxContainer" instance=ExtResource("3_5uwqj")]
+layout_mode = 2
+text = "Добавить событие"
+

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://c5fof2rpt6r4w"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_ska12"]
+[ext_resource type="Script" uid="uid://cku6pnq7ie2lt" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Scene/TowerDefenseZombiePogoballSquash.cs" id="2_jvjci"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_1m3sl"]
+[ext_resource type="Resource" uid="uid://dho2yd7aijqlc" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Config/TowerDefenseZombiePogoballSquash.tres" id="3_i1cbb"]
+[ext_resource type="Resource" uid="uid://cvd75ynr5ql82" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/DamagePoint/Config/ZombiePogoballSquashDamagePointArm.tres" id="4_xiy4f"]
+[ext_resource type="Script" uid="uid://dmrnglobprwjy" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSmashHurt.cs" id="5_1qk7m"]
+[ext_resource type="Resource" uid="uid://b0jl0wmtaivs" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/DamagePoint/Config/ZombiePogoballSquashDamagePointHead.tres" id="8_f1ehk"]
+[ext_resource type="Resource" uid="uid://col3581wwgrnb" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Armor/Config/ZombiePogoballSquashArmorBlackHelmet.tres" id="8_thpsr"]
+[ext_resource type="Resource" uid="uid://brnnnd73ddjyu" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Armor/Config/ZombiePogoballSquashArmorBucket.tres" id="9_4sng2"]
+[ext_resource type="Resource" uid="uid://dplcjlaodyhl7" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Armor/Config/ZombiePogoballSquashArmorCone.tres" id="10_7otul"]
+[ext_resource type="Resource" uid="uid://dgu2k7181r8qq" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Armor/Config/ZombiePogoballSquashArmorHelmet.tres" id="11_7f43f"]
+[ext_resource type="PackedScene" uid="uid://cqo8thljucr4g" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/ZombiePogoballSquash.tscn" id="12_1ruph"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="13_wuvsw"]
+[ext_resource type="Resource" uid="uid://bjpefjqge8sp" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Scene/TowerDefenseZombiePogoballSquashStateMachine.tres" id="99_state_machine"]
+[ext_resource type="Resource" uid="uid://pk257a8tq0ol" path="res://Asset/Anime/Character/Zombie/Challenge/PogoballSquash/Scene/TowerDefenseZombiePogoballSquashComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[sub_resource type="Resource" id="Resource_2n2di"]
+script = ExtResource("5_1qk7m")
+metadata/_custom_type_script = "uid://dmrnglobprwjy"
+
+[sub_resource type="Resource" id="Resource_k3sm7"]
+script = ExtResource("5_1qk7m")
+metadata/_custom_type_script = "uid://dmrnglobprwjy"
+
+[node name="TowerDefenseZombiePogoballSquash" unique_id=2076286401 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_ska12")]
+script = ExtResource("2_jvjci")
+eventList = Array[ExtResource("3_1m3sl")]([SubResource("Resource_2n2di")])
+squashEventList = Array[ExtResource("3_1m3sl")]([SubResource("Resource_k3sm7")])
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/ZombieDuckytube")
+waterLineSprite = NodePath("ZombieWaterLine")
+waterHeight = 30.0
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+ComponentSet = ExtResource("AttackComponentSet")
+idleAnimeClip = "Pogo"
+config = ExtResource("3_i1cbb")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_xiy4f"),
+"BlackHelmet": ExtResource("8_thpsr"),
+"Bucket": ExtResource("9_4sng2"),
+"Cone": ExtResource("10_7otul"),
+"Head": ExtResource("8_f1ehk"),
+"Helmet": ExtResource("11_7f43f")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/HeadSlot"),
+"PogoBallSquash": NodePath("SpriteGroup/TransformPoint/ZombiePogoballSquash/PogoSlot")
+}
+currentArmor = Array[String](["PogoBallSquash"])
+currentCustom = Array[String]([])
+gravity = 490.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombiePogoballSquash" parent="SpriteGroup/TransformPoint" index="0" unique_id=1279910592 instance=ExtResource("12_1ruph")]
+position = Vector2(-23, -44)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="0" unique_id=1936165427]
+position = Vector2(-35.459442, -68.78764)
+rotation = -0.41087443
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="1" unique_id=1041720530]
+position = Vector2(-7.5, -53.424477)
+rotation = -0.02087714
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="2" unique_id=1419542342]
+position = Vector2(-11.894606, -48.31964)
+rotation = -0.16087444
+scale = Vector2(0.7992786, 0.7992786)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="3" unique_id=662838587]
+position = Vector2(7.344986, -13.602998)
+rotation = 0.87320304
+scale = Vector2(0.68030506, 0.8076413)
+skew = 0.06676662
+
+[node name="PogoSlot" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="4" unique_id=1446300196]
+position = Vector2(-16.354763, 16.7628)
+rotation = 0.0
+scale = Vector2(0.8300461, 0.740945)
+skew = 0.02050829
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePogoballSquash" index="5" unique_id=1114298737]
+position = Vector2(-40, -80)
+
+[node name="ZombieWaterLine" parent="." index="3" unique_id=634896316 instance=ExtResource("13_wuvsw")]
+visible = false
+position = Vector2(11, 16)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombiePogoballSquash"]

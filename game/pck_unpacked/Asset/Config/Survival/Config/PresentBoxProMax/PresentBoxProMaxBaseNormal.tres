@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelSurvivalConfig" format=3 uid="uid://barnpyv7vartf"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Survival/Config/PresentBoxProMax/PresentBoxProMaxBaseNormal.json" id="1_tlw5m"]
+[ext_resource type="Script" uid="uid://huks85pqdgqb" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalConfig.cs" id="2_1oo6m"]
+[ext_resource type="Script" uid="uid://bru304ldtwq3e" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalZombiePoolRoundAddConfig.cs" id="3_w7gmw"]
+
+[sub_resource type="Resource" id="Resource_uq358"]
+script = ExtResource("3_w7gmw")
+round = 1
+zombieList = ["ZombieNormalBucket", "ZombiePaper", "ZombieSleeper"]
+
+[sub_resource type="Resource" id="Resource_uqjfn"]
+script = ExtResource("3_w7gmw")
+round = 2
+zombieList = ["ZombieNormalScreendoor", "ZombieFootball", "ZombieJackson", "ZombiePolevaulter"]
+
+[resource]
+script = ExtResource("2_1oo6m")
+json = ExtResource("1_tlw5m")
+roundDayNightChange = true
+roundLimit = 3
+pointIncrementPerWave = 145
+pointIncrementPerBigWave = 215
+pointIncrementPerRound = 240
+pointMax = 40000
+pointBigWaveScale = 0.5
+zombiePoolRoundAdd = Array[ExtResource("3_w7gmw")]([SubResource("Resource_uq358"), SubResource("Resource_uqjfn")])

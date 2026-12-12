@@ -1,0 +1,41 @@
+[gd_scene format=4 uid="uid://bswxawtdrh3h4"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_anm5x"]
+[ext_resource type="Script" uid="uid://b7eg06covjoii" path="res://Asset/Anime/Character/Plant/Other/CherryBean/Scene/TowerDefensePlantCherryBean.cs" id="2_mddta"]
+[ext_resource type="Resource" uid="uid://dddt6un6r2yvw" path="res://Asset/Anime/Character/Plant/Other/CherryBean/Config/TowerDefensePlantCherryBean.tres" id="3_ole6u"]
+[ext_resource type="PackedScene" uid="uid://dx2pshgic6hdf" path="res://Asset/Anime/Character/Plant/Other/CherryBean/CherryBean.tscn" id="4_gdth0"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/CherryBean/Scene/TowerDefensePlantCherryBeanComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_ga8q3"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="8_bg8ml"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="9_honkf"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("8_bg8ml")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefensePlantCherryBean" unique_id=966907818 node_paths=PackedStringArray("sprite") instance=ExtResource("1_anm5x")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+showHealthOffset = Vector2(0, -30)
+z_index = -9
+script = ExtResource("2_mddta")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_ole6u")
+sprite = NodePath("SpriteGroup/TransformPoint/CherryBean")
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-0.5, -4)
+
+[node name="CherryBean" parent="SpriteGroup/TransformPoint" index="0" unique_id=1619613087 instance=ExtResource("4_gdth0")]
+position = Vector2(0.5, -26)
+trueFrameRate = 180.0
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false])

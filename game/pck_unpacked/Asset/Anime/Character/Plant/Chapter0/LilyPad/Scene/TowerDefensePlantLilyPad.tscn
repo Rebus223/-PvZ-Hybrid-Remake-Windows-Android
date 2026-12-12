@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cb32lgtm8ebf7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_eksx2"]
+[ext_resource type="Script" uid="uid://cmqbxaqyhbn5u" path="res://Asset/Anime/Character/Plant/Chapter0/LilyPad/Scene/TowerDefensePlantLilyPad.cs" id="2_a87up"]
+[ext_resource type="Resource" uid="uid://c71vmd72n60v6" path="res://Asset/Anime/Character/Plant/Chapter0/LilyPad/Config/TowerDefensePlantLilyPad.tres" id="3_6a7ox"]
+[ext_resource type="PackedScene" uid="uid://k4i0khnkhvmq" path="res://Asset/Anime/Character/Plant/Chapter0/LilyPad/LilyPad.tscn" id="4_0xnxx"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_h1thu"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter0/LilyPad/Scene/TowerDefensePlantLilyPadComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantLilyPad" node_paths=PackedStringArray("sprite") instance=ExtResource("1_eksx2")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_a87up")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_6a7ox")
+sprite = NodePath("SpriteGroup/TransformPoint/LilyPad")
+itemLayer = 2
+
+[node name="TransformPoint" parent="SpriteGroup" index="1"]
+position = Vector2(-0.5, 52.5)
+
+[node name="LilyPad" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_0xnxx")]
+position = Vector2(0.5, -52.5)
+offset = Vector2(-40, -19.017576)
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/LilyPad" index="0"]
+script = ExtResource("5_h1thu")
+followSlotId = 1
+useScale = false
+Layer = 1
+drawLayerId = 1
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/LilyPad/PotSlot" index="0"]
+position = Vector2(41.35, 10.1448)
+
+[node name="ShadowSprite" parent="." index="3"]
+z_index = -10
+position = Vector2(0, 24)
+scale = Vector2(0.821918, 0.77551)
+texture = null

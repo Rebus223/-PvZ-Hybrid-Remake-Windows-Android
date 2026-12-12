@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bgounjw3mkn8m"]
+
+[ext_resource type="Script" uid="uid://bbovylek0fvk" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/Scene/TowerDefenseZombieEvoker.cs" id="r_5n36h"]
+[ext_resource type="Resource" uid="uid://bwxtccmme2fqg" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/Config/TowerDefenseZombieEvoker.tres" id="r_9k01n"]
+[ext_resource type="Resource" uid="uid://c6b3ahfek7b1m" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/DamagePoint/Config/ZombieEvokerDamagePointHead.tres" id="r_b2c7n"]
+[ext_resource type="PackedScene" uid="uid://dyrtqh643f2nc" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/ZombieEvoker.tscn" id="r_hhp1l"]
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_qicz3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/Scene/TowerDefenseZombieEvokerComponentSet.tres" id="r_set01"]
+[ext_resource type="Resource" uid="uid://damaeuog8b0lf" path="res://Asset/Anime/Character/Zombie/Chapter10/Evoker/Scene/TowerDefenseZombieEvokerStateMachine.tres" id="r_ssi72"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="r_water"]
+
+[node name="TowerDefenseZombieEvoker" unique_id=2096460159 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("r_qicz3")]
+script = ExtResource("r_5n36h")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieEvoker/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+MainStateMachineDefinition = ExtResource("r_ssi72")
+ComponentSet = ExtResource("r_set01")
+config = ExtResource("r_9k01n")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieEvoker")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieEvoker/HeadSlot")
+damagePart = {
+"Head": ExtResource("r_b2c7n")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieEvoker/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieEvoker/HeadSlot")
+}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ZombieEvoker" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=995369090 instance=ExtResource("r_hhp1l")]
+position = Vector2(-16, -42)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieEvoker" index="0" unique_id=1061625800]
+position = Vector2(-36.959846, -130.68727)
+rotation = 0.0020625335
+scale = Vector2(0.8499164, 0.8499164)
+followSlotId = 21
+drawLayerId = -2
+offset = Vector2(28, 30)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieEvoker" index="1" unique_id=1435095395]
+position = Vector2(1.1864395, -94.799934)
+rotation = 0.028560001
+scale = Vector2(0.8499888, 0.84998876)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieEvoker" index="3" unique_id=1956536430]
+position = Vector2(-14.65173, -101.82156)
+rotation = -0.0018881517
+offset = Vector2(-4.625, 50)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="1" unique_id=1600000002 instance=ExtResource("r_water")]
+visible = false
+position = Vector2(-5, -55)
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieEvoker"]

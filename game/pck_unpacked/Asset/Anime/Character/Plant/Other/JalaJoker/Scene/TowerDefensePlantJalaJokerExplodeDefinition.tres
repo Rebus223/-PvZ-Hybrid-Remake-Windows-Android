@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://by2uwrd37wk5t"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_uni4t"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="8_hnxfg"]
+[ext_resource type="Script" uid="uid://cyitbexj6bhrt" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffButter.cs" id="9_77hf3"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="10_svbrn"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_wkh1v"]
+script = ExtResource("9_77hf3")
+time = 4.0
+metadata/_custom_type_script = "uid://cyitbexj6bhrt"
+
+[sub_resource type="Resource" id="Resource_l82hl"]
+script = ExtResource("10_svbrn")
+buffList = Array[ExtResource("8_hnxfg")]([SubResource("Resource_wkh1v")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/JalaJoker")
+explodeAnimeTimeScale = 1.25
+explodeMethod = "Cross"
+explodeAudio = ""
+explodeEvent = Array[ExtResource("7_uni4t")]([SubResource("Resource_l82hl")])
+explodeShape = SubResource("ExplodePreviewShape")
+explodeJalaOffset = Array[int]([0])
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.jalajoker.scene.towerdefenseplantjalajoker.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

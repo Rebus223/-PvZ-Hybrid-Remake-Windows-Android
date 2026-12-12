@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://cdjtl6cak44im"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+
+[sub_resource type="Resource" id="State_root"]
+script = ExtResource("2_state")
+StableId = "dancing.root"
+DisplayName = &"Root"
+Kind = 1
+InitialChildId = "dancing.idle"
+
+[sub_resource type="Resource" id="State_idle"]
+script = ExtResource("2_state")
+StableId = "dancing.idle"
+DisplayName = &"Idle"
+ParentId = "dancing.root"
+
+[sub_resource type="Resource" id="State_moon_walk"]
+script = ExtResource("2_state")
+StableId = "dancing.moon_walk"
+DisplayName = &"MoonWalk"
+ParentId = "dancing.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_dance"]
+script = ExtResource("2_state")
+StableId = "dancing.dance"
+DisplayName = &"Dance"
+ParentId = "dancing.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_point"]
+script = ExtResource("2_state")
+StableId = "dancing.point"
+DisplayName = &"Point"
+ParentId = "dancing.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Transition_idle"]
+script = ExtResource("3_transition")
+StableId = "dancing.to_idle"
+SourceStateId = "dancing.root"
+TargetStateId = "dancing.idle"
+EventName = &"ToIdle"
+
+[sub_resource type="Resource" id="Transition_moon_walk"]
+script = ExtResource("3_transition")
+StableId = "dancing.to_moon_walk"
+SourceStateId = "dancing.root"
+TargetStateId = "dancing.moon_walk"
+EventName = &"ToMoonWalk"
+DeclarationOrder = 1
+
+[sub_resource type="Resource" id="Transition_dance"]
+script = ExtResource("3_transition")
+StableId = "dancing.to_dance"
+SourceStateId = "dancing.root"
+TargetStateId = "dancing.dance"
+EventName = &"ToDance"
+DeclarationOrder = 2
+
+[sub_resource type="Resource" id="Transition_point"]
+script = ExtResource("3_transition")
+StableId = "dancing.to_point"
+SourceStateId = "dancing.root"
+TargetStateId = "dancing.point"
+EventName = &"ToPoint"
+DeclarationOrder = 3
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.component.dancing"
+RootStateId = "dancing.root"
+States = Array[ExtResource("2_state")]([SubResource("State_root"), SubResource("State_idle"), SubResource("State_moon_walk"), SubResource("State_dance"), SubResource("State_point")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_idle"), SubResource("Transition_moon_walk"), SubResource("Transition_dance"), SubResource("Transition_point")])

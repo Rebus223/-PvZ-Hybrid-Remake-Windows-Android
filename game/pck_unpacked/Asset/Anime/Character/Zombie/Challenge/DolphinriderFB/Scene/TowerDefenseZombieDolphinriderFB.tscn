@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://byi6gs68jqtn7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="Resource_53wgo"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="Resource_scda5"]
+[ext_resource type="Script" uid="uid://77fey6r70la3" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/Scene/TowerDefenseZombieDolphinriderFB.cs" id="Resource_rnyrq"]
+[ext_resource type="Resource" uid="uid://cjj0x0o5043q8" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/Config/TowerDefenseZombieDolphinriderFB.tres" id="Resource_kg45g"]
+[ext_resource type="Resource" uid="uid://b8ey0wvmxk87y" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/DamagePoint/Config/ZombieDolphinriderFBDamagePointArm.tres" id="Resource_56l9l"]
+[ext_resource type="PackedScene" uid="uid://brfdajpjx8whg" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/ZombieDolphinriderFB.tscn" id="Resource_mgmev"]
+[ext_resource type="Resource" uid="uid://cg6xfsm1qrlq" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/DamagePoint/Config/ZombieDolphinriderFBDamagePointHead.tres" id="Resource_h8hnp"]
+[ext_resource type="Resource" uid="uid://cu55ueqarmjpp" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/Armor/Config/ZombieDolphinriderFBArmorHelmet.tres" id="Resource_n8rpk"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/Scene/TowerDefenseZombieDolphinriderFBStateMachine.tres" id="Resource_tc1fz"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/DolphinriderFB/Scene/TowerDefenseZombieDolphinriderFBComponentSet.tres" id="Resource_onaac"]
+[node name="TowerDefenseZombieDolphinriderFB" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("Resource_scda5")]
+ComponentSet = ExtResource("Resource_onaac")
+script = ExtResource("Resource_rnyrq")
+HitBoxDefinition = ExtResource("Resource_53wgo")
+MainStateMachineDefinition = ExtResource("Resource_tc1fz")
+walkSpeedScale = 1.5
+inSwimAnimeClipScale = 0.5
+useAttackDps = false
+walkAnimeClip = "DolphinWalk"
+inSwimAnimeClip = "JumpInWater"
+swimAnimeClip = "SwimWalk"
+attackAnimeClip = "DolphinAttack"
+attackWaterAnimeClip = "SwimEat"
+dieAnimeClip = "Death"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = -10.0
+config = ExtResource("Resource_kg45g")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDolphinriderFB")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDolphinriderFB/HeadSlot")
+damagePart = {
+"Arm": ExtResource("Resource_56l9l"),
+"Head": ExtResource("Resource_h8hnp"),
+"Helmet": ExtResource("Resource_n8rpk"),
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDolphinriderFB/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDolphinriderFB/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieDolphinriderFB/HeadSlot"),
+}
+currentArmor = Array[String](["Helmet"])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieDolphinriderFB" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_mgmev")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinriderFB" index="0"]
+drawLayerId = -2
+position = Vector2(-21.670948, -46.037994)
+rotation = -0.012609525
+scale = Vector2(0.7999319, 0.7999319)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinriderFB" index="1"]
+position = Vector2(21.461746, -11.214046)
+rotation = -0.01065749
+scale = Vector2(0.7999041, 0.7999041)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieDolphinriderFB" index="2"]
+position = Vector2(-64.16, 18)
+
+[editable path="SpriteGroup/TransformPoint/ZombieDolphinriderFB"]

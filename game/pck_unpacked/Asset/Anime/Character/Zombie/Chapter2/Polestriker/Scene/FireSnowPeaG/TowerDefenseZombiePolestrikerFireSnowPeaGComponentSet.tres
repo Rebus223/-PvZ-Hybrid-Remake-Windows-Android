@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://ck2ufcvq7aan5"]
+
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="1_5eqo2"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_efopa"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_5hwyb"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="4_euwhp"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_2spla"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_r14me"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="7_f0t3t"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="8_gsi67"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="9_ypfck"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="10_gyqqu"]
+[ext_resource type="Resource" uid="uid://dnlg52gg6lvm7" path="res://Asset/Anime/Character/Zombie/Chapter2/Polestriker/Scene/TowerDefenseZombiePolestrikerComponentSet.tres" id="11_66hf6"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="12_eihwf"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/Polestriker/Scene/FireSnowPeaG/TowerDefenseZombiePolestrikerFireSnowPeaGMousePressComponentDefinition.tres" id="13_mouse_press"]
+
+[sub_resource type="Resource" id="Resource_jngxf"]
+script = ExtResource("2_efopa")
+TargetPosition = Vector2(-2000, 0)
+
+[sub_resource type="Resource" id="Resource_yjv8s"]
+script = ExtResource("2_efopa")
+
+[sub_resource type="Resource" id="Resource_bhcbw"]
+script = ExtResource("7_f0t3t")
+projectileName = &"FirePea"
+baseDamage = 40.0
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_xc0tg"]
+script = ExtResource("8_gsi67")
+projectileData = SubResource("Resource_bhcbw")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_nqk7o"]
+script = ExtResource("4_euwhp")
+projectile = SubResource("Resource_xc0tg")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_nnjam"]
+script = ExtResource("7_f0t3t")
+projectileName = &"SnowPea"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_ar3ta"]
+script = ExtResource("8_gsi67")
+projectileData = SubResource("Resource_nnjam")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_wiln3"]
+script = ExtResource("4_euwhp")
+projectile = SubResource("Resource_ar3ta")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_03gs5"]
+script = ExtResource("9_ypfck")
+speed = -300.0
+projectileFlip = true
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_nngde"]
+script = ExtResource("9_ypfck")
+checkProjectileId = 1
+firePosId = 1
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_4e1dn"]
+script = ExtResource("10_gyqqu")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ZombiePolestriker/HeadRight/Marker2D"), NodePath("SpriteGroup/TransformPoint/ZombiePolestriker/HeadLeft/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ZombiePolestriker/HeadRight")
+spliceSpritePaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ZombiePolestriker/HeadLeft")])
+checkRayResources = Array[ExtResource("2_efopa")]([SubResource("Resource_jngxf"), SubResource("Resource_yjv8s")])
+fireEventName = "flame_fire"
+fireAnimeClipsArray = Array[String](["FlameHeadFire"])
+fireAnimeClips = "FlameHeadFire"
+fireAnimeTimeScale = 6.0
+spliceIdleAnimeClips = "FlameHeadIdle"
+isSpliceSprite = true
+spliceSpriteFireAnimeClipsList = Array[String](["CodeHeadFire"])
+spliceSpriteIdleAnimeClipsList = Array[String](["CodeHeadIdle"])
+fireNum = 4
+fireCheckList = Array[ExtResource("4_euwhp")]([SubResource("Resource_nqk7o"), SubResource("Resource_wiln3")])
+fireProjectileList = Array[ExtResource("9_ypfck")]([SubResource("Resource_03gs5"), SubResource("Resource_nngde")])
+lockProjectileGridY = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.zombie.polestriker.firesnowpeag"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("1_5eqo2")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("12_eihwf")
+ParentSet = ExtResource("11_66hf6")
+Components = [SubResource("Resource_4e1dn"), ExtResource("13_mouse_press")]

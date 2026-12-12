@@ -1,0 +1,826 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelConfig" format=3 uid="uid://dis1incf57g0y"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Level/TowerDefense/Chapter10/Level10_15_D.json" id="1_sjzv4"]
+[ext_resource type="Script" uid="uid://ba76j1qc1ehmt" path="res://Registry/Battle/Feature/Event/Resource/TowerDefenseLevelEventBase.cs" id="2_pout1"]
+[ext_resource type="Script" uid="uid://dbpqspbkam44d" path="res://Resource/TowerDefense/Level/Fog/TowerDefenseLevelFogManagerConfig.cs" id="3_w9fty"]
+[ext_resource type="Script" uid="uid://elndp7rr41y0" path="res://Registry/Battle/Feature/LookStar/Resource/TowerDefenseLevelLookStarCheckConfig.cs" id="4_dudpj"]
+[ext_resource type="Script" uid="uid://ge6chewkhjqd" path="res://Resource/TowerDefense/Level/LookStar/TowerDefenseLevelLookStarManagerConfig.cs" id="5_g47q9"]
+[ext_resource type="Script" uid="uid://crdubirc3xofm" path="res://Resource/TowerDefense/Level/Packet/TowerDefenseLevelPacketConfig.cs" id="6_y8icf"]
+[ext_resource type="Script" uid="uid://d17gywmt3g3lb" path="res://Resource/TowerDefense/Level/PreSpawn/TowerDefenseLevelPreSpawnConfig.cs" id="7_6fap0"]
+[ext_resource type="Script" uid="uid://dfj86l56q1n8g" path="res://Resource/TowerDefense/Level/TowerDefenseLevelConfig.cs" id="11_snp8v"]
+[ext_resource type="Script" uid="uid://blrb5liskebi6" path="res://Resource/TowerDefense/Level/Sun/TowerDefenseLevelSunManagerConfig.cs" id="12_57nzl"]
+[ext_resource type="Script" uid="uid://br6kawt7m03sc" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelDynamicConfig.cs" id="13_nh54n"]
+[ext_resource type="Script" uid="uid://ctvkmai1q8sa6" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveManagerConfig.cs" id="14_9819h"]
+[ext_resource type="Script" uid="uid://c67uxwpu4jftb" path="res://Resource/TowerDefense/Level/Wave/TowerDefenseLevelWaveConfig.cs" id="15_vgnqx"]
+
+[sub_resource type="Resource" id="Resource_2rxr4"]
+script = ExtResource("3_w9fty")
+
+[sub_resource type="Resource" id="Resource_32eks"]
+script = ExtResource("5_g47q9")
+
+[sub_resource type="Resource" id="Resource_n51ab"]
+script = ExtResource("12_57nzl")
+
+[sub_resource type="Resource" id="Resource_et7hn"]
+script = ExtResource("14_9819h")
+flagWaveInterval = 5
+dynamic = Array[ExtResource("13_nh54n")]([])
+
+[resource]
+script = ExtResource("11_snp8v")
+data = ExtResource("1_sjzv4")
+featureData = Dictionary[StringName, Dictionary]({
+&"BGM": {
+"BackgroundMusic": "Loonboon"
+},
+&"Brain": {},
+&"Camera": {},
+&"Event": {
+"EventInit": [],
+"EventReady": [],
+"EventStart": []
+},
+&"Map": {
+"MapName": "MagicPoolNight"
+},
+&"Mower": {},
+&"NpcTalk": {
+"TalkName": "Level10_15Talk"
+},
+&"PacketPick": {},
+&"PreSpawn": {
+"Packet": [{
+"Name": "PlantLilyPad",
+"GridPos": [1.0, 1.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [1.0, 2.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [1.0, 3.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [1.0, 4.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [1.0, 5.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [2.0, 5.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [2.0, 4.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [2.0, 3.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [2.0, 2.0]
+}, {
+"Name": "PlantLilyPad",
+"GridPos": [2.0, 1.0]
+}]
+},
+&"Progress": {},
+&"RainMode": {
+"AliveTime": 30.0,
+"Interval": 7.0,
+"Packet": [{
+"Name": "PlantLilyPadMagic",
+"MaxMagnification": 0.1,
+"MaxNum": 15.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantLilyPadMagic",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 40.0
+}, {
+"Name": "PlantSunFlowerMagic",
+"MaxMagnification": 0.1,
+"MaxNum": 5.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantSunFlowerMagic",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 20.0
+}, {
+"Name": "PlantPeaShooterMagic",
+"MaxMagnification": 0.1,
+"MaxNum": 9.0,
+"MinMagnification": 3.0,
+"MinNum": 3.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantPeaShooterMagic",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 15.0
+}, {
+"Name": "PlantIceKelp",
+"MaxMagnification": 0.1,
+"MaxNum": 1.0,
+"MinMagnification": 2.0,
+"MinNum": 0.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantIceKelp",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 10.0
+}, {
+"Name": "PlantChomperMagic",
+"MaxMagnification": 0.1,
+"MaxNum": 1.0,
+"MinMagnification": 2.0,
+"MinNum": 0.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantChomperMagic",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 10.0
+}, {
+"Name": "PlantTallnutSurf",
+"MaxMagnification": 0.1,
+"MaxNum": 1.0,
+"MinMagnification": 2.0,
+"MinNum": 0.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantTallnutSurf",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 15.0
+}, {
+"Name": "PlantPumpkinFire",
+"MaxMagnification": 0.1,
+"MaxNum": 1.0,
+"MinMagnification": 2.0,
+"MinNum": 0.0,
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantPumpkinFire",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 10.0
+}, {
+"Name": "PlantScaredyShroomElf",
+"Override": {
+"CharacterOverride": {
+"SpawnEvent": [{
+"EventName": "PacketCreate",
+"Value": {
+"AliveTime": 15.0,
+"PacketName": "PlantScaredyShroomElf",
+"UseCost": true,
+"UsePacketBank": false
+}
+}]
+},
+"Cost": 0.0
+},
+"Weight": 25.0
+}],
+"PlantColumn": false,
+"Type": "Sun"
+},
+&"ScreenEffect": {
+"StormOpen": false,
+"PacketBankMethod": 4.0
+},
+&"Shovel": {},
+&"Sun": {
+"Begin": 500.0,
+"MovingMethod": "Land",
+"Open": true,
+"SpawnInterval": 12.0,
+"SpawnNum": 50.0
+},
+&"Wave": {
+"BeginCol": 20.0,
+"Dynamic": [{
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}, {
+"PointIncrementPerWave": 0.0,
+"StartingPoints": 0.0,
+"StartingWave": 0.0,
+"ZombiePool": []
+}],
+"FlagWaveInterval": 7.0,
+"FlagZombie": "ZombieFlag",
+"MaxNextWaveHealthPercentage": 0.15,
+"MinNextWaveHealthPercentage": 0.2,
+"SpawnColEnd": 20.0,
+"SpawnColStart": 5.0,
+"SpawnFrameBudgetMilliseconds": 6.0,
+"SpawnMaxCharactersPerFrame": 8.0,
+"SpawnOverride": {},
+"Wave": [{
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieGuardMage"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"Line": -1.0,
+"Num": 2.0,
+"Zombie": "ZombieNormal"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Green"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [{
+"EventName": "CoralTrioSpawn"
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Blue"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkle"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieGuardMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaperCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieFootball"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Green"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieGuardMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaperCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkle"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkleHelmet"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}]
+}, {
+"Event": [{
+"EventName": "CoralTrioSpawn"
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkle"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieCat"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkleHelmet"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Blue"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkle"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieFootball"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieGuardMage"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaperBucket"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieCat"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieCat"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 4.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 4.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}]
+}, {
+"Event": [],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieSnorkleHelmet"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 4.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 1.0,
+"SpawnEvent": [],
+"Zombie": "ZombieFootball"
+}, {
+"Line": -1.0,
+"Num": 4.0,
+"Zombie": "ZombieSnorkle"
+}]
+}, {
+"Event": [{
+"EventName": "RuneStorm",
+"Value": {
+"DurationMax": 5.0,
+"DurationMin": 5.0,
+"FormingDelay": 2.0,
+"Type": "Green"
+}
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieFootball"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 2.0,
+"SpawnEvent": [],
+"Zombie": "ZombieCat"
+}]
+}, {
+"Event": [{
+"EventName": "CoralTrioSpawn"
+}],
+"DynamicPlantfood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+"Spawn": [{
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieGuardMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieDivineMage"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormal"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombieNormalCone"
+}, {
+"DieEvent": [],
+"Line": -1.0,
+"Num": 3.0,
+"SpawnEvent": [],
+"Zombie": "ZombiePaper"
+}]
+}]
+}
+})
+processName = &"Wave"
+processData = {
+"MowerUse": true
+}
+talk = "Level10_15Talk"
+map = ""
+backgroundMusic = "Loonboon"
+firstRewardType = 1
+firstRewardValue = "PlantScaredyShroomElf"
+packetBankMethod = 4
+sunManager = SubResource("Resource_n51ab")
+fogManager = SubResource("Resource_2rxr4")
+lookStarManager = SubResource("Resource_32eks")
+waveManager = SubResource("Resource_et7hn")
+name = "Level10_15"
+description = "PLAYERS_TRIP_TO_MODERN"
+levelName = "PLAYERS_MORDEN_MAGICGARDEN_LEVEL_NAME"
+levelNumber = 15
+homeWorld = 1
+metadata/_custom_type_script = "uid://dfj86l56q1n8g"

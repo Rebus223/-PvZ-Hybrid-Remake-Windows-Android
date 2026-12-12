@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://da0mvtpbchhxn"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_0yewx"]
+[ext_resource type="Script" uid="uid://dorawsfrnousk" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Scene/PotatoMine/TowerDefenseZombieDiggerPotatoMine.cs" id="2_6v4ye"]
+[ext_resource type="Resource" uid="uid://cdccfxldo0wl" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Config/TowerDefenseZombieDiggerPotatoMine.tres" id="3_5bse8"]
+[ext_resource type="Resource" uid="uid://dybp4l4xkgwff" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/DamagePoint/Config/ZombieDiggerDamagePointArm.tres" id="4_vacdv"]
+[ext_resource type="Resource" uid="uid://ckrwasaouv8e1" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Armor/Config/ZombieDiggerArmorHardHat.tres" id="5_eo3q1"]
+[ext_resource type="Resource" uid="uid://dhatm2qs8qero" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/DamagePoint/Config/ZombieDiggerDamagePointHead.tres" id="6_gexem"]
+[ext_resource type="Resource" uid="uid://be1ppc3g7ejxi" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Armor/Config/ZombieDiggerArmorPick.tres" id="7_8ca22"]
+[ext_resource type="PackedScene" uid="uid://5x66b1akuqnv" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Sprite/PotatoMine/ZombieDiggerPotatoMine.tscn" id="8_lu3pu"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="14_vq150"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="15_anua4"]
+[ext_resource type="PackedScene" uid="uid://dqcu2ycvf4u72" path="res://Prefab/Particles/Explosion/MineExplosion/MineExplosion.tscn" id="16_rjwpd"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Scene/PotatoMine/TowerDefenseZombieDiggerPotatoMineStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter2/Digger/Scene/PotatoMine/TowerDefenseZombieDiggerPotatoMineComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_qy0fv"]
+script = ExtResource("15_anua4")
+type = "Mine"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefenseZombieDiggerPotatoMine" unique_id=28680171 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_0yewx")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_6v4ye")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+readyTime = 5.0
+walkSpeedScale = 0.5
+config = ExtResource("3_5bse8")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_vacdv"),
+"HardHat": ExtResource("5_eo3q1"),
+"Head": ExtResource("6_gexem"),
+"Pick": ExtResource("7_8ca22")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/ArmSlot"),
+"HardHat": NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/HardHatSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/HeadSlot"),
+"Pick": NodePath("SpriteGroup/TransformPoint/ZombieDiggerPotatoMine/PickSlot")
+}
+currentArmor = Array[String](["Pick"])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(6.000001, 42)
+scale = Vector2(1.0697676, 1.1666667)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieDiggerPotatoMine" parent="SpriteGroup/TransformPoint" index="0" unique_id=1607443479 instance=ExtResource("8_lu3pu")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine" index="0" unique_id=1330248961]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine" index="1" unique_id=142744396]
+drawLayerId = -2
+position = Vector2(-20.358402, -40.378418)
+rotation = -0.04738952
+scale = Vector2(0.7996159, 0.7996159)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine" index="2" unique_id=2010994946]
+position = Vector2(1.4707327, 5.215563)
+rotation = -0.013085093
+scale = Vector2(0.7996152, 0.82119757)
+
+[node name="HardHatSlot" parent="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine" index="3" unique_id=2034846501]
+position = Vector2(-17.779968, -55.484814)
+rotation = -0.00015048475
+scale = Vector2(0.7997934, 0.79980266)
+skew = -1.168251e-05
+
+[node name="PickSlot" parent="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine" index="4" unique_id=764984938]
+position = Vector2(-30.326883, 8.600355)
+rotation = -0.09343636
+scale = Vector2(0.79901546, 0.79901546)
+
+[editable path="SpriteGroup/TransformPoint/ZombieDiggerPotatoMine"]

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://co0sd5gegrvto"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_7ql4g"]
+[ext_resource type="PackedScene" uid="uid://djvfnrjg7vtqn" path="res://Prefab/Particles/Imitater/ImitaterCloud.tscn" id="2_44lio"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="3_8eegc"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="4_cytb8"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="5_coj5q"]
+
+[sub_resource type="RectangleShape2D" id="6_6h8c4"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="7_ghf0i"]
+script = ExtResource("4_cytb8")
+Geometry = SubResource("6_6h8c4")
+
+[resource]
+script = ExtResource("3_8eegc")
+spritePath = NodePath("SpriteGroup/TransformPoint/PresentNG")
+explodeAnimeClips = "Explode"
+explodeAnimeTimeScale = 2.0
+skipGameRunning = true
+checkIZM = false
+explodeUse = false
+reverseAudio = ""
+explodeAudio = ""
+explodeEffect = ExtResource("2_44lio")
+explodeShape = SubResource("7_ghf0i")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.special.presentng.scene.towerdefenseplantpresentng.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("5_coj5q")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

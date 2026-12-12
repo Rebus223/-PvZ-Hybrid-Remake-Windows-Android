@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://xkf32e8jglsv"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_cbx5s"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/ProduceComponent/Definitions/ScaredySunShroomProduceComponentDefinition.tres" id="3_produce"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/GrowUpComponent/GrowUpComponentDefinition.tres" id="4_grow"]
+[ext_resource type="Resource" uid="uid://bto2sts3huw20" path="res://Script/Component/TowerDefense/Character/ScaredComponent/Definitions/ScaredySunShroomDefinition.tres" id="5_scared"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="7_61vxn"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_xolsp"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="10_k2kbu"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_12_lw1by"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_13_3nyoh"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_14_x8x3p"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Fire_AabbRay2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_0dd74"]
+
+[sub_resource type="Resource" id="Fire_AabbRay2DResource_forward"]
+script = ExtResource("Fire_AabbRay2DResource")
+
+[sub_resource type="Resource" id="Fire_Resource_45f65"]
+script = ExtResource("Fire_script_0dd74")
+projectileName = &"Puff"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Fire_Resource_fps0"]
+script = ExtResource("Fire_13_3nyoh")
+projectileData = SubResource("Fire_Resource_45f65")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_3afal"]
+script = ExtResource("Fire_12_lw1by")
+projectile = SubResource("Fire_Resource_fps0")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_0love"]
+script = ExtResource("Fire_14_x8x3p")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ScaredySunShroom/AdobeAnimateSlot2/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ScaredySunShroom")
+checkRayResources = Array[ExtResource("Fire_AabbRay2DResource")]([SubResource("Fire_AabbRay2DResource_forward")])
+fireAudioName = "ProjectilePuff"
+fireAnimeTimeScale = 2.0
+fireCheckList = Array[ExtResource("Fire_12_lw1by")]([SubResource("Fire_Resource_3afal")])
+fireProjectileList = Array[ExtResource("Fire_14_x8x3p")]([SubResource("Fire_Resource_0love")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter2.scaredysunshroom"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_cbx5s")]([ExtResource("3_produce"), ExtResource("4_grow"), ExtResource("5_scared"), SubResource("FireDefinition")])

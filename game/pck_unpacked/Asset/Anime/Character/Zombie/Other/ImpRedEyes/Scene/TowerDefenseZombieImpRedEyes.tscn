@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bujncx7bs6yfp"]
+
+[ext_resource type="PackedScene" uid="uid://s74hf6v6x5r7" path="res://Prefab/TowerDefense/Character/TowerDefenseZombieImpBase.tscn" id="Resource_vi48o"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieImpDiscard36ComponentSet.tres" id="Resource_9mmlr"]
+[ext_resource type="Script" uid="uid://b8cruwcgnyqoj" path="res://Asset/Anime/Character/Zombie/Other/ImpRedEyes/Scene/TowerDefenseZombieImpRedEyes.cs" id="Resource_r1ptw"]
+[ext_resource type="PackedScene" uid="uid://dg17qmivnfs8g" path="res://Asset/Anime/Character/Zombie/Other/ImpRedEyes/ZombieImpRedEyes.tscn" id="Resource_ly7wg"]
+[ext_resource type="Resource" uid="uid://dr3lm1us5640u" path="res://Asset/Anime/Character/Zombie/Other/ImpRedEyes/Config/TowerDefenseZombieImpRedEyes.tres" id="Resource_y8uuk"]
+[ext_resource type="Resource" uid="uid://crt4x7yao5n7n" path="res://Asset/Anime/Character/Zombie/Other/ImpRedEyes/DamagePoint/Config/ZombieImpRedEyesDamagePointArm.tres" id="Resource_52r3i"]
+[ext_resource type="Resource" uid="uid://deiqmhherdtkw" path="res://Asset/Anime/Character/Zombie/Other/ImpRedEyes/DamagePoint/Config/ZombieImpRedEyesDamagePointHead.tres" id="Resource_9hkbj"]
+
+[node name="TowerDefenseZombieImpRedEyes" unique_id=478786739 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("Resource_vi48o")]
+ComponentSet = ExtResource("Resource_9mmlr")
+script = ExtResource("Resource_r1ptw")
+groan = ""
+dieWaterAnimeClip = "Death"
+attackAnimeClip = "Eat"
+walkSpeedScale = 2.0
+waterHeight = 10.0
+invisible = false
+idleAnimeClip = "Walk"
+config = ExtResource("Resource_y8uuk")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieImpRedEyes")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieImpRedEyes/HeadSlot")
+damagePartClip = "particles"
+damagePart = {
+"Arm": ExtResource("Resource_52r3i"),
+"Head": ExtResource("Resource_9hkbj"),
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieImpRedEyes/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieImpRedEyes/HeadSlot"),
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 40)
+scale = Vector2(0.906977, 0.944445)
+
+[node name="ZombieImpRedEyes" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=489481678 instance=ExtResource("Resource_ly7wg")]
+position = Vector2(-19, -36)
+blendTimeInit = 0.2
+clip = "Walk"
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieImpRedEyes"]
+followSlotId = 12
+drawLayerId = -2
+offset = Vector2(20, 24)

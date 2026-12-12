@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bhy0fus6g5evj"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_e5jlk"]
+[ext_resource type="Script" uid="uid://cca4wrk8vwrrl" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Scene/Base/TowerDefenseZombieSnorkle.cs" id="2_dp5tp"]
+[ext_resource type="Resource" uid="uid://b1w66hcooinge" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Config/TowerDefenseZombieSnorkle.tres" id="3_ls71j"]
+[ext_resource type="Resource" uid="uid://co537d8wk2trx" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/DamagePoint/Config/ZombieSnorkleDamagePointArm.tres" id="4_rxc44"]
+[ext_resource type="PackedScene" uid="uid://bkrcpah82r3ie" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Sprite/Base/ZombieSnorkle.tscn" id="4_svxld"]
+[ext_resource type="Resource" uid="uid://csk4e2hffpd8y" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/DamagePoint/Config/ZombieSnorkleDamagePointHead.tres" id="5_tth51"]
+[ext_resource type="Resource" uid="uid://dat20ya1dcy8c" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorHelmet.tres" id="6_abmp0"]
+[ext_resource type="Resource" uid="uid://dswwhb2lomp7n" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorBlackHelmet.tres" id="7_or6ka"]
+[ext_resource type="Resource" uid="uid://d2ou8b5l3dpji" path="res://Asset/Anime/Character/Zombie/Chapter3/Snorkle/Armor/Config/ZombieSnorkleArmorSpecialHelmet.tres" id="8_3lly8"]
+
+[node name="TowerDefenseZombieSnorkle" unique_id=1926337199 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_e5jlk")]
+script = ExtResource("2_dp5tp")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkSpeedScale = 1.5
+inSwimAnimeClip = "Jump"
+swimAnimeClip = "Swim"
+attackWaterAnimeClip = "SwimEat"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = -5.0
+config = ExtResource("3_ls71j")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSnorkle")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_rxc44"),
+"BlackHelmet": ExtResource("7_or6ka"),
+"Head": ExtResource("5_tth51"),
+"Helmet": ExtResource("6_abmp0"),
+"SpecialHelmet": ExtResource("8_3lly8")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieSnorkle/HeadSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieSnorkle" parent="SpriteGroup/TransformPoint" index="0" unique_id=1551396594 instance=ExtResource("4_svxld")]
+position = Vector2(-12, -33)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieSnorkle" index="0"]
+drawLayerId = -2
+position = Vector2(-14.353813, -50.56871)
+rotation = -0.061048493
+scale = Vector2(0.7971152, 0.7987214)
+skew = 0.00028073788
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieSnorkle" index="1"]
+position = Vector2(17.161772, -0.7394495)
+rotation = -0.37087944
+scale = Vector2(0.79797596, 0.79797596)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieSnorkle" index="2"]
+position = Vector2(-63.6, -20)
+scale = Vector2(1.00041, 1.00041)
+
+[editable path="SpriteGroup/TransformPoint/ZombieSnorkle"]

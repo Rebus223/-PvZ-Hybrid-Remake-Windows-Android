@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bx4vj1rkwxb"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_a6se9"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="Resource_b6kuq"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_r7a3e"]
+[ext_resource type="Script" uid="uid://ccpgsyt10e5yd" path="res://Script/Component/TowerDefense/Character/CharacterTimerComponent/CharacterTimerComponentDefinition.cs" id="Resource_gytpr"]
+[ext_resource type="Script" uid="uid://cbnwa2ha5pdt7" path="res://Script/Component/TowerDefense/Character/CharacterMoveComponent/CharacterMoveComponentDefinition.cs" id="Resource_iw3bl"]
+
+[sub_resource type="Resource" id="Resource_qg87t"]
+script = ExtResource("Resource_gytpr")
+ComponentTypeId = "CharacterTimerComponent"
+DefinitionId = "builtin.component.character_timer.plant.pea_guardian"
+InstanceId = "character.timer"
+WireIndex = 0
+timerDictionary = Dictionary[String, float]({
+"Ground": 1.5,
+"Air": 1.5,
+"Shadow": 15.0,
+"Bomb": 50.0
+})
+
+[sub_resource type="Resource" id="Resource_vo1bn"]
+script = ExtResource("Resource_iw3bl")
+ComponentTypeId = "MoveComponent"
+DefinitionId = "builtin.component.move.plant.pea_guardian"
+InstanceId = "character.move"
+WireIndex = 1
+
+[resource]
+script = ExtResource("Resource_a6se9")
+ParentSet = ExtResource("Resource_b6kuq")
+Components = Array[ExtResource("Resource_r7a3e")]([SubResource("Resource_qg87t"), SubResource("Resource_vo1bn")])

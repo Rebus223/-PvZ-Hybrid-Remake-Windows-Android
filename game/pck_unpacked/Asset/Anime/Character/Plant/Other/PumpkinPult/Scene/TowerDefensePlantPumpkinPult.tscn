@@ -1,0 +1,48 @@
+[gd_scene format=4 uid="uid://c0m8uatqd56tu"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_64x33_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_jfvjf"]
+[ext_resource type="Script" uid="uid://h4bqhovky86i" path="res://Asset/Anime/Character/Plant/Other/PumpkinPult/Scene/TowerDefensePlantPumpkinPult.cs" id="2_s43ar"]
+[ext_resource type="Resource" uid="uid://ck8sr1v36yab1" path="res://Asset/Anime/Character/Plant/Other/PumpkinPult/Config/TowerDefensePlantPumpkinPult.tres" id="3_txl16"]
+[ext_resource type="PackedScene" uid="uid://bpiqtu4qc6v4o" path="res://Asset/Anime/Character/Plant/Other/PumpkinPult/PumpkinPult.tscn" id="5_fwd18"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_cub0r"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_1whvi"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_4aq0y"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/PumpkinPult/Scene/TowerDefensePlantPumpkinPultComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantPumpkinPult" unique_id=1899595520 node_paths=PackedStringArray("sprite") instance=ExtResource("1_jfvjf")]
+ComponentSet = ExtResource("FireComponentSet")
+showHealthOffset = Vector2(0, 16)
+z_index = -10
+script = ExtResource("2_s43ar")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+config = ExtResource("3_txl16")
+sprite = NodePath("SpriteGroup/TransformPoint/PumpkinPult")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="SpriteGroup" parent="." index="2" unique_id=1006029617]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(-16.5, 54.5)
+
+[node name="PumpkinPult" parent="SpriteGroup/TransformPoint" index="0" unique_id=209911589 instance=ExtResource("5_fwd18")]
+position = Vector2(16.5, -54.5)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PumpkinPult" index="0" unique_id=537780380]
+script = ExtResource("6_cub0r")
+followSlotId = 8
+drawLayerId = 8
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PumpkinPult/AdobeAnimateSlot" index="0" unique_id=2010674680]
+position = Vector2(28.282791, 13.479094)
+
+[node name="Back" parent="SpriteGroup/TransformPoint/PumpkinPult/Node2D" parent_id_path=PackedInt32Array(209911589, 1631955423) index="0" unique_id=1115194778]
+
+[editable path="SpriteGroup/TransformPoint/PumpkinPult"]

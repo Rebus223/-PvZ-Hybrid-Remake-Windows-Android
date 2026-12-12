@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://d36xio2ar4k8r"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_7yx4y"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="10_tmrcu"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_g67tf"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="FireCheckScript"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="FireProjectileConfigScript"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="FireProjectileDataScript"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="FireProjectileSingleScript"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="FireRayScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="PeriodicAddBuffScript"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="PeriodicBuffConfig"]
+[ext_resource type="Script" uid="uid://b8rialbjr540d" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="PeriodicEventBase"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="PeriodicHurtScript"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="PeriodicIceSpeedDownScript"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="Resource" id="PeriodicHurtEvent"]
+script = ExtResource("PeriodicHurtScript")
+damageFlags = 131
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="PeriodicIceSpeedDown"]
+script = ExtResource("PeriodicIceSpeedDownScript")
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="PeriodicAddBuffEvent"]
+script = ExtResource("PeriodicAddBuffScript")
+buffList = Array[ExtResource("PeriodicBuffConfig")]([SubResource("PeriodicIceSpeedDown")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+eventList = Array[ExtResource("PeriodicEventBase")]([SubResource("PeriodicHurtEvent"), SubResource("PeriodicAddBuffEvent")])
+staticTime = 0.5
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.plant_icenut"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+
+[sub_resource type="Resource" id="FireRay"]
+script = ExtResource("FireRayScript")
+
+[sub_resource type="Resource" id="FireProjectileData"]
+script = ExtResource("FireProjectileDataScript")
+projectileName = &"SnowPea"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="FireProjectile"]
+script = ExtResource("FireProjectileSingleScript")
+projectileData = SubResource("FireProjectileData")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="FireCheck"]
+script = ExtResource("FireCheckScript")
+projectile = SubResource("FireProjectile")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="FireProjectileConfig"]
+script = ExtResource("FireProjectileConfigScript")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Icenut/AdobeAnimateSlot/FireMarker")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Icenut")
+checkRayResources = Array[ExtResource("FireRayScript")]([SubResource("FireRay")])
+fireAnimeTimeScale = 3.0
+fireNum = 2
+fireCheckList = Array[ExtResource("FireCheckScript")]([SubResource("FireCheck")])
+fireProjectileList = Array[ExtResource("FireProjectileConfigScript")]([SubResource("FireProjectileConfig")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter2.icenut"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_7yx4y")]([SubResource("PeriodicDefinition"), SubResource("FireDefinition")])

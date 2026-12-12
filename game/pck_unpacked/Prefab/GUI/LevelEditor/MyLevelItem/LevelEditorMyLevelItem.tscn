@@ -1,0 +1,109 @@
+[gd_scene load_steps=8 format=3 uid="uid://jtdmoji4acxv"]
+
+[ext_resource type="Script" uid="uid://cus2mfs4oq7pc" path="res://Prefab/GUI/LevelEditor/MyLevelItem/LevelEditorMyLevelItem.cs" id="1_ha7v3"]
+[ext_resource type="Texture2D" uid="uid://biewbfqqa138j" path="res://Asset/Texture/GUI/LevelEditor/LevelEditorMapShowBox.png" id="1_ju6v6"]
+[ext_resource type="Texture2D" uid="uid://dwwg5awviq8g2" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Frontlawn/Frontlawn.jpg" id="2_lyd6e"]
+[ext_resource type="Texture2D" uid="uid://oo2odgowu0t7" path="res://Asset/Texture/GUI/LevelEditor/LevelEditorMapShowBoxPress.png" id="3_spsht"]
+[ext_resource type="Texture2D" uid="uid://d0smlukjcx1r6" path="res://Asset/Texture/GUI/DailyChallenge/DailyChallengeCloseButton.png" id="4_gblid"]
+[ext_resource type="Texture2D" uid="uid://5lvxpd7jaoc4" path="res://Asset/Texture/GUI/DailyChallenge/DailyChallengeCloseButtonPress.png" id="5_spsht"]
+[ext_resource type="Texture2D" uid="uid://24j6iw1ww08b" path="res://Asset/Texture/GUI/LevelEditor/VBIcon.png" id="7_unavq"]
+
+[node name="LevelEditorMyLevelItem" type="Control"]
+custom_minimum_size = Vector2(167.625, 164.625)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("1_ha7v3")
+
+[node name="SelectButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.10216
+anchor_top = -0.291572
+anchor_right = 3.10216
+anchor_bottom = -0.291572
+offset_left = -520.0
+offset_top = 48.0
+offset_right = -73.0
+offset_bottom = 487.0
+scale = Vector2(0.375, 0.375)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_ju6v6")
+texture_pressed = ExtResource("3_spsht")
+texture_hover = ExtResource("3_spsht")
+metadata/_edit_use_anchors_ = true
+
+[node name="NameLabel" type="Label" parent="SelectButton"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.719
+anchor_top = 0.453
+anchor_right = 0.719
+anchor_bottom = 0.453
+offset_left = -273.393
+offset_top = 137.133
+offset_right = 70.607
+offset_bottom = 209.133
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Предпросмотр карты"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapMask" type="ColorRect" parent="SelectButton"]
+show_behind_parent = true
+clip_children = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -399.0
+offset_top = 48.0
+offset_right = -47.0
+offset_bottom = 314.0
+mouse_filter = 2
+
+[node name="MapTexture" type="TextureRect" parent="SelectButton/MapMask"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1)
+mouse_filter = 2
+texture = ExtResource("2_lyd6e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DeleteButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_right = 171.0
+offset_bottom = 24.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_gblid")
+texture_pressed = ExtResource("5_spsht")
+texture_hover = ExtResource("5_spsht")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="IconTexture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 58.0
+offset_top = 36.0
+offset_right = 237.0
+offset_bottom = 248.0
+scale = Vector2(0.3, 0.3)
+mouse_filter = 2
+texture = ExtResource("7_unavq")

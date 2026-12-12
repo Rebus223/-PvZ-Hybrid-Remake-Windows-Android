@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://5avmjc6m6bi5"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_yb8nt"]
+[ext_resource type="Script" uid="uid://cby3upshau1db" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Scene/Blover/TowerDefenseZombieBalloonColourBlover.cs" id="2_gm7hk"]
+[ext_resource type="Resource" uid="uid://b083l7sn3ugjv" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Config/TowerDefenseZombieBalloonColourBlover.tres" id="3_gutoe"]
+[ext_resource type="Resource" uid="uid://7gv8e557vms3" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/DamagePoint/Config/ZombieBalloonColourDamagePointArm.tres" id="4_1apy3"]
+[ext_resource type="Resource" uid="uid://c5t35ddwr8q1m" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/DamagePoint/Config/ZombieBalloonColourDamagePointHead.tres" id="5_67to3"]
+[ext_resource type="Resource" uid="uid://c8q8xqrxhhbby" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Armor/Config/ZombieBalloonColourArmorCone.tres" id="6_043xq"]
+[ext_resource type="Resource" uid="uid://blblvkqedkkuh" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Armor/Config/ZombieBalloonColourArmorBucket.tres" id="7_cakej"]
+[ext_resource type="Resource" uid="uid://ce7odyi14e5rd" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Armor/Config/ZombieBalloonColourArmorHelmet.tres" id="8_g3djo"]
+[ext_resource type="Resource" uid="uid://bxfl3061613th" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Armor/Config/ZombieBalloonColourArmorBlackHelmet.tres" id="9_sxdih"]
+[ext_resource type="PackedScene" uid="uid://c78t11brrai0n" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Sprite/Blover/ZombieBalloonColourBlover.tscn" id="10_gm7hk"]
+[ext_resource type="Resource" uid="uid://e6l5ftt7ynxp" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Armor/Config/ZombieBalloonColourArmorSpecialHelmet.tres" id="10_slrab"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="12_1apy3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Scene/TowerDefenseZombieBalloonColourStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" uid="uid://b58j1yjliidtr" path="res://Asset/Anime/Character/Zombie/Chapter1/BalloonColour/Scene/Blover/TowerDefenseZombieBalloonColourBloverComponentSet.tres" id="NewCSet"]
+
+[node name="TowerDefenseZombieBalloonColourBlover" unique_id=1617789947 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_yb8nt")]
+ComponentSet = ExtResource("NewCSet")
+script = ExtResource("2_gm7hk")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+walkSpeedScale = 1.5
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 25.0
+config = ExtResource("3_gutoe")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_1apy3"),
+"BlackHelmet": ExtResource("9_sxdih"),
+"Bucket": ExtResource("7_cakej"),
+"Cone": ExtResource("6_043xq"),
+"Head": ExtResource("5_67to3"),
+"Helmet": ExtResource("8_g3djo"),
+"SpecialHelmet": ExtResource("10_slrab")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieBalloonColourBlover/HeadSlot")
+}
+currentArmor = Array[String](["BalloonColour"])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBalloonColourBlover" parent="SpriteGroup/TransformPoint" index="0" unique_id=95211146 instance=ExtResource("10_gm7hk")]
+position = Vector2(-4, -29)
+Animation/LayerVisible/AnimeClips = false
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieBalloonColourBlover" index="0" unique_id=1436269744]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBalloonColourBlover" index="2" unique_id=2020003940]
+drawLayerId = -2
+position = Vector2(-28.245722, -33.973812)
+rotation = 0.063989386
+scale = Vector2(0.7997892, 0.7997892)
+Layer = 31
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieBalloonColourBlover" index="3" unique_id=890605829]
+position = Vector2(-5.473142, 0.89373875)
+rotation = 0.07517171
+scale = Vector2(0.5996782, 0.5996782)
+Layer = 35
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieBalloonColourBlover" index="4" unique_id=1033459353]
+position = Vector2(-26.965, -60)
+Layer = 1
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=2049604131 instance=ExtResource("12_1apy3")]
+visible = false
+position = Vector2(0, -48)
+trueFrameRate = 180.0
+
+[editable path="SpriteGroup/TransformPoint/ZombieBalloonColourBlover"]

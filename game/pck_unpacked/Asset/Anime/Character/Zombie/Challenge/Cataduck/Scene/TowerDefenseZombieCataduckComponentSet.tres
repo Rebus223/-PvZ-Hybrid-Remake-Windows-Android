@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://ber8ixf06ysy0"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_rx4yp"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_48yfa"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_a8uxw"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Resource_c6jg2"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Resource_uhmn2"]
+[ext_resource type="Script" uid="uid://dcatapultdef1" path="res://Script/Component/TowerDefense/Character/CatapultComponent/CatapultComponentDefinition.cs" id="Resource_xq5oa"]
+[ext_resource type="PackedScene" uid="uid://btgwptjqlky72" path="res://Prefab/Particles/Explosion/CataduckExplosion/CataduckExplosion.tscn" id="Resource_ti9u6"]
+[ext_resource type="Resource" uid="uid://dg754uned0e4v" path="res://Asset/Anime/Character/Zombie/Challenge/Cataduck/Scene/TowerDefenseZombieCataduckFireComponentDefinition.tres" id="Resource_tnrnm"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="Resource_yvbsx"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_g6rj3"]
+[ext_resource type="Resource" uid="uid://chk6guj0cwr1n" path="res://Script/Component/TowerDefense/Character/CatapultComponent/CatapultComponentStateMachine.tres" id="Resource_dyqp9"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/Cataduck/Scene/TowerDefenseZombieCataduckWaterInteractionDefinition.tres" id="10_e4ylv"]
+
+[sub_resource type="Resource" id="Resource_s2lgi"]
+script = ExtResource("Resource_xq5oa")
+lowHealthThreshold = 0.0
+fireInterval = 1.5
+projectileName = "BeachBall"
+refreshInFireEntered = false
+explosionEffect = ExtResource("Resource_ti9u6")
+smokeParticlePath = NodePath("SpriteGroup/TransformPoint/ZamboniSmoke")
+fireSlotPath = NodePath("SpriteGroup/TransformPoint/ZombieCataduck/FireSlot")
+ComponentTypeId = "CatapultComponent"
+DefinitionId = "builtin.component.catapult.cataduck"
+InstanceId = "character.catapult"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_dyqp9")
+LegacyNodeNames = Array[StringName]([&"CatapultComponent"])
+
+[sub_resource type="Resource" id="Resource_oihvq"]
+script = ExtResource("Resource_c6jg2")
+attackType = "Smash"
+useParentHitBox = true
+useCheckAreaGridColumn = true
+checkLine = true
+checkVase = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.challenge.cataduck.scene.towerdefensezombiecataduck.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_uhmn2")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("Resource_g6rj3")
+ParentSet = ExtResource("Resource_yvbsx")
+Components = Array[ExtResource("Resource_rx4yp")]([SubResource("Resource_s2lgi"), SubResource("Resource_oihvq"), ExtResource("Resource_tnrnm"), ExtResource("10_e4ylv")])
+RemovedInstanceIds = Array[String](["character.ground_move"])

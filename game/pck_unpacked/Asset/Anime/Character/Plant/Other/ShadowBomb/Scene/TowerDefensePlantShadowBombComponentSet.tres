@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c5fgaveyt0yjy"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_23m8h"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="Resource_p9ztw"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_b9e95"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="Resource_167m4"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="Resource_dl6ye"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_eo8qt"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="Resource_xt0yd"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="Resource_addbuff"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="Resource_buffcfg"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffSquid.cs" id="Resource_ink"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_3leos"]
+[ext_resource type="PackedScene" uid="uid://c2wlrk2y2yfdm" path="res://Prefab/Particles/Explosion/ShadowBombExplosion/ShadowBombExplosion.tscn" id="Resource_59deb"]
+
+[sub_resource type="Resource" id="Resource_2343j"]
+script = ExtResource("Resource_xt0yd")
+num = 500.0
+
+
+[sub_resource type="Resource" id="Resource_inkcfg"]
+script = ExtResource("Resource_ink")
+buffKey = "Shadow"
+time = 8.0
+overwriteColor = true
+suppressesKeys = PackedStringArray("Squid", "IceSpeedDown")
+replacesKey = "Squid"
+
+[sub_resource type="Resource" id="Resource_k82kl"]
+script = ExtResource("Resource_addbuff")
+buffList = Array[ExtResource("Resource_buffcfg")]([SubResource("Resource_inkcfg")])
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m2tp"]
+size = Vector2(240, 294)
+
+
+[sub_resource type="Resource" id="Resource_o4s83"]
+script = ExtResource("Resource_3leos")
+Geometry = SubResource("RectangleShape2D_5m2tp")
+
+
+[sub_resource type="Resource" id="Resource_nqsg8"]
+script = ExtResource("Resource_167m4")
+spritePath = NodePath("SpriteGroup/TransformPoint/ShadowBomb")
+explodeAnimeClips = "Explode"
+checkIZM = false
+explodeEvent = Array[ExtResource("Resource_eo8qt")]([SubResource("Resource_2343j"), SubResource("Resource_k82kl")])
+explodeShape = SubResource("Resource_o4s83")
+explodeEffect = ExtResource("Resource_59deb")
+explodeRange = Vector2(1.5, 1.5)
+checkLineRange = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.other.shadow_bomb"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_dl6ye")
+
+
+[resource]
+script = ExtResource("Resource_23m8h")
+ParentSet = ExtResource("Resource_p9ztw")
+Components = Array[ExtResource("Resource_b9e95")]([SubResource("Resource_nqsg8")])

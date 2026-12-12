@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cd6ow86xl13wj"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/WallnutShooter/Scene/BowlingBoom/TowerDefensePlantBowlingWallnutShooterBoomComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_uj0kr"]
+[ext_resource type="Script" uid="uid://wnhtbebyiisk" path="res://Asset/Anime/Character/Plant/Star/WallnutShooter/Scene/BowlingBoom/TowerDefensePlantBowlingWallnutShooterBoom.cs" id="2_vjweh"]
+[ext_resource type="Resource" uid="uid://b5nftqae62a7k" path="res://Asset/Anime/Character/Plant/Star/WallnutShooter/Config/TowerDefensePlantBowlingWallnutShooterBoom.tres" id="3_0ljqo"]
+[ext_resource type="PackedScene" uid="uid://65wm4e8r7ccj" path="res://Asset/Anime/Character/Plant/Star/WallnutShooter/WallnutShooter.tscn" id="4_qqcys"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_madto"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="7_f4h7d"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="9_qyvle"]
+[ext_resource type="PackedScene" uid="uid://cibtjjjomdxnh" path="res://Prefab/Particles/Explosion/CherryBombExplosion/CherryBombExplosion.tscn" id="10_madto"]
+
+[sub_resource type="Resource" id="Resource_t18tx"]
+script = ExtResource("7_f4h7d")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("9_qyvle")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefensePlantBowlingWallnutShooterBoom" unique_id=96219493 node_paths=PackedStringArray("sprite") instance=ExtResource("1_uj0kr")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_vjweh")
+config = ExtResource("3_0ljqo")
+sprite = NodePath("SpriteGroup/TransformPoint/WallnutShooter")
+PreviewDamagePointPersontage = 1.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(2.5, 35.5)
+
+[node name="WallnutShooter" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=293412688 instance=ExtResource("4_qqcys")]
+position = Vector2(-2.5, -35.5)
+Animation/LayerVisible/anim_face = false
+Animation/LayerVisible/anim_face2 = true
+"Animation/LayerVisible/图层_86" = false
+"Animation/LayerVisible/图层_87" = false
+"Animation/LayerVisible/图层_88" = false
+"Animation/LayerVisible/图层_89" = false
+"Animation/LayerVisible/图层_90" = false
+"Animation/LayerVisible/图层_91" = false
+"Animation/LayerVisible/图层_92" = false
+"Animation/LayerVisible/图层_93" = false
+"Animation/LayerVisible/图层_94" = false
+"Animation/LayerVisible/图层_95" = false

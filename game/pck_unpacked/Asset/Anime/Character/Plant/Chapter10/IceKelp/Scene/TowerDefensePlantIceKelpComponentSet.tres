@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://prsb6uwp81iv"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_4ibl1"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="2_4ibl1"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_4ibl1"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter10/IceKelp/Scene/TowerDefensePlantIceKelpTanglekelpDefinition.tres" id="4_4ibl1"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_4ibl1"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="6_4ibl1"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="7_4ibl1"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="8_4ibl1"]
+
+[sub_resource type="RectangleShape2D" id="9_4ibl1"]
+size = Vector2(84, 36)
+
+[sub_resource type="Resource" id="10_4ibl1"]
+script = ExtResource("8_4ibl1")
+Geometry = SubResource("9_4ibl1")
+
+[sub_resource type="Resource" id="11_4ibl1"]
+script = ExtResource("6_4ibl1")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("8_4ibl1")]([SubResource("10_4ibl1")])
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter10.icekelp.scene.towerdefenseplanticekelp.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("7_4ibl1")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("2_4ibl1")
+ParentSet = ExtResource("3_4ibl1")
+Components = Array[ExtResource("1_4ibl1")]([ExtResource("4_4ibl1"), SubResource("11_4ibl1")])

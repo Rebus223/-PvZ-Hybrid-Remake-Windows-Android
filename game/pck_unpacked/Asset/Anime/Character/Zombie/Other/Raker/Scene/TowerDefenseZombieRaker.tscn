@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bd0d4iyumdilk"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="1_5fo7b"]
+
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_sxqf5"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/Zombie/Other/Raker/Scene/TowerDefenseZombieRaker.cs" id="3_i7jaj"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/Config/TowerDefenseZombieRaker.tres" id="4_tmo7v"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/DamagePoint/Config/ZombieRakerDamagePointArm.tres" id="5_iqti8"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/DamagePoint/Config/ZombieRakerDamagePointHead.tres" id="6_evadg"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Other/Raker/ZombieRaker.tscn" id="7_hln8o"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/Scene/TowerDefenseZombieRakerStateMachine.tres" id="8_ipkty"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/Scene/TowerDefenseZombieRakerComponentSet.tres" id="9_mynfg"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/Armor/Config/ZombieRakerArmorCone.tres" id="10_hmmdx"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Other/Raker/Armor/Config/ZombieRakerArmorBucket.tres" id="11_26eqv"]
+
+[node name="TowerDefenseZombieRaker" unique_id=1896737604 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("2_sxqf5")]
+ComponentSet = ExtResource("9_mynfg")
+script = ExtResource("3_i7jaj")
+HitBoxDefinition = ExtResource("1_5fo7b")
+MainStateMachineDefinition = ExtResource("8_ipkty")
+swimAnimeClip = "SwimWalk"
+dieWaterAnimeClip = "SwimDeath"
+config = ExtResource("4_tmo7v")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieRaker")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieRaker/HeadSlot")
+damagePart = {
+"Bucket": ExtResource("11_26eqv"),
+"Cone": ExtResource("10_hmmdx"),
+"Arm": ExtResource("5_iqti8"),
+"Head": ExtResource("6_evadg")
+}
+damagePartSlot = {
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieRaker/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieRaker/HeadSlot"),
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieRaker/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieRaker/HeadSlot")
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombieRaker" parent="SpriteGroup/TransformPoint" index="0" unique_id=651954961 instance=ExtResource("7_hln8o")]
+position = Vector2(-23, -44)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieRaker" index="0" unique_id=3052127]
+drawLayerId = -2
+position = Vector2(-6.2388477, -52.397537)
+rotation = -0.006006027
+scale = Vector2(0.7999536, 0.7999536)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieRaker" index="1" unique_id=1243341279]
+position = Vector2(8.485223, -4.1081934)
+rotation = -0.019566048
+scale = Vector2(0.79998785, 0.79998785)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieRaker" index="2" unique_id=448628490]
+position = Vector2(-78, -18)
+
+[editable path="SpriteGroup/TransformPoint/ZombieRaker"]

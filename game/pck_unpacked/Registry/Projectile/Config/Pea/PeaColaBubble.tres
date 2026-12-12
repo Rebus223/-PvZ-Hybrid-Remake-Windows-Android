@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileData" format=3 uid="uid://ckxu5wityf0pe"]
+
+[ext_resource type="Script" uid="uid://lxm4ws12fc3d" path="res://Registry/Projectile/Data/TowerDefenseProjectileData.cs" id="1_61znl"]
+[ext_resource type="PackedScene" uid="uid://c57h062uehrlc" path="res://Asset/Config/Projectile/Pea/Sprite/PeaColaBubble/PeaColaBubble.tscn" id="2_w2zd0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_c8si8"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="2_5eqeq"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="4_wo742"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Effect/PeaColaBubbleSeal/PeaColaBubbleSeal.tscn" id="9_seal"]
+[ext_resource type="Script" uid="uid://c6hys3orts51v" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffMagicAnchor.cs" id="3_b9ulw"]
+
+[sub_resource type="Resource" id="Resource_srl9l"]
+script = ExtResource("3_b9ulw")
+key = "MagicBubble"
+time = 3.0
+effectScene = ExtResource("9_seal")
+
+[sub_resource type="Resource" id="Resource_l46om"]
+script = ExtResource("2_5eqeq")
+buffList = Array[ExtResource("4_wo742")]([SubResource("Resource_srl9l")])
+
+[resource]
+script = ExtResource("1_61znl")
+name = "PeaColaBubble"
+baseDamage = 100.0
+scale = Vector2(0.26, 0.26)
+projectileScene = ExtResource("2_w2zd0")
+size = Vector2(28, 28)
+hitBody = true
+splatAudio = ""
+hitTargetEventList = Array[ExtResource("1_c8si8")]([SubResource("Resource_l46om")])

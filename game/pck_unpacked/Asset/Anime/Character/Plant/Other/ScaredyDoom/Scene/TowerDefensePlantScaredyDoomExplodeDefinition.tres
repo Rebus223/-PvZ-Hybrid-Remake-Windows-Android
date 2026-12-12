@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://b23jolxf2b6iw"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_naog5"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_ns2lb"]
+[ext_resource type="PackedScene" uid="uid://dhg85w3f4dln" path="res://Prefab/Particles/Explosion/ScaredyDoomExplosion/ScaredyDoomExplosion.tscn" id="9_88wlv"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[ext_resource type="Script" uid="uid://dgr550pgcx63d" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventFear.cs" id="FearScript"]
+
+[sub_resource type="Resource" id="Resource_v4hb7"]
+script = ExtResource("FearScript")
+
+[sub_resource type="Resource" id="Resource_5f8um"]
+script = ExtResource("4_ns2lb")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle_cgfyd"]
+size = Vector2(400, 490)
+
+[sub_resource type="Resource" id="ExplodePreviewShape_vocna"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle_cgfyd")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/ScaredyDoom")
+explodeAnimeTimeScale = 3.0
+explodeAudio = "ExplodeDoomShroom"
+explodeEvent = Array[ExtResource("3_naog5")]([SubResource("Resource_5f8um"), SubResource("Resource_v4hb7")])
+explodeEffect = ExtResource("9_88wlv")
+explodeShape = SubResource("ExplodePreviewShape_vocna")
+explodeRange = Vector2(3.5, 3.5)
+screenColorBlinkUse = true
+craterCreateUse = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.scaredydoom.scene.towerdefenseplantdoomshroom.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

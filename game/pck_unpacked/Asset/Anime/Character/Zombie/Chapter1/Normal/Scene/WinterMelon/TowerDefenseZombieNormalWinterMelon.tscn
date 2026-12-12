@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://diwwrw1rrd0og"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_m3dp5"]
+[ext_resource type="Script" uid="uid://ci3s73rsycm1" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/WinterMelon/TowerDefenseZombieNormalWinterMelon.cs" id="2_dum86"]
+[ext_resource type="Resource" uid="uid://dccmrvlyr0p26" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalWinterMelon.tres" id="3_l3hsf"]
+[ext_resource type="Resource" uid="uid://chvyxpm81irbp" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalDamagePointArm.tres" id="4_m12u4"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_dbuun"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_sn6ds"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_u1fo5"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="8_2fas0"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="9_173bx"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="10_xxk3t"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="11_w2s3y"]
+[ext_resource type="PackedScene" uid="uid://rmj42gdj84u2" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/WinterMelon/ZombieNormalWinterMelon.tscn" id="12_ft0jt"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="14_7kt5b"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="17_5jcso"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="17_dj205"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/WinterMelon/TowerDefenseZombieNormalWinterMelonComponentSet.tres" id="RoleComponentSet"]
+
+[node name="TowerDefenseZombieNormalWinterMelon" unique_id=712894744 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_m3dp5")]
+ComponentSet = ExtResource("RoleComponentSet")
+script = ExtResource("2_dum86")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "WinterMelon"
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_l3hsf")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_m12u4"),
+"BlackHelmet": ExtResource("5_dbuun"),
+"Bucket": ExtResource("6_sn6ds"),
+"Cone": ExtResource("7_u1fo5"),
+"Head": ExtResource("8_2fas0"),
+"Helmet": ExtResource("9_173bx"),
+"Screendoor": ExtResource("10_xxk3t"),
+"SpecialHelmet": ExtResource("11_w2s3y")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalWinterMelon/HeadSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalWinterMelon" parent="SpriteGroup/TransformPoint" index="0" unique_id=2005208045 instance=ExtResource("12_ft0jt")]
+position = Vector2(-12, -33)
+clip = "Idle2"
+layerVisible = Array[bool]([false, true, true, true, false, false, true, false, true, true, true, true, true, true, true, false, false, true, false, false, false, false, false, false, false, false, false, true, true, false, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="0" unique_id=1447859647]
+followParentSpriteLayerId = 7
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon/Head" index="0" unique_id=78325111]
+script = ExtResource("14_7kt5b")
+followSlotId = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon/Head/ProjectileSlot" index="0" unique_id=971637549]
+position = Vector2(29.792692, 25.111378)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="2" unique_id=743571121]
+drawLayerId = -2
+position = Vector2(-13.595669, -46.811523)
+rotation = -0.0095785875
+scale = Vector2(0.79996294, 0.79996294)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="3" unique_id=614180353]
+position = Vector2(4.9385157, 1.6181936)
+rotation = -0.052906215
+scale = Vector2(0.79982877, 0.79982877)
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="4" unique_id=802627952]
+position = Vector2(-5.6532516, -72.49734)
+rotation = 0.075960115
+scale = Vector2(0.79967004, 0.79967004)
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="5" unique_id=1107578253]
+position = Vector2(-11.675846, -62.11442)
+rotation = -0.009120093
+scale = Vector2(0.7999632, 0.7999632)
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalWinterMelon" index="6" unique_id=1067547515]
+position = Vector2(-18.547981, 0.22280884)
+rotation = -0.0033975383
+scale = Vector2(0.7999784, 0.7999784)
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalWinterMelon"]

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SquashComponentDefinition" format=3 uid="uid://1qgpplw0bale"]
+
+[ext_resource type="Script" uid="uid://cqaro720rm783" path="res://Script/Component/TowerDefense/Character/SquashComponent/SquashComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Resource" uid="uid://025uaeehbpbt" path="res://Script/Component/TowerDefense/Character/SquashComponent/SquashComponentStateMachine.tres" id="2_state_machine"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_event_base"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="4_hurt"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_shape"]
+
+[sub_resource type="RectangleShape2D" id="CheckGeometry"]
+size = Vector2(368, 320)
+
+[sub_resource type="Resource" id="CheckShape"]
+script = ExtResource("5_shape")
+Geometry = SubResource("CheckGeometry")
+
+[sub_resource type="Resource" id="HurtEvent"]
+script = ExtResource("4_hurt")
+num = 1800.0
+
+[resource]
+script = ExtResource("1_definition")
+spritePath = NodePath("SpriteGroup/TransformPoint/PotatoSquash")
+checkLineRange = true
+checkShape = SubResource("CheckShape")
+eventList = Array[ExtResource("3_event_base")]([SubResource("HurtEvent")])
+ComponentTypeId = "SquashComponent"
+DefinitionId = "builtin.component.squash.plant.potato_squash"
+InstanceId = "character.squash"
+WireIndex = 0
+StateMachineDefinition = ExtResource("2_state_machine")
+LegacyNodeNames = Array[StringName]([&"SquashComponent"])

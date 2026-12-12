@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cxidcvy46vfuw"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_md1xj"]
+[ext_resource type="Script" uid="uid://brsq5h72nfqj3" path="res://Asset/Anime/Character/Plant/Other/HWC/Scene/TowerDefensePlantHWC.cs" id="2_nsmo8"]
+[ext_resource type="Resource" uid="uid://o7ogye5saskb" path="res://Asset/Anime/Character/Plant/Other/HWC/Config/TowerDefensePlantHWC.tres" id="3_q6fr6"]
+[ext_resource type="PackedScene" uid="uid://2ugulgtagxvf" path="res://Asset/Anime/Character/Plant/Other/HWC/HWC.tscn" id="4_3n8su"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_3hqnq"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_ylwfu"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_2gj1q"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/HWC/Scene/TowerDefensePlantHWCComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantHWC" unique_id=1103907929 node_paths=PackedStringArray("sprite") instance=ExtResource("1_md1xj")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_nsmo8")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 2.0
+projectileName = "Spike"
+config = ExtResource("3_q6fr6")
+sprite = NodePath("SpriteGroup/TransformPoint/HWC")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 47)
+scale = Vector2(0.821918, 0.77551)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-5, 45.5)
+
+[node name="HWC" parent="SpriteGroup/TransformPoint" index="0" unique_id=1275436636 instance=ExtResource("4_3n8su")]
+position = Vector2(5, -45.5)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/HWC" index="0" unique_id=297775065]
+position = Vector2(8.271301, -31.49053)
+rotation = 0.09900402
+scale = Vector2(0.7493643, 0.74935037)
+skew = 0.07387328
+script = ExtResource("5_3hqnq")
+followSlotId = 5
+drawLayerId = 17
+offset = Vector2(60, 15)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/HWC/AdobeAnimateSlot" index="0" unique_id=1147487645]
+position = Vector2(-44.570663, -3.6141415)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/HWC" index="1" unique_id=1860867138]
+position = Vector2(23.896912, -27.19609)
+rotation = 0.5044269
+scale = Vector2(0.73042727, 0.7674894)
+skew = 0.041012645
+script = ExtResource("5_3hqnq")
+followSlotId = 4
+drawLayerId = 4
+offset = Vector2(60, 15)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/HWC/AdobeAnimateSlot2" index="0" unique_id=283805973]
+position = Vector2(-44.570663, -3.6141415)
+
+[node name="AdobeAnimateSlot3" type="Node2D" parent="SpriteGroup/TransformPoint/HWC" index="2" unique_id=1398236109]
+position = Vector2(36.34197, -10.229546)
+rotation = 0.97513884
+scale = Vector2(0.74505395, 0.7535017)
+skew = 0.0040699244
+script = ExtResource("5_3hqnq")
+followSlotId = 3
+drawLayerId = 3
+offset = Vector2(60, 15)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/HWC/AdobeAnimateSlot3" index="0" unique_id=1888144047]
+position = Vector2(-44.570663, -3.6141415)

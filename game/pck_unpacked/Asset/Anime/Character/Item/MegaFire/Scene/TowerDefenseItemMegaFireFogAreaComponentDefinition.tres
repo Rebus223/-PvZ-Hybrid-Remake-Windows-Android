@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterAabbAreaComponentDefinition" format=3 uid="uid://4kwq08nt7nnh"]
+
+[ext_resource type="Script" uid="uid://8sqrqrup4i58" path="res://Script/Component/TowerDefense/Character/CharacterAabbAreaComponent/CharacterAabbAreaComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="2_shape"]
+
+[sub_resource type="CircleShape2D" id="FogCircle"]
+radius = 74.953316
+
+[sub_resource type="Resource" id="FogShape"]
+script = ExtResource("2_shape")
+Geometry = SubResource("FogCircle")
+LocalTransform = Transform2D(0.99999994, 0, 0, 0.99999994, 0, 0)
+
+[resource]
+script = ExtResource("1_definition")
+shapeResources = Array[ExtResource("2_shape")]([SubResource("FogShape")])
+collisionLayer = 8
+collisionMask = 0
+monitoring = false
+anchorPath = NodePath("SpriteGroup")
+ComponentTypeId = "CharacterAabbAreaComponent"
+DefinitionId = "builtin.component.character_aabb_area.item.mega_fire.fog"
+InstanceId = "character.aabb_area.fog"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"FogArea"])

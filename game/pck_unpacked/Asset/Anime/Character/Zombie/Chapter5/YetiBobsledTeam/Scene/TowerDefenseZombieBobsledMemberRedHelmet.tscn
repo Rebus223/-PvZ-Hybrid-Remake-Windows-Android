@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://kmsps2ht4ujo"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="1_hitbox"]
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_base"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Config/TowerDefenseZombieBobsledMemberRedHelmet.tres" id="3_config"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/ZombieBobsledMemberRedHelmet.tscn" id="4_sprite"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Armor/Config/ZombieBobsledMemberRedHelmetArmorHelmet.tres" id="5_helmet"]
+
+[node name="TowerDefenseZombieBobsledMemberRedHelmet" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("2_base")]
+HitBoxDefinition = ExtResource("1_hitbox")
+walkAnimeClip = "Walk"
+attackAnimeClip = "Eat"
+dieAnimeClip = "Death"
+dieWaterAnimeClip = "Death"
+idleAnimeClip = "Idle"
+sleepAnimeClip = "Idle"
+config = ExtResource("3_config")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBobsledMemberRedHelmet")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBobsledMemberRedHelmet/HeadSlot")
+damagePart = {
+"Helmet": ExtResource("5_helmet")
+}
+damagePartSlot = {
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieBobsledMemberRedHelmet/HelmentSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieBobsledMemberRedHelmet" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_sprite")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBobsledMemberRedHelmet" index="0"]
+drawLayerId = -2
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(9, 37)
+
+[editable path="SpriteGroup/TransformPoint/ZombieBobsledMemberRedHelmet"]

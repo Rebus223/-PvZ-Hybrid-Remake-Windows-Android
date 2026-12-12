@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelSurvivalConfig" format=3 uid="uid://cp2p32pkddobs"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Survival/Config/LuckyBloverProMax/LuckyBloverProMaxBaseDifficult.json" id="1_r1njd"]
+[ext_resource type="Script" uid="uid://huks85pqdgqb" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalConfig.cs" id="2_ern0m"]
+[ext_resource type="Script" uid="uid://bru304ldtwq3e" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalZombiePoolRoundAddConfig.cs" id="3_trlcd"]
+
+[sub_resource type="Resource" id="Resource_wg3kv"]
+script = ExtResource("3_trlcd")
+round = 1
+zombieList = ["ZombiePaper", "ZombieSleeper", "ZombieNormalScreendoor", "ZombieFootball"]
+
+[sub_resource type="Resource" id="Resource_43gf7"]
+script = ExtResource("3_trlcd")
+round = 2
+zombieList = ["ZombieJackson", "ZombieLadder", "ZombiePogo", "ZombiePolestriker", "ZombiePolevaulter"]
+
+[resource]
+script = ExtResource("2_ern0m")
+json = ExtResource("1_r1njd")
+roundDayNightChange = true
+roundLimit = 3
+pointIncrementPerWave = 375
+pointIncrementPerBigWave = 415
+pointIncrementPerRound = 450
+pointMax = 40000
+pointBigWaveScale = 0.5
+zombiePoolBase = ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket"]
+zombiePoolRoundAdd = Array[ExtResource("3_trlcd")]([SubResource("Resource_wg3kv"), SubResource("Resource_43gf7")])

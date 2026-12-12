@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://06dihw6axrmt"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x1268_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_1cup7"]
+[ext_resource type="Script" uid="uid://b0d7n0nsoln81" path="res://Asset/Anime/Character/Zombie/Boss/Boss/Scene/TowerDefenseZombieBoss.cs" id="2_djmvb"]
+[ext_resource type="Resource" uid="uid://cjovkbqlwb6xj" path="res://Asset/Anime/Character/Zombie/Boss/Boss/Config/TowerDefenseZombieBoss.tres" id="3_ay834"]
+[ext_resource type="PackedScene" uid="uid://u74xheopqedo" path="res://Asset/Anime/Character/Zombie/Boss/Boss/ZombieBoss.tscn" id="7_6j4yc"]
+[ext_resource type="Script" uid="uid://crl58plikgrom" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponent.cs" id="9_e5oai"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Boss/Boss/Scene/TowerDefenseZombieBossStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Boss/Boss/Scene/TowerDefenseZombieBossComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieBoss" unique_id=1383326017 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_1cup7")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_djmvb")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+garlicReplace = "Zombie_sleep_head.png"
+waterHeight = 20.0
+config = ExtResource("3_ay834")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBoss")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBoss/HeadSlot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBoss" parent="SpriteGroup/TransformPoint" index="0" unique_id=1425198720 instance=ExtResource("7_6j4yc")]
+position = Vector2(-12, -33)
+clip = "Enter"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Driver" parent="SpriteGroup/TransformPoint/ZombieBoss" index="0" unique_id=1496605057]
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+followParentSpriteLayerId = 33
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBoss" index="2" unique_id=2124984946]
+drawLayerId = -2
+position = Vector2(-181.98529, -147.54814)
+rotation = -0.004533819
+scale = Vector2(0.7964276, 0.7964276)
+
+[node name="Arm" parent="SpriteGroup/TransformPoint/ZombieBoss/ArmNode" parent_id_path=PackedInt32Array(1425198720, 1256741544) index="0" unique_id=2121246328]
+clip = "Enter"
+layerVisible = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="RV" parent="SpriteGroup/TransformPoint/ZombieBoss/RVNode" parent_id_path=PackedInt32Array(1425198720, 1449686969) index="0" unique_id=1810349455]
+clip = "Enter"
+layerVisible = Array[bool]([false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[editable path="SpriteGroup/TransformPoint/ZombieBoss"]

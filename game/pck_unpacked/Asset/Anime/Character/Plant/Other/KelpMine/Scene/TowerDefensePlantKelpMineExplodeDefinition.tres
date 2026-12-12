@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://g0gxsgsivawf"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_evt"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="2_hurt"]
+[ext_resource type="PackedScene" uid="uid://dqcu2ycvf4u72" path="res://Prefab/Particles/Explosion/MineExplosion/MineExplosion.tscn" id="3_effect"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="4_explode"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_shape"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="6_state"]
+
+[sub_resource type="Resource" id="ExplodeHurtMine"]
+script = ExtResource("2_hurt")
+type = "Mine"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(112, 98)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("5_shape")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("4_explode")
+spritePath = NodePath("SpriteGroup/TransformPoint/KelpMine")
+explodeAudio = "MineExplosion"
+explodeEvent = Array[ExtResource("1_evt")]([SubResource("ExplodeHurtMine")])
+explodeEffect = ExtResource("3_effect")
+explodeShape = SubResource("ExplodePreviewShape")
+scaleExplodeShapeToMapGrid = false
+checkLineRange = true
+explodeRange = Vector2(0.7, 0.5)
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.kelpmine.scene.towerdefenseplantkelpmine.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("6_state")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

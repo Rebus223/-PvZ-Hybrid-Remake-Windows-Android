@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="TowerDefenseProjectileConfig" format=3 uid="uid://ts88677k8ywy"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="1_tw83e"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="2_oedk5"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="3_f2dyp"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="4_7rile"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_68e3k"]
+[ext_resource type="Script" uid="uid://bk3bi1tbywdrl" path="res://Resource/TowerDefense/Projectile/TowerDefenseProjectileConfig.cs" id="6_3blf0"]
+[ext_resource type="PackedScene" uid="uid://b1fqvgvs57o5o" path="res://Asset/Config/Projectile/Cyber/Sprite/IceFireCyber/IceFireCyber.tscn" id="6_68e3k"]
+[ext_resource type="PackedScene" uid="uid://dxdsva0xl5qtd" path="res://Prefab/Particles/Splats/IceFireSplats/IceFireSplats.tscn" id="7_ap40h"]
+
+[sub_resource type="Resource" id="Resource_7coxx"]
+script = ExtResource("3_f2dyp")
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="Resource_70j13"]
+script = ExtResource("4_7rile")
+buffList = Array[ExtResource("2_oedk5")]([SubResource("Resource_7coxx")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("6_3blf0")
+name = "IceFireCyber"
+damageFlags = 131
+baseDamage = 40.0
+projectileScene = ExtResource("6_68e3k")
+splatSceneType = "Sprite"
+splatAudio = "Ignite"
+splatScene = ExtResource("7_ap40h")
+hitCharacterEventList = Array[ExtResource("1_tw83e")]([SubResource("Resource_70j13")])
+hitBody = true
+useRange = true
+rangeSize = Vector2(0.5, 0.25)
+collisionFlags = 1
+catapultHeight = 400.0

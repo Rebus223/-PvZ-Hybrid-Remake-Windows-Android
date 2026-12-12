@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://dadny2tubqbg8"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_g0u1s"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="3_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="4_fire_state"]
+[ext_resource type="Script" uid="uid://g5ufh5lko5ry" path="res://Script/Component/TowerDefense/Character/FireComponent/ExtendComponent/FireComponentExtendCactus/FireComponentExtendCactusDefinition.cs" id="5_cactus_definition"]
+[ext_resource type="Resource" uid="uid://dqcvgdjiwl85s" path="res://Script/Component/TowerDefense/Character/FireComponent/ExtendComponent/FireComponentExtendCactus/FireComponentExtendCactusStateMachine.tres" id="6_cactus_state"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_qf5ux"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="7_projectile_data"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="8_843ll"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="8_projectile_single"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="9_check"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_p55j1"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="10_fire_projectile"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="11_ray"]
+
+[sub_resource type="Resource" id="CactusExtendDefinition"]
+script = ExtResource("5_cactus_definition")
+spritePath = NodePath("SpriteGroup/TransformPoint/Cactus")
+ComponentTypeId = "FireComponentExtendCactus"
+DefinitionId = "builtin.component.fire.cactus.asset.anime.character.plant.chapter0.cactus"
+InstanceId = "character.fire.cactus"
+WireIndex = 0
+StateMachineDefinition = ExtResource("6_cactus_state")
+LegacyNodeNames = Array[StringName]([&"FireComponentExtendCactus"])
+
+[sub_resource type="Resource" id="Ray_forward"]
+script = ExtResource("11_ray")
+
+[sub_resource type="Resource" id="ProjectileData_air"]
+script = ExtResource("7_projectile_data")
+projectileName = &"Spike"
+collisionFlags = 2
+fireMethodFlags = 1
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Projectile_air"]
+script = ExtResource("8_projectile_single")
+projectileData = SubResource("ProjectileData_air")
+
+[sub_resource type="Resource" id="Check_air"]
+script = ExtResource("9_check")
+projectile = SubResource("Projectile_air")
+useParentCollision = false
+collisionFlags = 2
+
+[sub_resource type="Resource" id="ProjectileData_ground"]
+script = ExtResource("7_projectile_data")
+projectileName = &"Spike"
+fireMethodFlags = 1
+
+[sub_resource type="Resource" id="Projectile_ground"]
+script = ExtResource("8_projectile_single")
+projectileData = SubResource("ProjectileData_ground")
+
+[sub_resource type="Resource" id="Check_ground"]
+script = ExtResource("9_check")
+projectile = SubResource("Projectile_ground")
+useParentCollision = false
+collisionFlags = 9
+
+[sub_resource type="Resource" id="FireProjectile"]
+script = ExtResource("10_fire_projectile")
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("3_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Cactus/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Cactus")
+preExtendInstanceId = "character.fire.cactus"
+checkRayResources = Array[ExtResource("11_ray")]([SubResource("Ray_forward")])
+fireAnimeClipsArray = Array[String](["Fire", "UpFire"])
+fireAnimeTimeScale = 2.0
+fireCheckList = Array[ExtResource("9_check")]([SubResource("Check_air"), SubResource("Check_ground")])
+fireProjectileList = Array[ExtResource("10_fire_projectile")]([SubResource("FireProjectile")])
+snapStraightProjectileToSameCellTarget = true
+airFirst = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter0.cactus"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("4_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_g0u1s")]([SubResource("CactusExtendDefinition"), SubResource("FireDefinition")])

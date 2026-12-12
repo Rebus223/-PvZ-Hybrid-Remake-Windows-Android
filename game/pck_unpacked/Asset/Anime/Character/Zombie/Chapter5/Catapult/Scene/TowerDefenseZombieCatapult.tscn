@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dqif6kifs7bfv"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_130x54_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_4ls0e"]
+[ext_resource type="Script" uid="uid://cx5kf4jbwamg0" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Scene/TowerDefenseZombieCatapult.cs" id="2_l5olw"]
+[ext_resource type="Resource" uid="uid://dfcldsdacixjb" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Config/TowerDefenseZombieCatapult.tres" id="3_1287q"]
+[ext_resource type="PackedScene" uid="uid://bch36iesib3n1" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/ZombieCatapult.tscn" id="4_yy43f"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_8ifer"]
+[ext_resource type="PackedScene" uid="uid://c64t5qco6f0gu" path="res://Prefab/Particles/Smoke/ZamboniSmoke/ZamboniSmoke.tscn" id="8_a6b0q"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_8awqo"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="12_ggpel"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Scene/TowerDefenseZombieCatapultComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieCatapult" unique_id=699406748 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_4ls0e")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_l5olw")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+attackAnimeClip = "Walk"
+dieAnimeClip = "Bounce"
+dieWaterAnimeClip = "Bounce"
+config = ExtResource("3_1287q")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieCatapult")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieCatapult/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(-8.499992, 28.000025)
+scale = Vector2(2.825581, 1.2777766)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieCatapult" parent="SpriteGroup/TransformPoint" index="0" unique_id=275405947 instance=ExtResource("4_yy43f")]
+position = Vector2(-12, -33)
+offset = Vector2(-75.037704, -100.31181)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieCatapult" index="0" unique_id=126032783]
+drawLayerId = -2
+position = Vector2(-21.958107, -77.92824)
+rotation = -0.06132246
+scale = Vector2(0.7406911, 0.7407127)
+skew = -0.0046845675
+Layer = 11
+
+[node name="FireSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieCatapult" index="1" unique_id=994499695]
+unique_name_in_owner = true
+script = ExtResource("6_8ifer")
+followSlotId = 23
+useScale = false
+useSkew = false
+Layer = 23
+drawLayerId = 23
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieCatapult/FireSlot" index="0" unique_id=2007809423]
+position = Vector2(153.83565, 27.207935)
+
+[node name="ZamboniSmoke" parent="SpriteGroup/TransformPoint" index="1" unique_id=842698775 instance=ExtResource("8_a6b0q")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -8)

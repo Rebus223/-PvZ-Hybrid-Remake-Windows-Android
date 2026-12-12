@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dig5lvxfk85wp"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x64_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_oa36n"]
+[ext_resource type="Script" uid="uid://dyfyacv272hsh" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Scene/TowerDefensePlantMagnetnut.cs" id="2_i8vmj"]
+[ext_resource type="Resource" uid="uid://7cj5ktqlk63a" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Config/TowerDefensePlantMagnetnut.tres" id="3_4kfot"]
+[ext_resource type="PackedScene" uid="uid://csp3p80bpd1cn" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Magnetnut.tscn" id="3_hftf4"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="4_etyyw"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Scene/TowerDefensePlantMagnetnutComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantMaganetnut" unique_id=557379004 node_paths=PackedStringArray("sprite") instance=ExtResource("1_oa36n")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_i8vmj")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+breakDownTime = 15.0
+config = ExtResource("3_4kfot")
+sprite = NodePath("SpriteGroup/TransformPoint/Magnetnut")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1.5, 34.5)
+
+[node name="Magnetnut" parent="SpriteGroup/TransformPoint" index="0" unique_id=1945230597 instance=ExtResource("3_hftf4")]
+position = Vector2(-1.5, -35.5)
+skipLastFrame = false
+clip = "Idle"
+layerVisible = Array[bool]([false, false, false, false, true, false, false, true, false, false, false, false, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Magnetnut" index="0" unique_id=230792608]
+skew = -0.009689093
+script = ExtResource("4_etyyw")
+followSlotId = 8
+drawLayerId = 8
+offset = Vector2(65, 60)
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Magnetnut/AdobeAnimateSlot" index="0" unique_id=2025659195]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://6gc6pv7nsm1e"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_5n1hr"]
+[ext_resource type="Script" uid="uid://0skliwrjs5mx" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/Scene/TowerDefenseZombieSleepMage.cs" id="2_k3qt5"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="3_50cyp"]
+[ext_resource type="Resource" uid="uid://4epr35ca6whn" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/Config/TowerDefenseZombieSleepMage.tres" id="3_d1uhh"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_g7jar"]
+[ext_resource type="Resource" uid="uid://cvvudhvm660sm" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/DamagePoint/Config/ZombieSleepMageDamagePointArm.tres" id="4_k8485"]
+[ext_resource type="Resource" uid="uid://cgo7vi3u5qeeb" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/DamagePoint/Config/ZombieSleepMageDamagePointHead.tres" id="6_46e5p"]
+[ext_resource type="Resource" uid="uid://b3whcky11nq38" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/Scene/TowerDefenseZombieSleepMageStateMachine.tres" id="7_state"]
+[ext_resource type="PackedScene" uid="uid://5pyrwuyclh6x" path="res://Asset/Anime/Character/Zombie/Chapter10/SleepMage/ZombieSleepMage.tscn" id="9_6002o"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_spell"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="water"]
+
+[sub_resource type="Resource" id="Resource_spell"]
+script = ExtResource("script_spell")
+projectileName = &"SleepMagicBall"
+baseDamage = 0.0
+damageFlags = 67
+
+[node name="TowerDefenseZombieSleepMage" unique_id=1750164581 node_paths=PackedStringArray("spellMuzzle", "duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_5n1hr")]
+script = ExtResource("2_k3qt5")
+spellProjectile = SubResource("Resource_spell")
+spellMuzzle = NodePath("SpriteGroup/TransformPoint/ZombieSleepMage/SpellMuzzleSlot/Marker2D")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieSleepMage/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("7_state")
+config = ExtResource("3_d1uhh")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSleepMage")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSleepMage/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_k8485"),
+"Head": ExtResource("6_46e5p")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieSleepMage/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieSleepMage/HeadSlot")
+}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieSleepMage" parent="SpriteGroup/TransformPoint" index="0" unique_id=1043841373 instance=ExtResource("9_6002o")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieSleepMage" index="0" unique_id=368691796]
+position = Vector2(-17.79853, -54.75196)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieSleepMage" index="1" unique_id=941682463]
+position = Vector2(4.3533554, -6.2937293)
+rotation = -0.052871957
+scale = Vector2(0.7998177, 0.7998177)
+
+[node name="SpellMuzzleSlot" parent="SpriteGroup/TransformPoint/ZombieSleepMage" index="3" unique_id=1931085204]
+position = Vector2(-34.809322, 17.760765)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieSleepMage" index="4" unique_id=1956536430]
+position = Vector2(-11.667828, -45.422974)
+rotation = -0.02097072
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1600000004 instance=ExtResource("water")]
+visible = false
+position = Vector2(-5, -52)
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieSleepMage"]

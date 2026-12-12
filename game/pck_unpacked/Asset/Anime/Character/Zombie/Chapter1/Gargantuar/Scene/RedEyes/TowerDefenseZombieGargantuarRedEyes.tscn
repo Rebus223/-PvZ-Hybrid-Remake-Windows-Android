@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bc8e1ej3tesie"]
+
+[ext_resource type="PackedScene" uid="uid://be74ryvl4k6y7" path="res://Prefab/TowerDefense/Character/TowerDefenseZombieGargantuarBase.tscn" id="1_vilmc"]
+[ext_resource type="Script" uid="uid://cvbncqfq8qyta" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Scene/RedEyes/TowerDefenseZombieGargantuarRedEyes.cs" id="2_yeomg"]
+[ext_resource type="Resource" uid="uid://c0htp5ig8owav" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Config/TowerDefenseZombieGargantuarRedEyes.tres" id="3_vilmc"]
+[ext_resource type="Resource" uid="uid://c4v416ks2xk7j" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorBlackHelmet.tres" id="4_3j53b"]
+[ext_resource type="Resource" uid="uid://c1eumy3cpy2a0" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorBucket.tres" id="5_8t3db"]
+[ext_resource type="Resource" uid="uid://bj3dms6cau0di" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorScreendoor.tres" id="6_x3mgu"]
+[ext_resource type="Resource" uid="uid://dhhuc6aqb3fn0" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorShield.tres" id="7_18f3g"]
+[ext_resource type="Resource" uid="uid://3hqi6b5h245c" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorSpecialHelmet.tres" id="8_bixbu"]
+[ext_resource type="Resource" uid="uid://cuby4qhrxt5uo" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Armor/Config/ZombieGargantuarArmorHelmet.tres" id="9_3j53b"]
+[ext_resource type="PackedScene" uid="uid://cmf6p5u5cs8ts" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Sprite/RedEyes/ZombieGargantuarRedEyes.tscn" id="9_vilmc"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Gargantuar/Scene/RedEyes/TowerDefenseZombieGargantuarRedEyesComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieGargantuarRedEyes" unique_id=570429066 node_paths=PackedStringArray("impSpawnSlot", "sprite", "headSlot") instance=ExtResource("1_vilmc")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_yeomg")
+impName = "ZombieImp"
+impSpawnSlot = NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/ImpSlot")
+walkSpeedScale = 0.4
+dieWaterAnimeClip = "WaterDeath"
+waterHeight = 85.0
+config = ExtResource("3_vilmc")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/HeadSlot")
+damagePart = {
+"BlackHelmet": ExtResource("4_3j53b"),
+"Bucket": ExtResource("5_8t3db"),
+"Helmet": ExtResource("9_3j53b"),
+"Screendoor": ExtResource("6_x3mgu"),
+"Shield": ExtResource("7_18f3g"),
+"SpecialHelmet": ExtResource("8_bixbu")
+}
+damagePartSlot = {
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/HelmetSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/BucketSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/HelmetSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/ScreenDoorSlot"),
+"Shield": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/ScreenDoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieGargantuarRedEyes/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="ZombieGargantuarRedEyes" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=440460430 instance=ExtResource("9_vilmc")]
+position = Vector2(-12, -36)
+Animation/MediaReplace/Ground.png  = "res://Asset/AtlasSource/Armor/Texture/Character/Armor/Bucket/ZombieBucket1.png"
+Animation/MediaReplace/Zombie_bucket1.png  = "res://Asset/AtlasSource/Armor/Texture/Character/Armor/BlackHelmet/ZombieBlackHelmet1.png"
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="0" unique_id=996547591]
+drawLayerId = -2
+position = Vector2(-52.88541, -77.586624)
+rotation = -0.10373756
+scale = Vector2(0.9995157, 0.9995157)
+Layer = 33
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="1" unique_id=97954678]
+position = Vector2(-49.83085, -94.91597)
+rotation = 0.043616503
+scale = Vector2(0.99960303, 0.99960303)
+Layer = 35
+
+[node name="HelmetSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="2" unique_id=25957092]
+position = Vector2(-55.953518, -79.18153)
+rotation = 0.043616503
+scale = Vector2(0.99960303, 0.99960303)
+Layer = 36
+
+[node name="ScreenDoorSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="3" unique_id=822773190]
+position = Vector2(-57.896175, -7.613285)
+rotation = -0.26481348
+scale = Vector2(0.9999213, 0.9999213)
+Layer = 38
+
+[node name="ImpSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="4" unique_id=705570406]
+position = Vector2(42.297523, -114.156166)
+rotation = 0.2322449
+scale = Vector2(0.9976906, 0.99873227)
+skew = -0.086072326
+Layer = 21
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieGargantuarRedEyes" index="5" unique_id=1334325597]
+position = Vector2(-114.624, -10)
+Layer = 1

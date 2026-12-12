@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c4cfa3jut2faf"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="Resource_a0bxo"]
+
+[ext_resource type="Script" uid="uid://cverqlecpe5l1" path="res://Asset/Anime/Character/Plant/Gold/SuperWallnutMan/Scene/TowerDefensePlantSuperWallnutMan.cs" id="Resource_kicss"]
+
+[ext_resource type="Resource" uid="uid://bdydvmx5y4tc2" path="res://Asset/Anime/Character/Plant/Gold/SuperWallnutMan/Config/TowerDefensePlantSuperWallnutMan.tres" id="Resource_l5ejo"]
+
+[ext_resource type="PackedScene" uid="uid://e7q2gmjpadil" path="res://Asset/Anime/Character/Plant/Gold/SuperWallnutMan/SuperWallnutMan.tscn" id="Resource_bqsmn"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="Resource_6nsgv"]
+
+[ext_resource type="Resource" uid="uid://c1jc73y6nrvo6" path="res://Asset/Anime/Character/Plant/Gold/SuperWallnutMan/Scene/TowerDefensePlantSuperWallnutManStateMachine.tres" id="Resource_pkxst"]
+
+[ext_resource type="Resource" uid="uid://dx1gguej30xew" path="res://Asset/Anime/Character/Plant/Gold/SuperWallnutMan/Scene/TowerDefensePlantSuperWallnutManComponentSet.tres" id="Resource_gr4no"]
+
+[node name="TowerDefensePlantSuperWallnutMan" node_paths=PackedStringArray("sprite", "fistPoint") instance=ExtResource("Resource_a0bxo")]
+script = ExtResource("Resource_kicss")
+config = ExtResource("Resource_l5ejo")
+HitBoxDefinition = ExtResource("Resource_6nsgv")
+sprite = NodePath("SpriteGroup/TransformPoint/SuperWallnutMan")
+deathSpriteScene = ExtResource("Resource_bqsmn")
+MainStateMachineDefinition = ExtResource("Resource_pkxst")
+ComponentSet = ExtResource("Resource_gr4no")
+fistPoint = NodePath("SpriteGroup/TransformPoint/FistPoint")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(2.5, 40)
+
+[node name="SuperWallnutMan" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_bqsmn")]
+position = Vector2(-2.5, -40)
+
+[node name="FistPoint" type="Marker2D" parent="SpriteGroup/TransformPoint" index="1"]
+position = Vector2(42.5, -50)

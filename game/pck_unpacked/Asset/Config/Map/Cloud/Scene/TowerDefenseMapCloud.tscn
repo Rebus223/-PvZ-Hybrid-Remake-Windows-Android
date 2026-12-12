@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://brklvah5g5ven"]
+
+[ext_resource type="Script" uid="uid://bupryp17ppjn8" path="res://Asset/Config/Map/Cloud/Scene/TowerDefenseMapCloud.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://dsttny2fw8fnu" path="res://Asset/Config/Map/MagicGarden/Scene/Day/TowerDefenseMapMagicGardenDayGradient.tres" id="2_gradient"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Cloud/Cloud.jpg" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://bbbiwhq1ib7vi" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Stripe.png" id="4_stripe"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Cloud/CloudInterior.png" id="5_floor"]
+[ext_resource type="Texture2D" path="res://Asset/Texture/TowerDefense/Background/TowerDefenseMap/Cloud/CloudMask.png" id="6_door"]
+[ext_resource type="PackedScene" uid="uid://c62pmmfys8d1w" path="res://Asset/Anime/Effect/CloudDisappear/CloudDisappear.tscn" id="7_fall"]
+
+[node name="TowerDefenseMapCloud" type="Node2D" node_paths=PackedStringArray("stripe")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_map")
+fallEffect = ExtResource("7_fall")
+fallEffectClip = "Idle"
+stripe = NodePath("Stripe")
+canvasModulateGradient = ExtResource("2_gradient")
+enterRoomRevealNodeNames = "Interior,Mask"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Interior" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 230)
+texture = ExtResource("5_floor")
+centered = false
+
+[node name="EnterRoomLayer" type="CanvasLayer" parent="."]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Mask" type="Sprite2D" parent="EnterRoomLayer"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 115)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_door")
+centered = false
+
+[node name="Stripe" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(494, 172)
+scale = Vector2(2, 4.0239044)
+texture = ExtResource("4_stripe")
+centered = false

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b2jp6eifnm3f4"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_nxeko"]
+[ext_resource type="Resource" uid="uid://dvg802o7v8w5x" path="res://Asset/Anime/Character/Plant/Chapter9/MagicBean/Scene/TowerDefensePlantMagicBeanComponentSet.tres" id="2_gvqvu"]
+[ext_resource type="Script" uid="uid://b5iwp0wbgsve" path="res://Asset/Anime/Character/Plant/Chapter9/MagicBean/Scene/TowerDefensePlantMagicBean.cs" id="3_tj2wa"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="4_fhc8y"]
+[ext_resource type="Resource" uid="uid://c617itbrjkyit" path="res://Asset/Anime/Character/Plant/Chapter9/MagicBean/Config/TowerDefensePlantMagicBean.tres" id="5_3deal"]
+[ext_resource type="PackedScene" uid="uid://bspalqf5mrbyp" path="res://Asset/Anime/Character/Plant/Chapter9/MagicBean/MagicBean.tscn" id="6_n1cac"]
+
+[node name="TowerDefensePlantMagicBean" unique_id=1219512726 node_paths=PackedStringArray("sprite") instance=ExtResource("1_nxeko")]
+showHealthOffset = Vector2(0, -30)
+z_index = -9
+script = ExtResource("3_tj2wa")
+HitBoxDefinition = ExtResource("4_fhc8y")
+ComponentSet = ExtResource("2_gvqvu")
+sleepAnimeClip = "Sleep"
+config = ExtResource("5_3deal")
+sprite = NodePath("SpriteGroup/TransformPoint/MagicBean")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 4)
+
+[node name="MagicBean" parent="SpriteGroup/TransformPoint" index="0" unique_id=365456987 instance=ExtResource("6_n1cac")]
+position = Vector2(0, -4)

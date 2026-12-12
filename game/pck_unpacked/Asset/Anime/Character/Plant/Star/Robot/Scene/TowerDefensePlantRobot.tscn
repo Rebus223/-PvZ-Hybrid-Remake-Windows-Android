@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://g87s5ftavyrn"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_124x33_At_39_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/Robot/Scene/TowerDefensePlantRobotComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_fnu6k"]
+[ext_resource type="Script" uid="uid://bxr7r10otw2rk" path="res://Asset/Anime/Character/Plant/Star/Robot/Scene/TowerDefensePlantRobot.cs" id="2_s13r6"]
+[ext_resource type="Resource" uid="uid://b4br5wln5x085" path="res://Asset/Anime/Character/Plant/Star/Robot/Config/TowerDefensePlantRobot.tres" id="3_3mwcn"]
+[ext_resource type="PackedScene" uid="uid://1om2rkr0bvfp" path="res://Asset/Anime/Character/Plant/Star/Robot/Robot.tscn" id="6_fm7ae"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Star/Robot/Scene/TowerDefensePlantRobotStateMachine.tres" id="state_machine"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_fwu72"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="12_fdc8m"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_xugl0"]
+[node name="TowerDefensePlantRobot" unique_id=1914587403 node_paths=PackedStringArray("sprite") instance=ExtResource("1_fnu6k")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(39, 0)
+script = ExtResource("2_s13r6")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+idleAnimeClip = "IdleA"
+sleepAnimeClip = "IdleA"
+config = ExtResource("3_3mwcn")
+sprite = NodePath("SpriteGroup/TransformPoint/Robot")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(36.5, 48)
+scale = Vector2(1.8488373, 1)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(46.5, 38)
+
+[node name="Robot" parent="SpriteGroup/TransformPoint" index="0" unique_id=1128723220 instance=ExtResource("6_fm7ae")]
+position = Vector2(-46.5, -38)
+clip = "IdleA"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Robot" index="0" unique_id=1815139906]
+unique_name_in_owner = true
+script = ExtResource("8_fwu72")
+followSlotId = 42
+drawLayerId = 42
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Robot/ProjectileSlot" index="0" unique_id=365035273]
+position = Vector2(69.30016, 27.09903)
+
+[node name="ProjectileSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/Robot" index="1" unique_id=413109267]
+unique_name_in_owner = true
+script = ExtResource("8_fwu72")
+followSlotId = 20
+drawLayerId = 20
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D2" type="Marker2D" parent="SpriteGroup/TransformPoint/Robot/ProjectileSlot2" index="0" unique_id=1385361765]
+position = Vector2(69.67812, 26.70048)
+rotation = 0.0051215375
+scale = Vector2(1.0000006, 1.0000006)
+
+[node name="ProjectileSlot3" type="Node2D" parent="SpriteGroup/TransformPoint/Robot" index="2" unique_id=1067402560]
+unique_name_in_owner = true
+script = ExtResource("8_fwu72")
+followSlotId = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D3" type="Marker2D" parent="SpriteGroup/TransformPoint/Robot/ProjectileSlot3" index="0" unique_id=1853380907]
+position = Vector2(33.750515, -5.7665386)
+rotation = 0.0051215375
+scale = Vector2(1.0000006, 1.0000006)

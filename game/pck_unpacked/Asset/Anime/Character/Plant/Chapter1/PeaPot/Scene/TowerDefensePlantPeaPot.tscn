@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://txj87yx4cfum"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_wktr3"]
+[ext_resource type="Script" uid="uid://du6ilda361e75" path="res://Asset/Anime/Character/Plant/Chapter1/PeaPot/Scene/TowerDefensePlantPeaPot.cs" id="2_ndlsk"]
+[ext_resource type="PackedScene" uid="uid://bbo5mxssbqcp1" path="res://Asset/Anime/Character/Plant/Chapter1/PeaPot/PeaPot.tscn" id="3_ndlsk"]
+[ext_resource type="Resource" uid="uid://cq7aucfsrc2ni" path="res://Asset/Anime/Character/Plant/Chapter1/PeaPot/Config/TowerDefensePlantPeaPot.tres" id="3_v0l8v"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_d3eg6"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/PeaPot/Scene/TowerDefensePlantPeaPotComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="11_lp4ph"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="12_hy72r"]
+[ext_resource type="Texture2D" uid="uid://b5fatcmdsnbal" path="res://Asset/Texture/Character/Effect/PotShadow.png" id="PotShadowTexture"]
+
+[node name="TowerDefensePlantPeaPot" unique_id=1022488252 node_paths=PackedStringArray("sprite") instance=ExtResource("1_wktr3")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_ndlsk")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "Pea"
+config = ExtResource("3_v0l8v")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaPot")
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 66)
+scale = Vector2(0.821918, 0.77551)
+texture = ExtResource("PotShadowTexture")
+offset = Vector2(0, -24.5)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1.5, 58)
+
+[node name="PeaPot" parent="SpriteGroup/TransformPoint" index="0" unique_id=1310260444 instance=ExtResource("3_ndlsk")]
+position = Vector2(1.5, -54)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, true, true, false, false, false, false, true, false, true, false, false, false, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="PotSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaPot" index="0" unique_id=334633899]
+script = ExtResource("5_d3eg6")
+followSlotId = 4
+drawLayerId = 4
+useScale = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaPot/PotSlot" index="0" unique_id=588788663]
+position = Vector2(32, 0)
+
+[node name="MouseSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PeaPot" index="1" unique_id=1706958154]
+script = ExtResource("5_d3eg6")
+followSlotId = 12
+drawLayerId = 12
+useRotate = false
+useSkew = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/PeaPot/MouseSlot" index="0" unique_id=1582141681]
+position = Vector2(23.170506, 7.7530155)

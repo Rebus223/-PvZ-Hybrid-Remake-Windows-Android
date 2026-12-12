@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://lc2xwu2blfpk"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_r56k2"]
+[ext_resource type="Script" uid="uid://decmyo31v416c" path="res://Asset/Anime/Character/Plant/Chapter1/SunBean/Scene/TowerDefensePlantSunBean.cs" id="2_boswo"]
+[ext_resource type="Resource" uid="uid://cdg22sdahhuqq" path="res://Asset/Anime/Character/Plant/Chapter1/SunBean/Config/TowerDefensePlantSunBean.tres" id="3_puhsu"]
+[ext_resource type="PackedScene" uid="uid://dmqoxfffxb663" path="res://Asset/Anime/Character/Plant/Chapter1/SunBean/SunBean.tscn" id="4_puhsu"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_qctjh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/SunBean/Scene/TowerDefensePlantSunBeanComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantSunBean" unique_id=966907818 node_paths=PackedStringArray("sprite") instance=ExtResource("1_r56k2")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, -30)
+z_index = -9
+script = ExtResource("2_boswo")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 15
+growUpTime = 60.0
+config = ExtResource("3_puhsu")
+sprite = NodePath("SpriteGroup/TransformPoint/SunBean")
+Custom = Array[String]([])
+itemLayer = 6
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-4, -17.5)
+
+[node name="SunBean" parent="SpriteGroup/TransformPoint" index="0" unique_id=1619613087 instance=ExtResource("4_puhsu")]
+position = Vector2(4, 17.5)
+trueFrameRate = 180.0
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SunBean" index="0" unique_id=8034241]
+script = ExtResource("5_qctjh")
+followSlotId = 25
+Layer = 25
+drawLayerId = 25
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SunBean/AdobeAnimateSlot" index="0" unique_id=372484563]
+position = Vector2(25.9647, 36.4399)

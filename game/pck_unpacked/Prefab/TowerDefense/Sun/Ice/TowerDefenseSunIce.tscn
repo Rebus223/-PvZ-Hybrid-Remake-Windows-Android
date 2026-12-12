@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dy2owdn4knajq"]
+
+[ext_resource type="Script" uid="uid://ctbbp5br0n3oc" path="res://Prefab/TowerDefense/Sun/Ice/TowerDefenseSunIce.cs" id="Resource_hpqee"]
+[ext_resource type="PackedScene" uid="uid://bxyh8toycujvf" path="res://Asset/Anime/Effect/Sun/IceSun/IceSun.tscn" id="Resource_wd0xe"]
+[ext_resource type="PackedScene" uid="uid://bhh76tmil13cb" path="res://Script/Component/MoveComponent/MoveComponent.tscn" id="Resource_btrqo"]
+
+[node name="TowerDefenseSunIce" type="Node2D"]
+physics_interpolation_mode = 1
+z_index = 1000
+script = ExtResource("Resource_hpqee")
+
+[node name="SunSprite" parent="." instance=ExtResource("Resource_wd0xe")]
+unique_name_in_owner = true
+material = null
+trueFrameRate = 180.0
+
+[node name="MoveComponent" parent="SunSprite" instance=ExtResource("Resource_btrqo")]
+unique_name_in_owner = true
+
+[node name="DieDownTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 15.0
+one_shot = true
+autostart = true

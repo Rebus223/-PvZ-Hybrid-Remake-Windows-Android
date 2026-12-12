@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://qwbmegu3m8r1"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_fu42f"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="Resource_p69op"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_n2hwd"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Resource_71ph8"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Resource_7ph6g"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Resource_hck9s"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="Resource_2z9w5"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Resource_g4z51"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_r91dj"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Resource_h927c"]
+script = ExtResource("Resource_7ph6g")
+Geometry = SubResource("SegmentShape2D_r91dj")
+LocalTransform = Transform2D(0.9396926207859084, -0.3420201433256687, 0.3420201433256687, 0.9396926207859084, 0, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_iyhnt"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Resource_6v9lp"]
+script = ExtResource("Resource_7ph6g")
+Geometry = SubResource("SegmentShape2D_iyhnt")
+LocalTransform = Transform2D(0.984807753012208, -0.17364817766693033, 0.17364817766693033, 0.984807753012208, 0, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_kezs9"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Resource_lk905"]
+script = ExtResource("Resource_7ph6g")
+Geometry = SubResource("SegmentShape2D_kezs9")
+LocalTransform = Transform2D(1.0, 0.0, -0.0, 1.0, 0, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pvast"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Resource_c9k7u"]
+script = ExtResource("Resource_7ph6g")
+Geometry = SubResource("SegmentShape2D_pvast")
+LocalTransform = Transform2D(0.984807753012208, 0.17364817766693033, -0.17364817766693033, 0.984807753012208, 0, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_sgzyl"]
+b = Vector2(100, 0)
+
+[sub_resource type="Resource" id="Resource_rdh8b"]
+script = ExtResource("Resource_7ph6g")
+Geometry = SubResource("SegmentShape2D_sgzyl")
+LocalTransform = Transform2D(0.9396926207859084, 0.3420201433256687, -0.3420201433256687, 0.9396926207859084, 0, 0)
+
+[sub_resource type="Resource" id="Resource_8416z"]
+script = ExtResource("Resource_2z9w5")
+num = 20.0
+damageFlags = 2
+
+[sub_resource type="Resource" id="Resource_k1o3h"]
+script = ExtResource("Resource_71ph8")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Resource_7ph6g")]([SubResource("Resource_h927c"), SubResource("Resource_6v9lp"), SubResource("Resource_lk905"), SubResource("Resource_c9k7u"), SubResource("Resource_rdh8b")])
+spritePath = NodePath("SpriteGroup/TransformPoint/WildFumeShroom")
+attackAnimeClipsArray = Array[String](["Fire"])
+attackAnimeClips = "Fire"
+attackEventName = "fire"
+attackAnimeTimeScale = 3.0
+attackInterval = 2.0
+attackIntervalOffset = 0.0
+eventList = Array[ExtResource("Resource_hck9s")]([SubResource("Resource_8416z")])
+checkGrid = false
+checkEachShape = true
+checkHeight = true
+damageIgnoreHeight = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.other.wild_fume_shroom"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_g4z51")
+
+[resource]
+script = ExtResource("Resource_fu42f")
+ParentSet = ExtResource("Resource_p69op")
+Components = Array[ExtResource("Resource_n2hwd")]([SubResource("Resource_k1o3h")])

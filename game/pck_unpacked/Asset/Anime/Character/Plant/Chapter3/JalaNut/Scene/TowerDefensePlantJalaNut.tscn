@@ -1,0 +1,81 @@
+[gd_scene format=4 uid="uid://c5eqed4frtbom"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_40p5x80_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_j7oe8"]
+[ext_resource type="Script" uid="uid://b7323yi5wj1vb" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/Scene/TowerDefensePlantJalaNut.cs" id="2_ryum5"]
+[ext_resource type="Resource" uid="uid://ch0pljbpri5b3" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/Config/TowerDefensePlantJalaNut.tres" id="3_yb125"]
+[ext_resource type="PackedScene" uid="uid://csuca4h8t11sj" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/JalaNut.tscn" id="4_h2jes"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="PeriodicParentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="10_eclkk"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="11_8wp2e"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="11_ryum5"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="12_bg7bo"]
+[ext_resource type="Script" uid="uid://dp2pqwer6loc1" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffRedHeat.cs" id="12_qcfn0"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="12_yb125"]
+
+[sub_resource type="Resource" id="Resource_8eyjb"]
+script = ExtResource("11_8wp2e")
+num = 40.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="Resource_leatl"]
+script = ExtResource("12_qcfn0")
+time = 1.0
+metadata/_custom_type_script = "uid://dp2pqwer6loc1"
+
+[sub_resource type="Resource" id="Resource_qcfn0"]
+script = ExtResource("12_yb125")
+buffList = Array[ExtResource("11_ryum5")]([SubResource("Resource_leatl")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.jala_nut"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+eventList = Array[ExtResource("10_eclkk")]([SubResource("Resource_8eyjb")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("12_bg7bo")
+
+[sub_resource type="Resource" id="PeriodicDpsDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.jala_nut_dps"
+InstanceId = "character.periodic_area_event.dps"
+WireIndex = 1
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent2"])
+attackMethod = "Dps"
+eventList = Array[ExtResource("10_eclkk")]([SubResource("Resource_qcfn0")])
+
+[sub_resource type="Resource" id="PeriodicComponentSet"]
+script = ExtResource("PeriodicComponentSetScript")
+ParentSet = ExtResource("PeriodicParentSet")
+Components = Array[Resource]([SubResource("PeriodicDefinition"), SubResource("PeriodicDpsDefinition")])
+
+[node name="TowerDefensePlantJalaNut" unique_id=989611307 node_paths=PackedStringArray("sprite") instance=ExtResource("1_j7oe8")]
+ComponentSet = SubResource("PeriodicComponentSet")
+script = ExtResource("2_ryum5")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_yb125")
+sprite = NodePath("SpriteGroup/TransformPoint/JalaNut")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-3, 35.5)
+
+[node name="JalaNut" parent="SpriteGroup/TransformPoint" index="0" unique_id=351413256 instance=ExtResource("4_h2jes")]
+position = Vector2(3, -35.5)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://duk0tmrgrwj38"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_a3r4z"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_tc56l"]
+[ext_resource type="Script" uid="uid://cd12udyhv7ea8" path="res://Asset/Anime/Character/Plant/HybridPark/FrostShroom/Scene/TowerDefensePlantFrostShroom.cs" id="3_zcadn"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_7kes3"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="5_073ib"]
+[ext_resource type="Resource" uid="uid://dfxxvb6mhckdv" path="res://Asset/Anime/Character/Plant/HybridPark/FrostShroom/Config/TowerDefensePlantFrostShroom.tres" id="6_7eokb"]
+[ext_resource type="PackedScene" uid="uid://bdk5cnooujktl" path="res://Asset/Anime/Character/Plant/HybridPark/FrostShroom/FrostShroom.tscn" id="7_ftrhu"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_69n9r"]
+[ext_resource type="Texture2D" uid="uid://bgqrj8e8qsgw8" path="res://Asset/Config/Projectile/Puff/Sprite/PuffShroom/ProjectilePuffShroomPuff.png" id="9_h3aru"]
+
+[ext_resource type="Resource" uid="uid://d1ny5fh40bc4t" path="res://Asset/Anime/Character/Plant/HybridPark/FrostShroom/Scene/TowerDefensePlantFrostShroomComponentSet.tres" id="10_osg26"]
+[sub_resource type="Curve" id="11_zmpml"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.589744, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="12_67xob"]
+curve = SubResource("11_zmpml")
+
+[sub_resource type="Curve" id="13_wr8x2"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 38.1566), 0.0, 0.0, 0, 0, Vector2(0.535897, 100), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="14_dygbr"]
+curve = SubResource("13_wr8x2")
+
+[sub_resource type="ParticleProcessMaterial" id="15_69ixn"]
+lifetime_randomness = 0.38
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 1.0
+flatness = 0.552
+initial_velocity_min = 240.58
+initial_velocity_max = 788.5
+gravity = Vector3(0, 0, 0)
+damping_min = 3.199
+damping_max = 36.884
+damping_curve = SubResource("14_dygbr")
+scale_min = 0.6
+scale_max = 0.9
+alpha_curve = SubResource("12_67xob")
+
+[sub_resource type="Resource" id="Resource_wyh2y"]
+script = ExtResource("5_073ib")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+
+
+[node name="TowerDefensePlantFrostShroom" node_paths=PackedStringArray("sprite") instance=ExtResource("2_tc56l")]
+script = ExtResource("3_zcadn")
+ComponentSet = ExtResource("10_osg26")
+HitBoxDefinition = ExtResource("1_a3r4z")
+sleepAnimeClip = "Sleep"
+config = ExtResource("6_7eokb")
+sprite = NodePath("SpriteGroup/TransformPoint/FrostShroom")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 51)
+scale = Vector2(1.2093, 1.47222)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0"]
+position = Vector2(0, 39)
+
+[node name="FrostShroom" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("7_ftrhu")]
+position = Vector2(0, -39)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/FrostShroom" index="0"]
+script = ExtResource("8_69n9r")
+skew = 4.529953e-05
+followSlotId = 7
+Layer = 7
+drawLayerId = 7
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/FrostShroom/AdobeAnimateSlot" index="0"]
+position = Vector2(9.025894, 11.193742)
+
+[node name="FireParticles" type="GPUParticles2D" parent="SpriteGroup/TransformPoint/FrostShroom/AdobeAnimateSlot" index="1"]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(8.79036, 13.2048)
+rotation = -0.0306024
+scale = Vector2(1.21982, 1.28157)
+skew = 0.0306022
+emitting = false
+modulate = Color(0.25, 0.85, 1, 1)
+amount = 64
+texture = ExtResource("9_h3aru")
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.4
+randomness = 0.4
+process_material = SubResource("15_69ixn")

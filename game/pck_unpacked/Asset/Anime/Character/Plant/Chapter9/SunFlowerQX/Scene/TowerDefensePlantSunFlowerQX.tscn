@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bgsvruk2tw133"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_xqouu"]
+[ext_resource type="Script" uid="uid://c8mtxqqhgn51v" path="res://Asset/Anime/Character/Plant/Chapter9/SunFlowerQX/Scene/TowerDefensePlantSunFlowerQX.cs" id="2_40jt4"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="3_74gc8"]
+[ext_resource type="Resource" uid="uid://4lhvleemkwq0" path="res://Asset/Anime/Character/Plant/Chapter9/SunFlowerQX/Config/TowerDefensePlantSunFlowerQX.tres" id="4_aqon8"]
+[ext_resource type="PackedScene" uid="uid://d2fngxxox2o1o" path="res://Asset/Anime/Character/Plant/Chapter9/SunFlowerQX/SunFlowerQX.tscn" id="5_jbli2"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_ugmn1"]
+[ext_resource type="Resource" uid="uid://dd5s0pv7an5fv" path="res://Asset/Anime/Character/Plant/Chapter9/SunFlowerQX/Scene/TowerDefensePlantSunFlowerQXComponentSet.tres" id="7_oqr18"]
+[ext_resource type="Resource" uid="uid://b5sfqx7k8x7r2" path="res://Asset/Anime/Character/Plant/Chapter9/SunFlowerQX/Scene/TowerDefensePlantSunFlowerQXStateMachine.tres" id="8_stm"]
+
+[node name="TowerDefensePlantSunFlowerQX" unique_id=773252184 node_paths=PackedStringArray("sprite") instance=ExtResource("1_xqouu")]
+ComponentSet = ExtResource("7_oqr18")
+script = ExtResource("2_40jt4")
+HitBoxDefinition = ExtResource("3_74gc8")
+MainStateMachineDefinition = ExtResource("8_stm")
+config = ExtResource("4_aqon8")
+sprite = NodePath("SpriteGroup/TransformPoint/SunFlowerQX")
+
+produceInterval = 25.0
+sunNum = 25
+produceType = "QXSun"
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-3, 43.5)
+
+[node name="SunFlowerQX" parent="SpriteGroup/TransformPoint" index="0" unique_id=1155473962 instance=ExtResource("5_jbli2")]
+position = Vector2(3, -43.5)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SunFlowerQX" index="0" unique_id=1279487374]
+position = Vector2(-19.964596, -28.020496)
+scale = Vector2(0.7999878, 0.8319946)
+script = ExtResource("6_ugmn1")
+followSlotId = 28
+drawLayerId = 28
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SunFlowerQX/AdobeAnimateSlot" index="0" unique_id=755822239]
+position = Vector2(29.2062, 23.8581)

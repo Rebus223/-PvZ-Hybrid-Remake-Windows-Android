@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://hpvf6i8jv80n"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_3wisg"]
+[ext_resource type="Script" uid="uid://b37uyexd4nbyq" path="res://Asset/Anime/Character/Plant/Other/ThreeCornpult/Scene/TowerDefensePlantThreeCornpult.cs" id="2_m7gvy"]
+[ext_resource type="Resource" uid="uid://cwar22jmnnr1u" path="res://Asset/Anime/Character/Plant/Other/ThreeCornpult/Config/TowerDefensePlantThreeCornpult.tres" id="3_r7o84"]
+[ext_resource type="PackedScene" uid="uid://0aiyk7m37v5n" path="res://Asset/Anime/Character/Plant/Other/ThreeCornpult/ThreeCornpult.tscn" id="4_w5hib"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_q7cyv"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_8nrgk"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_fqp67"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/ThreeCornpult/Scene/TowerDefensePlantThreeCornpultComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantThreeCornpult" unique_id=1482652883 node_paths=PackedStringArray("sprite") instance=ExtResource("1_3wisg")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_m7gvy")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+config = ExtResource("3_r7o84")
+sprite = NodePath("SpriteGroup/TransformPoint/ThreeCornpult")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-10.5, 35.5)
+
+[node name="ThreeCornpult" parent="SpriteGroup/TransformPoint" index="0" unique_id=2002974393 instance=ExtResource("4_w5hib")]
+position = Vector2(10.5, -35.5)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ThreeCornpult" index="0" unique_id=1463569932]
+script = ExtResource("6_q7cyv")
+followSlotId = 10
+Layer = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ThreeCornpult/AdobeAnimateSlot" index="0" unique_id=918895765]
+position = Vector2(14.1167, 12.9167)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/ThreeCornpult" index="1" unique_id=32146935]
+script = ExtResource("6_q7cyv")
+followSlotId = 33
+Layer = 33
+drawLayerId = 33
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D2" type="Marker2D" parent="SpriteGroup/TransformPoint/ThreeCornpult/AdobeAnimateSlot2" index="0" unique_id=1545572245]
+position = Vector2(14.1167, 12.9167)
+
+[node name="AdobeAnimateSlot3" type="Node2D" parent="SpriteGroup/TransformPoint/ThreeCornpult" index="2" unique_id=832074833]
+script = ExtResource("6_q7cyv")
+followSlotId = 43
+Layer = 43
+drawLayerId = 43
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D3" type="Marker2D" parent="SpriteGroup/TransformPoint/ThreeCornpult/AdobeAnimateSlot3" index="0" unique_id=816537167]
+position = Vector2(14.1167, 12.9167)

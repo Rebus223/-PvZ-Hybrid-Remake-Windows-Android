@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://blyefyj1ukvn5"]
+
+[ext_resource type="Texture2D" uid="uid://dv5x6ax2qiod0" path="res://Asset/Anime/Particles/Explosion/ExplosionCloud.png" id="1_yunen"]
+[ext_resource type="Material" uid="uid://b8ybb77i3c8vc" path="res://Prefab/Particles/Explosion/ZamboniSRExplosion/ZamboniSRExplosion.tres" id="2_n21dn"]
+[ext_resource type="Script" uid="uid://cmjj5ejt1ranr" path="res://Extends/Particles/GPUParticles2DOnece.cs" id="3_71i6w"]
+[ext_resource type="Texture2D" uid="uid://deyao4tj1dn5h" path="res://Prefab/Particles/Explosion/ZamboniSRExplosion/ZamboniSRParts.png" id="4_hcyan"]
+[ext_resource type="Material" uid="uid://bnj1ek6ebjlrq" path="res://Prefab/Particles/Explosion/ZamboniSRExplosion/ZamboniSRExplosionPart.tres" id="5_lhcon"]
+[ext_resource type="Texture2D" uid="uid://pnsewtswkspx" path="res://Prefab/Particles/Explosion/ZamboniSRExplosion/Zombie_zamboniSR_1_damage2.png" id="6_erjyv"]
+[ext_resource type="Texture2D" uid="uid://c5dt52ot10kla" path="res://Prefab/Particles/Explosion/ZamboniSRExplosion/Zombie_zamboniSR_wheel.png" id="7_wu8cg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pvbux"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Curve" id="Curve_0pfas"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.501228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jv0go"]
+curve = SubResource("Curve_0pfas")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8hse5"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 500.0
+initial_velocity_max = 600.0
+angular_velocity_min = -220.29
+angular_velocity_max = 206.87
+radial_velocity_min = -264.93
+radial_velocity_max = 220.15
+gravity = Vector3(0, 980, 0)
+alpha_curve = SubResource("CurveTexture_jv0go")
+
+[node name="ZamboniSRExplosion" type="GPUParticles2D" unique_id=766672345]
+emitting = false
+amount = 12
+texture = ExtResource("1_yunen")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("2_n21dn")
+script = ExtResource("3_71i6w")
+
+[node name="ZamboniSRExplosionPart" type="GPUParticles2D" parent="." unique_id=110691796]
+material = SubResource("CanvasItemMaterial_pvbux")
+emitting = false
+texture = ExtResource("4_hcyan")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = ExtResource("5_lhcon")
+
+[node name="ZamboniSRExplosionPart2" type="GPUParticles2D" parent="." unique_id=470945041]
+emitting = false
+amount = 1
+texture = ExtResource("6_erjyv")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_8hse5")
+
+[node name="ZamboniSRExplosionPart3" type="GPUParticles2D" parent="." unique_id=54690723]
+emitting = false
+amount = 2
+texture = ExtResource("7_wu8cg")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_8hse5")

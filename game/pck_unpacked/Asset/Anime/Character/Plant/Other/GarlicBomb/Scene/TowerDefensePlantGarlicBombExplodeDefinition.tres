@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://c6vumdmghmnai"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="7_ann7f"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="8_i6atj"]
+[ext_resource type="Script" uid="uid://cn7y3781yd18v" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventGarlic.cs" id="9_o1keh"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="10_adqk7"]
+[ext_resource type="Script" uid="uid://d1fie66tskvhk" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffPoisoning.cs" id="11_j7ekq"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="12_npgbm"]
+[ext_resource type="PackedScene" uid="uid://cnke816ftult6" path="res://Prefab/Particles/Explosion/GarlicBombExplosion/GarlicBombExplosion.tscn" id="13_nymjs"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("8_i6atj")
+num = 500.0
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_8mk8l"]
+script = ExtResource("9_o1keh")
+metadata/_custom_type_script = "uid://cn7y3781yd18v"
+
+[sub_resource type="Resource" id="Resource_j2wlh"]
+script = ExtResource("11_j7ekq")
+time = 10.0
+metadata/_custom_type_script = "uid://d1fie66tskvhk"
+
+[sub_resource type="Resource" id="Resource_jirpn"]
+script = ExtResource("12_npgbm")
+buffList = Array[ExtResource("10_adqk7")]([SubResource("Resource_j2wlh")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/GarlicBomb")
+explodeEvent = Array[ExtResource("7_ann7f")]([SubResource("Resource_hs6c2"), SubResource("Resource_8mk8l"), SubResource("Resource_jirpn")])
+explodeEffect = ExtResource("13_nymjs")
+explodeShape = SubResource("ExplodePreviewShape")
+explodeJalaNum = 500.0
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.other.garlicbomb.scene.towerdefenseplantgarlicbomb.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

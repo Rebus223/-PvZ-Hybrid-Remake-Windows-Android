@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://bd8cbofbky8ju"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_5vwm5"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/ProduceComponent/Definitions/GoldPeaProduceComponentDefinition.tres" id="3_produce"]
+[ext_resource type="Script" uid="uid://ecbtkqfjfmig" path="res://Script/Component/TowerDefense/Character/MagnetCoinComponent/MagnetCoinComponentDefinition.cs" id="4_magnet"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="6_uf07v"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="8_m7h1j"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_rboiy"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_12_dg24a"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_13_o0im7"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_14_4ug7c"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Fire_AabbRay2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_script_4ed15"]
+
+[sub_resource type="Resource" id="MagnetCoinComponentDefinition"]
+script = ExtResource("4_magnet")
+posMarkerPath = NodePath("SpriteGroup/TransformPoint/GoldPea/AdobeAnimateSlot/Marker2D")
+ComponentTypeId = "MagnetCoinComponent"
+DefinitionId = "plant.gold_pea.magnet_coin"
+InstanceId = "character.magnet_coin"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"MagnetCoinComponent"])
+
+[sub_resource type="Resource" id="Fire_AabbRay2DResource_AabbRayProbe2"]
+script = ExtResource("Fire_AabbRay2DResource")
+LocalTransform = Transform2D(0.99999994, 0, 0, 0.99999994, 0, 0)
+
+[sub_resource type="Resource" id="Fire_AabbRay2DResource_AabbRayProbe"]
+script = ExtResource("Fire_AabbRay2DResource")
+LocalTransform = Transform2D(0.9659258, -0.25881904, 0.25881904, 0.9659258, 0, 0)
+
+[sub_resource type="Resource" id="Fire_AabbRay2DResource_AabbRayProbe3"]
+script = ExtResource("Fire_AabbRay2DResource")
+LocalTransform = Transform2D(0.9659258, 0.25881904, -0.25881904, 0.9659258, 0, 0)
+
+[sub_resource type="Resource" id="Fire_Resource_915cd"]
+script = ExtResource("Fire_script_4ed15")
+projectileName = &"GoldPea"
+baseDamage = 0.0
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Fire_Resource_fps0"]
+script = ExtResource("Fire_13_o0im7")
+projectileData = SubResource("Fire_Resource_915cd")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_Resource_uh6wg"]
+script = ExtResource("Fire_12_dg24a")
+projectile = SubResource("Fire_Resource_fps0")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_Resource_st54w"]
+script = ExtResource("Fire_14_4ug7c")
+dir = 15.0
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Fire_Resource_ubpxt"]
+script = ExtResource("Fire_14_4ug7c")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Fire_Resource_bjnov"]
+script = ExtResource("Fire_14_4ug7c")
+dir = -15.0
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition"]
+script = ExtResource("FireDefinitionScript")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/GoldPea/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/GoldPea")
+checkRayResources = Array[ExtResource("Fire_AabbRay2DResource")]([SubResource("Fire_AabbRay2DResource_AabbRayProbe2"), SubResource("Fire_AabbRay2DResource_AabbRayProbe"), SubResource("Fire_AabbRay2DResource_AabbRayProbe3")])
+fireAnimeTimeScale = 3.0
+fireCheckList = Array[ExtResource("Fire_12_dg24a")]([SubResource("Fire_Resource_uh6wg")])
+fireProjectileList = Array[ExtResource("Fire_14_4ug7c")]([SubResource("Fire_Resource_st54w"), SubResource("Fire_Resource_ubpxt"), SubResource("Fire_Resource_bjnov")])
+checkAllLine = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.colour.goldpea"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[ExtResource("1_5vwm5")]([ExtResource("3_produce"), SubResource("MagnetCoinComponentDefinition"), SubResource("FireDefinition")])

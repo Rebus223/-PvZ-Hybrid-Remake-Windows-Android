@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dstextersxlyr"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieTallIceTrapComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_2101v"]
+[ext_resource type="Script" uid="uid://dspdbawv7ma3" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Scene/TowerDefenseZombiePolevaulter.cs" id="2_ptjov"]
+[ext_resource type="Resource" uid="uid://dawtxqv6me74a" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Config/TowerDefenseZombiePolevaulter.tres" id="3_hsxd8"]
+[ext_resource type="Resource" uid="uid://bjbjruearyoqb" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/DamagePoint/Config/ZombiePolevaulterDamagePointArm.tres" id="4_o5ql5"]
+[ext_resource type="Resource" uid="uid://2y1ybcqob0e" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/DamagePoint/Config/ZombiePolevaulterDamagePointHead.tres" id="5_y45pv"]
+[ext_resource type="Resource" uid="uid://bldijc342sf01" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Armor/Config/ZombiePolevaulterArmorCone.tres" id="6_iy0k2"]
+[ext_resource type="PackedScene" uid="uid://0b2gtxc1y85q" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/ZombiePolevaulter.tscn" id="6_rs8xx"]
+[ext_resource type="Resource" uid="uid://brwtai4qhefeg" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Armor/Config/ZombiePolevaulterArmorBucket.tres" id="7_431aq"]
+[ext_resource type="Resource" uid="uid://d3oopdudb7qik" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Armor/Config/ZombiePolevaulterArmorHelmet.tres" id="8_4lnqs"]
+[ext_resource type="Resource" uid="uid://cfkg0xan7bx6p" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Armor/Config/ZombiePolevaulterArmorBlackHelmet.tres" id="9_pedf6"]
+[ext_resource type="Resource" uid="uid://cof14t5esjj1u" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Armor/Config/ZombiePolevaulterArmorSpecialHelmet.tres" id="10_h0ulf"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Scene/TowerDefenseZombiePolevaulterStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Polevaulter/Scene/TowerDefenseZombiePolevaulterComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombiePolevaulter" unique_id=1896737604 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_2101v")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_ptjov")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+swimAnimeClip = "SwimWalk"
+dieWaterAnimeClip = "SwimDeath"
+config = ExtResource("3_hsxd8")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_o5ql5"),
+"BlackHelmet": ExtResource("9_pedf6"),
+"Bucket": ExtResource("7_431aq"),
+"Cone": ExtResource("6_iy0k2"),
+"Head": ExtResource("5_y45pv"),
+"Helmet": ExtResource("8_4lnqs"),
+"SpecialHelmet": ExtResource("10_h0ulf")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombiePolevaulter/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(12.6, 40)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(23, 44)
+
+[node name="ZombiePolevaulter" parent="SpriteGroup/TransformPoint" index="0" unique_id=651954961 instance=ExtResource("6_rs8xx")]
+position = Vector2(-23, -44)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePolevaulter" index="0" unique_id=3052127]
+drawLayerId = -2
+position = Vector2(-6.2388477, -52.397537)
+rotation = -0.006006027
+scale = Vector2(0.7999536, 0.7999536)
+Layer = 18
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePolevaulter" index="1" unique_id=1243341279]
+position = Vector2(8.485223, -4.1081934)
+rotation = -0.019566048
+scale = Vector2(0.79998785, 0.79998785)
+Layer = 24
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePolevaulter" index="2" unique_id=448628490]
+position = Vector2(-78, -18)
+Layer = 1
+
+[editable path="SpriteGroup/TransformPoint/ZombiePolevaulter"]

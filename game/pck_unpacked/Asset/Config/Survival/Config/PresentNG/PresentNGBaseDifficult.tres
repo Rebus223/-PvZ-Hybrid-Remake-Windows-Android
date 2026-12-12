@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TowerDefenseLevelSurvivalConfig" format=3 uid="uid://cp7swllm2tmxb"]
+
+[ext_resource type="JSON" path="res://Asset/Config/Survival/Config/PresentNG/PresentNGBaseDifficult.json" id="1_v6v5w"]
+[ext_resource type="Script" uid="uid://huks85pqdgqb" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalConfig.cs" id="2_ocdb1"]
+[ext_resource type="Script" uid="uid://bru304ldtwq3e" path="res://Registry/Battle/Feature/Wave/Resource/TowerDefenseLevelSurvivalZombiePoolRoundAddConfig.cs" id="3_ldyqr"]
+
+[sub_resource type="Resource" id="Resource_7b325"]
+script = ExtResource("3_ldyqr")
+round = 1
+zombieList = ["ZombiePaper", "ZombieSleeper", "ZombieNormalScreendoor"]
+
+[sub_resource type="Resource" id="Resource_6gbd5"]
+script = ExtResource("3_ldyqr")
+round = 2
+zombieList = ["ZombieJackson", "ZombiePolestriker", "ZombiePolevaulter", "ZombieFootball"]
+
+[resource]
+script = ExtResource("2_ocdb1")
+json = ExtResource("1_v6v5w")
+roundLimit = 3
+pointIncrementPerWave = 13
+pointIncrementPerBigWave = 25
+pointIncrementPerRound = 15
+pointMax = 20000
+pointBigWaveScale = 0.5
+zombiePoolBase = ["ZombieNormal", "ZombieNormalCone", "ZombieNormalBucket"]
+zombiePoolRoundAdd = Array[ExtResource("3_ldyqr")]([SubResource("Resource_7b325"), SubResource("Resource_6gbd5")])
+metadata/_custom_type_script = "uid://huks85pqdgqb"

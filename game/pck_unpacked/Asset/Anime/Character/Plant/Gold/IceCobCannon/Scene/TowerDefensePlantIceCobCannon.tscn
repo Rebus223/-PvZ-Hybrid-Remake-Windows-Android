@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b2fey8g7pkaes"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_124x33_At_39_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Gold/IceCobCannon/Scene/TowerDefensePlantIceCobCannonComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_gtgop"]
+[ext_resource type="Script" uid="uid://dtssrxqytaxbe" path="res://Asset/Anime/Character/Plant/Gold/IceCobCannon/Scene/TowerDefensePlantIceCobCannon.cs" id="2_hoi1y"]
+[ext_resource type="Resource" uid="uid://btjggslmk3pgh" path="res://Asset/Anime/Character/Plant/Gold/IceCobCannon/Config/TowerDefensePlantIceCobCannon.tres" id="3_ilji8"]
+[ext_resource type="Texture2D" uid="uid://c07s22oke4426" path="res://Asset/Texture/Character/Effect/CobCannonTarget.png" id="4_15lbf"]
+[ext_resource type="Texture2D" uid="uid://bpb2avgpcepru" path="res://Asset/Config/Projectile/IceCobCannon/Sprite/IceCobCannonCob.png" id="5_gtgop"]
+[ext_resource type="PackedScene" uid="uid://b5j8whtwuxaky" path="res://Asset/Anime/Character/Plant/Gold/IceCobCannon/IceCobCannon.tscn" id="6_cao4g"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="8_rmnaf"]
+[ext_resource type="PackedScene" uid="uid://k5cuil7wjpig" path="res://Asset/Config/Projectile/IceCobCannon/Custom/IceCobCannonCobCustom.tscn" id="9_launch_skin"]
+
+[node name="TowerDefensePlantIceCobCannon" unique_id=1914587403 node_paths=PackedStringArray("sprite") instance=ExtResource("1_gtgop")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(39, 0)
+script = ExtResource("2_hoi1y")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+restTime = 30.0
+config = ExtResource("3_ilji8")
+sprite = NodePath("SpriteGroup/TransformPoint/IceCobCannon")
+Custom = Array[String]([])
+
+[node name="CobCannonTarget" type="Sprite2D" parent="." index="0" unique_id=1711920377]
+visible = false
+z_index = 2048
+position = Vector2(81, 0)
+texture = ExtResource("4_15lbf")
+
+[node name="PumpkinCannonCob" type="Node2D" parent="." index="1" unique_id=1307829338]
+visible = false
+position = Vector2(132.5046, -58.6818)
+scale = Vector2(1.0552443, 0.93707293)
+skew = 1.2993813e-05
+
+[node name="Default" type="Sprite2D" parent="PumpkinCannonCob"]
+texture = ExtResource("5_gtgop")
+centered = false
+
+[node name="IceCream" parent="PumpkinCannonCob" instance=ExtResource("9_launch_skin")]
+visible = false
+externalAtlasCentered = false
+
+[node name="ShadowSprite" parent="." index="2" unique_id=1970894107]
+position = Vector2(36.5, 48)
+scale = Vector2(1.8488373, 1)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(30, 42.5)
+
+[node name="IceCobCannon" parent="SpriteGroup/TransformPoint" index="0" unique_id=1128723220 instance=ExtResource("6_cao4g")]
+position = Vector2(-30, -42.5)
+
+[node name="ProjectileSlot" type="Node2D" parent="SpriteGroup/TransformPoint/IceCobCannon" index="0" unique_id=1815139906]
+unique_name_in_owner = true
+script = ExtResource("8_rmnaf")
+followSlotId = 10
+Layer = 10
+drawLayerId = 10
+metadata/_custom_type_script = "uid://hd68vjdh2w02"

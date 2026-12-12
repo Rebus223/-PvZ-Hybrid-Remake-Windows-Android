@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://b3cyaca24sky0"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_57aja"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_57aja"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_57aja"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="4_57aja"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="5_57aja"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="6_57aja"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="7_57aja"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="8_57aja"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="9_57aja"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="10_57aja"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="11_57aja"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="12_57aja"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="13_57aja"]
+
+[sub_resource type="Resource" id="14_57aja"]
+script = ExtResource("12_57aja")
+projectileName = &"SpikeMagic"
+damageFlags = 66
+collisionFlags = 11
+fireMethodFlags = 32
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="15_57aja"]
+script = ExtResource("10_57aja")
+projectileData = SubResource("14_57aja")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="16_57aja"]
+script = ExtResource("9_57aja")
+projectile = SubResource("15_57aja")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="17_57aja"]
+script = ExtResource("11_57aja")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="18_57aja"]
+script = ExtResource("7_57aja")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/CattailMagic/MouseSlot/FireMarker")])
+spritePath = NodePath("SpriteGroup/TransformPoint/CattailMagic")
+fireAnimeTimeScale = 3.0
+fireIntervalBase = 3.0
+fireInterval = 3.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("9_57aja")]([SubResource("16_57aja")])
+fireProjectileList = Array[ExtResource("11_57aja")]([SubResource("17_57aja")])
+checkAllLine = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter10.cattailmagic"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("8_57aja")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("6_57aja")
+ParentSet = ExtResource("13_57aja")
+Components = Array[ExtResource("1_57aja")]([SubResource("18_57aja")])

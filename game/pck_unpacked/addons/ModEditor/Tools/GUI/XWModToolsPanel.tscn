@@ -1,0 +1,343 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ModEditor/Tools/GUI/XWModToolsPanel.cs" id="1_xwtools"]
+
+[node name="XWModToolsPanel" type="PanelContainer"]
+script = ExtResource("1_xwtools")
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 2
+text = "Инструменты модов"
+
+[node name="ToolTabs" type="TabContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="检查" type="ScrollContainer" parent="Root/ToolTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CheckContent" type="VBoxContainer" parent="Root/ToolTabs/检查"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CheckActions" type="HFlowContainer" parent="Root/ToolTabs/检查/CheckContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RunReleaseCheck" type="Button" parent="Root/ToolTabs/检查/CheckContent/CheckActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Проверка выпуска"
+
+[node name="RunScriptBuild" type="Button" parent="Root/ToolTabs/检查/CheckContent/CheckActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Компиляция скриптов"
+
+[node name="RunReferenceGraph" type="Button" parent="Root/ToolTabs/检查/CheckContent/CheckActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Граф ссылок"
+
+[node name="ReferenceGraphTree" type="Tree" parent="Root/ToolTabs/检查/CheckContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+column_titles_visible = true
+hide_root = true
+
+[node name="ReferenceGraphSummary" type="Label" parent="Root/ToolTabs/检查/CheckContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "После запуска отображает ссылки на ресурсы, обратные ссылки и битые связи."
+autowrap_mode = 3
+
+[node name="检查说明" type="Label" parent="Root/ToolTabs/检查/CheckContent"]
+layout_mode = 2
+text = "Проверка отсутствующих ресурсов, неверных UID, компиляции скриптов, чертежей, дублей ключей, зависимостей и конфликтов."
+autowrap_mode = 3
+
+[node name="模板库" type="ScrollContainer" parent="Root/ToolTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TemplateContent" type="VBoxContainer" parent="Root/ToolTabs/模板库"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TemplateCardScroll" type="ScrollContainer" parent="Root/ToolTabs/模板库/TemplateContent"]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="TemplateCardGrid" type="HFlowContainer" parent="Root/ToolTabs/模板库/TemplateContent/TemplateCardScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TemplateControls" type="HFlowContainer" parent="Root/ToolTabs/模板库/TemplateContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TemplateOption" type="OptionButton" parent="Root/ToolTabs/模板库/TemplateContent/TemplateControls"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TemplateName" type="LineEdit" parent="Root/ToolTabs/模板库/TemplateContent/TemplateControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Имя ресурса"
+
+[node name="CreateTemplate" type="Button" parent="Root/ToolTabs/模板库/TemplateContent/TemplateControls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Создать"
+
+[node name="TemplatePreview" type="TextEdit" parent="Root/ToolTabs/模板库/TemplateContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+editable = false
+wrap_mode = 1
+
+[node name="TemplateStatus" type="Label" parent="Root/ToolTabs/模板库/TemplateContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Выберите шаблон для предпросмотра и создания."
+autowrap_mode = 3
+
+[node name="Mod 管理" type="ScrollContainer" parent="Root/ToolTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ModManagerContent" type="VBoxContainer" parent="Root/ToolTabs/Mod 管理"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ModActions" type="HFlowContainer" parent="Root/ToolTabs/Mod 管理/ModManagerContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshMods" type="Button" parent="Root/ToolTabs/Mod 管理/ModManagerContent/ModActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Обновить"
+
+[node name="ImportModPackage" type="Button" parent="Root/ToolTabs/Mod 管理/ModManagerContent/ModActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Импорт мода"
+
+[node name="EnableMod" type="Button" parent="Root/ToolTabs/Mod 管理/ModManagerContent/ModActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Включить"
+
+[node name="DisableMod" type="Button" parent="Root/ToolTabs/Mod 管理/ModManagerContent/ModActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Отключить"
+
+[node name="DeleteMod" type="Button" parent="Root/ToolTabs/Mod 管理/ModManagerContent/ModActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Удалить пакет"
+
+[node name="ModTree" type="Tree" parent="Root/ToolTabs/Mod 管理/ModManagerContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+column_titles_visible = true
+hide_root = true
+
+[node name="ModSummary" type="Label" parent="Root/ToolTabs/Mod 管理/ModManagerContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mods/"
+autowrap_mode = 3
+
+[node name="其它" type="ScrollContainer" parent="Root/ToolTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="OtherContent" type="VBoxContainer" parent="Root/ToolTabs/其它"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="OtherGrid" type="HFlowContainer" parent="Root/ToolTabs/其它/OtherContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShowOverrideDiff" type="Button" parent="Root/ToolTabs/其它/OtherContent/OtherGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Переопределения"
+
+[node name="StartSandbox" type="Button" parent="Root/ToolTabs/其它/OtherContent/OtherGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Тест-песочница"
+
+[node name="ShowImportHint" type="Button" parent="Root/ToolTabs/其它/OtherContent/OtherGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Мастер импорта"
+
+[node name="ShowLocalizationHint" type="Button" parent="Root/ToolTabs/其它/OtherContent/OtherGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Локализация"
+
+[node name="ImportCategoryScroll" type="ScrollContainer" parent="Root/ToolTabs/其它/OtherContent"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="ImportCategoryGrid" type="HFlowContainer" parent="Root/ToolTabs/其它/OtherContent/ImportCategoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="ImportControls" type="HFlowContainer" parent="Root/ToolTabs/其它/OtherContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ImportCategoryOption" type="OptionButton" parent="Root/ToolTabs/其它/OtherContent/ImportControls"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ImportSourcePath" type="LineEdit" parent="Root/ToolTabs/其它/OtherContent/ImportControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Локальные пути ресурсов (разделяйте переносом строки или ;)"
+
+[node name="RunImportWizard" type="Button" parent="Root/ToolTabs/其它/OtherContent/ImportControls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Импорт"
+
+[node name="ImportResultTree" type="Tree" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+column_titles_visible = true
+hide_root = true
+
+[node name="ImportSummary" type="Label" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Импортированные изображения, анимации и аудио будут скопированы в папку мода и добавлены в mod.json."
+autowrap_mode = 3
+
+[node name="LocalizationControls" type="HFlowContainer" parent="Root/ToolTabs/其它/OtherContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshLocalizationTable" type="Button" parent="Root/ToolTabs/其它/OtherContent/LocalizationControls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Обновить текст"
+
+[node name="SaveLocalizationTable" type="Button" parent="Root/ToolTabs/其它/OtherContent/LocalizationControls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Сохранить текст"
+
+[node name="LocalizationTree" type="Tree" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+column_titles_visible = true
+hide_root = true
+
+[node name="LocalizationSummary" type="Label" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Сводная таблица локализации показывает отсутствующие переводы и сохраняется в Localization/*.csv."
+autowrap_mode = 3
+
+[node name="OverrideDiffTree" type="Tree" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 6
+column_titles_visible = true
+hide_root = true
+
+[node name="OverrideDiffSummary" type="Label" parent="Root/ToolTabs/其它/OtherContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Выберите переопределение для просмотра изменённых элементов."
+autowrap_mode = 3
+
+[node name="其它说明" type="Label" parent="Root/ToolTabs/其它/OtherContent"]
+layout_mode = 2
+text = "Переопределения, тест-песочница, мастер импорта и локализация будут расширяться в визуальные редакторы."
+autowrap_mode = 3
+
+[node name="ResultScroll" type="ScrollContainer" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Result" type="RichTextLabel" parent="Root/ResultScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true

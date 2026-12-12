@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://yieg2q2arvmi"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_cio1i"]
+[ext_resource type="Script" uid="uid://beurv7he4hbec" path="res://Asset/Anime/Character/Plant/Chapter3/MelonpultSpike/Scene/TowerDefensePlantMelonpultSpike.cs" id="2_hcloq"]
+[ext_resource type="Resource" uid="uid://chgwtubkoq0y" path="res://Asset/Anime/Character/Plant/Chapter3/MelonpultSpike/Config/TowerDefensePlantMelonpultSpike.tres" id="3_3cjap"]
+[ext_resource type="PackedScene" uid="uid://cm14qtjic3i00" path="res://Asset/Anime/Character/Plant/Chapter3/MelonpultSpike/MelonpultSpike.tscn" id="4_x8n7j"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_dlvfx"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_sb27j"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_w26q5"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/MelonpultSpike/Scene/TowerDefensePlantMelonpultSpikeComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantMelonpultSpike" unique_id=969114292 node_paths=PackedStringArray("sprite") instance=ExtResource("1_cio1i")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_hcloq")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "SpikeMelon"
+config = ExtResource("3_3cjap")
+sprite = NodePath("SpriteGroup/TransformPoint/MelonpultSpike")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-23, 34.5)
+
+[node name="MelonpultSpike" parent="SpriteGroup/TransformPoint" index="0" unique_id=1198909024 instance=ExtResource("4_x8n7j")]
+position = Vector2(23, -34.5)
+trueFrameRate = 180.0
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/MelonpultSpike" index="0" unique_id=22058837]
+script = ExtResource("5_dlvfx")
+followSlotId = 5
+Layer = 5
+drawLayerId = 5
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/MelonpultSpike/AdobeAnimateSlot" index="0" unique_id=374708624]
+position = Vector2(30.3939, 28.7827)

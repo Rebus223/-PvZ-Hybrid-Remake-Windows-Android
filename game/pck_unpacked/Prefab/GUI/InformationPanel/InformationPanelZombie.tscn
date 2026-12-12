@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ib0k47porp8k"]
+
+[ext_resource type="PackedScene" uid="uid://5ru71tluvpvm" path="res://Prefab/GUI/InformationPanel/InformationPanel.tscn" id="1_5dodr"]
+[ext_resource type="Texture2D" uid="uid://c21mmgcmkvpg6" path="res://Asset/Texture/TowerDefense/InformationPanel/InformationPanelZombie.png" id="2_3ebxe"]
+[ext_resource type="FontFile" uid="uid://bibg4dobk6vpn" path="res://Asset/Font/fzjz.ttf" id="3_241us"]
+[ext_resource type="Shader" uid="uid://bi8x813unwm5l" path="res://Asset/Shader/ShaderBright.gdshader" id="4_m0rhw"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_m0rhw"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ptmue"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v6hyg"]
+shader = ExtResource("4_m0rhw")
+shader_parameter/brightStrength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hlpm1"]
+shader = ExtResource("4_m0rhw")
+shader_parameter/brightStrength = 0.0
+
+[node name="InformationPanelZombie" unique_id=1028512144 instance=ExtResource("1_5dodr")]
+
+[node name="TabTexture" parent="." index="0" unique_id=1385060430]
+visible = false
+
+[node name="GroundTexture" parent="." index="1" unique_id=491162215]
+offset_left = 61.926
+offset_top = 44.9916
+offset_right = 261.675
+offset_bottom = 244.908
+
+[node name="SpriteNode" parent="GroundTexture/ColorRect" parent_id_path=PackedInt32Array(396543072) index="0" unique_id=2145120459]
+offset_left = 97.074005
+offset_top = 131.00839
+offset_right = 97.074005
+offset_bottom = 131.00839
+
+[node name="PanelTexture" parent="." index="2" unique_id=1196390977]
+texture = ExtResource("2_3ebxe")
+
+[node name="InformationTabButton" parent="." index="3" unique_id=1988255091]
+visible = false
+button_group = SubResource("ButtonGroup_m0rhw")
+
+[node name="CustomTabButton" parent="." index="4" unique_id=1330297723]
+visible = false
+button_group = SubResource("ButtonGroup_ptmue")
+
+[node name="NameLabel" parent="." index="5" unique_id=1276610459]
+offset_left = 10.0
+offset_top = 248.0
+offset_right = 314.0
+offset_bottom = 296.0
+theme_override_colors/font_color = Color(0, 0.760784, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.215686, 0.219608, 0.290196, 1)
+theme_override_fonts/font = ExtResource("3_241us")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ScrollContainer" parent="InformationNode" parent_id_path=PackedInt32Array(437276750) index="0" unique_id=1864016486]
+offset_left = 29.0
+offset_top = 301.0
+offset_right = 290.0
+offset_bottom = 441.0
+
+[node name="InformationCostLabel" parent="InformationNode" parent_id_path=PackedInt32Array(437276750) index="1" unique_id=1929759288]
+offset_left = 29.0
+offset_top = 442.0
+offset_right = 158.0
+offset_bottom = 458.0
+
+[node name="InformationColdDownLabel" parent="InformationNode" parent_id_path=PackedInt32Array(437276750) index="2" unique_id=2132640671]
+offset_left = 156.0
+offset_top = 442.0
+offset_right = 289.0
+offset_bottom = 458.0
+
+[node name="PreCustomButton" parent="CustomNode" parent_id_path=PackedInt32Array(527301022) index="1" unique_id=1634584425]
+material = SubResource("ShaderMaterial_v6hyg")
+
+[node name="NextCustomButton" parent="CustomNode" parent_id_path=PackedInt32Array(527301022) index="3" unique_id=2001076251]
+material = SubResource("ShaderMaterial_hlpm1")
+
+[editable path="CustomNode/EquipmentButton"]

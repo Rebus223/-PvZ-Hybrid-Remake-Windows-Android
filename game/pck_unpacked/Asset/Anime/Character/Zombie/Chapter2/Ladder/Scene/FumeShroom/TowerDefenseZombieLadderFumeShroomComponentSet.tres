@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://cc55tyvqls7a"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_pj0uy"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Attack1_11_ktiwv"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="Attack1_12_sssaj"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack1_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack1_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AttackCollisionShapeScript"]
+[ext_resource type="Resource" uid="uid://c1i5ib2qopguv" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="SegmentShape2D" id="AttackCollisionGeometry_0"]
+b = Vector2(-100, 0)
+
+[sub_resource type="Resource" id="AttackCollisionShape_0"]
+script = ExtResource("AttackCollisionShapeScript")
+Geometry = SubResource("AttackCollisionGeometry_0")
+
+[sub_resource type="Resource" id="Attack1_Resource_y2qf1"]
+script = ExtResource("Attack1_12_sssaj")
+damageFlags = 2
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Resource" id="Attack1_Definition"]
+script = ExtResource("Attack1_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("AttackCollisionShapeScript")]([SubResource("AttackCollisionShape_0")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ZombieLadderFumeShroom/Head")
+attackAnimeClipsArray = Array[String](["Fire"])
+attackAnimeClips = "Fire"
+attackEventName = "fire"
+attackAnimeTimeScale = 3.0
+spliceIdleAnimeClips = "Idle"
+eventList = Array[ExtResource("Attack1_11_ktiwv")]([SubResource("Attack1_Resource_y2qf1")])
+useCheckAreaGridColumn = true
+checkLine = true
+checkHeight = true
+damageIgnoreHeight = true
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.zombie.chapter2.ladder.scene.fumeshroom.towerdefensezombieladderfumeshroom.1"
+InstanceId = "character.attack.1"
+WireIndex = 1
+StateMachineDefinition = ExtResource("Attack1_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent2"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_pj0uy")]([SubResource("Attack1_Definition")])

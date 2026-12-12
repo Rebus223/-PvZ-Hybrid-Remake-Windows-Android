@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cx3ognwquajld"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/Scene/TowerDefensePlantBowlingJalaNutComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_e5ue7"]
+[ext_resource type="Script" uid="uid://bcwugifui14js" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/Scene/TowerDefensePlantBowlingJalaNut.cs" id="2_pi08p"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_ixl0f"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="4_rk0gp"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="5_yjsgo"]
+[ext_resource type="Script" uid="uid://cspli0aenqr4g" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffBurn.cs" id="6_vxom0"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="7_w7c26"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="8_e41fi"]
+[ext_resource type="Resource" uid="uid://tm3gxm508v5h" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/Config/TowerDefensePlantJalaNutBowling.tres" id="9_sqi3d"]
+[ext_resource type="PackedScene" uid="uid://csuca4h8t11sj" path="res://Asset/Anime/Character/Plant/Chapter3/JalaNut/JalaNut.tscn" id="10_pi08p"]
+
+[sub_resource type="Resource" id="Resource_t18tx"]
+script = ExtResource("4_rk0gp")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[sub_resource type="Resource" id="Resource_27dgd"]
+script = ExtResource("6_vxom0")
+splatSceneType = "Sprite"
+splatScene = ExtResource("7_w7c26")
+metadata/_custom_type_script = "uid://cspli0aenqr4g"
+
+[sub_resource type="Resource" id="Resource_8hjfg"]
+script = ExtResource("8_e41fi")
+buffList = Array[ExtResource("5_yjsgo")]([SubResource("Resource_27dgd")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[node name="TowerDefensePlantBowlingJalaNut" unique_id=1339297913 node_paths=PackedStringArray("sprite") instance=ExtResource("1_e5ue7")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_pi08p")
+config = ExtResource("9_sqi3d")
+sprite = NodePath("SpriteGroup/TransformPoint/JalaNut")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(-3, 35.5)
+
+[node name="JalaNut" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=836734357 instance=ExtResource("10_pi08p")]
+position = Vector2(3, -35.5)
+clip = "Idle"
+layerVisible = Array[bool]([false, true, true, true, true, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])

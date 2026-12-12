@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dm16t5qjtw6qc"]
+
+[ext_resource type="PackedScene" uid="uid://uawo0nxcj2ji" path="res://Prefab/TowerDefense/Character/TowerDefenseItem.tscn" id="1_dv2hn"]
+[ext_resource type="Script" uid="uid://c3ais6itbxy1h" path="res://Asset/Anime/Character/Item/Sheild/Scene/TowerDefenseItemSheild.cs" id="2_sa7lv"]
+[ext_resource type="Resource" uid="uid://xhd8t0mn6obm" path="res://Asset/Anime/Character/Item/Sheild/Config/TowerDefenseItemSheild.tres" id="3_iksbx"]
+[ext_resource type="PackedScene" uid="uid://ddij1wpn3cg1p" path="res://Asset/Anime/Character/Item/Sheild/Sheild.tscn" id="4_7g7xe"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Item/Sheild/Scene/ShieldHitpointsLabel.tscn" id="5_label"]
+
+[node name="TowerDefenseItemSheild" unique_id=222472290 node_paths=PackedStringArray("sprite") instance=ExtResource("1_dv2hn")]
+z_index = -11
+script = ExtResource("2_sa7lv")
+shieldType = &"Default"
+canCheck = true
+invisible = false
+config = ExtResource("3_iksbx")
+sprite = NodePath("SpriteGroup/TransformPoint/Sheild")
+damagePartClip = "particles"
+itemLayer = 4
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(1.9073486e-06, 28)
+scale = Vector2(0.41860458, 0.44444445)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 37)
+
+[node name="Sheild" parent="SpriteGroup/TransformPoint" index="0" unique_id=809200652 instance=ExtResource("4_7g7xe")]
+position = Vector2(0, -37)
+
+[node name="LayerLabel" parent="SpriteGroup/TransformPoint" index="1" unique_id=1123929188 instance=ExtResource("5_label")]
+unique_name_in_owner = true
+
+[editable path="SpriteGroup/TransformPoint/Sheild"]

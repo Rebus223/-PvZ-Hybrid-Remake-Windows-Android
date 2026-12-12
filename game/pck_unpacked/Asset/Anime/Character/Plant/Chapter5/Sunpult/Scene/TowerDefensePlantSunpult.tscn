@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://qaq1qel3qat2"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_odldh"]
+[ext_resource type="Script" uid="uid://d20u8o4uopuo3" path="res://Asset/Anime/Character/Plant/Chapter5/Sunpult/Scene/TowerDefensePlantSunpult.cs" id="2_fxap6"]
+[ext_resource type="Resource" uid="uid://cclqdfwmkvwte" path="res://Asset/Anime/Character/Plant/Chapter5/Sunpult/Config/TowerDefensePlantSunpult.tres" id="3_nfn1n"]
+[ext_resource type="PackedScene" uid="uid://w2ofgnyygma2" path="res://Asset/Anime/Character/Plant/Chapter5/Sunpult/Sunpult.tscn" id="4_yvxln"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_dn0vh"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter5/Sunpult/Scene/TowerDefensePlantSunpultComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="11_g8sqx"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="11_t0704"]
+
+[node name="TowerDefensePlantScaredySunShroom" unique_id=1771047133 node_paths=PackedStringArray("sprite") instance=ExtResource("1_odldh")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_fxap6")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 25.0
+sunNum = 15
+growUpTime = 60.0
+fireInterval = 3.0
+fireNum = 1
+projectileName = "Sunshroom"
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_nfn1n")
+sprite = NodePath("SpriteGroup/TransformPoint/Sunpult")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 43)
+scale = Vector2(0.604651, 0.555556)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-12, 34.5)
+
+[node name="Sunpult" parent="SpriteGroup/TransformPoint" index="0" unique_id=1412286185 instance=ExtResource("4_yvxln")]
+position = Vector2(12, -34.5)
+trueFrameRate = 180.0
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Sunpult" index="0" unique_id=544454066]
+skew = -1.4662743e-05
+script = ExtResource("5_dn0vh")
+followSlotId = 3
+Layer = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Sunpult/AdobeAnimateSlot" index="0" unique_id=511983978]
+position = Vector2(46.993675, 29.97909)
+
+[node name="AdobeAnimateSlot2" type="Node2D" parent="SpriteGroup/TransformPoint/Sunpult" index="1" unique_id=1999350419]
+skew = 1.0728836e-05
+script = ExtResource("5_dn0vh")
+followSlotId = 18
+Layer = 18
+drawLayerId = 18
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Sunpult/AdobeAnimateSlot2" index="0" unique_id=1234043522]
+position = Vector2(46.62242, 32.195747)

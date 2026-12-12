@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://dmjuevb0ueut5"]
+
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_6l2es"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_3j102"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_ekifd"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="7_8olpc"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="8_exvcj"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="9_vofsj"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="AabbRay2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_7e2b0"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="Resource" id="AabbRay2DResource_AabbRayProbe"]
+script = ExtResource("AabbRay2DResource")
+
+[sub_resource type="Resource" id="AabbRay2DResource_AabbRayProbe2"]
+script = ExtResource("AabbRay2DResource")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, -76)
+
+[sub_resource type="Resource" id="AabbRay2DResource_AabbRayProbe3"]
+script = ExtResource("AabbRay2DResource")
+LocalTransform = Transform2D(1, 0, 0, 1, 0, 76)
+
+[sub_resource type="Resource" id="Resource_32993"]
+script = ExtResource("script_7e2b0")
+projectileName = &"FirePeaS"
+baseDamage = 40.0
+damageFlags = 7
+fireMethodFlags = 5
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_w4g8t"]
+script = ExtResource("8_exvcj")
+projectileData = SubResource("Resource_32993")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_iu6xi"]
+script = ExtResource("7_8olpc")
+projectile = SubResource("Resource_w4g8t")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_ni8it"]
+script = ExtResource("9_vofsj")
+offsetLine = -1
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_6ulip"]
+script = ExtResource("9_vofsj")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_vw4sq"]
+script = ExtResource("9_vofsj")
+offsetLine = 1
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ThreePeaterU/Head2/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ThreePeaterU/Head1")
+spliceSpritePaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ThreePeaterU/Head2"), NodePath("SpriteGroup/TransformPoint/ThreePeaterU/Head3")])
+checkRayResources = Array[ExtResource("AabbRay2DResource")]([SubResource("AabbRay2DResource_AabbRayProbe"), SubResource("AabbRay2DResource_AabbRayProbe2"), SubResource("AabbRay2DResource_AabbRayProbe3")])
+fireAnimeClipsArray = Array[String](["HeadFire1"])
+fireAnimeClips = "HeadFire1"
+fireAnimeTimeScale = 2.0
+spliceIdleAnimeClips = "HeadIdle1"
+isSpliceSprite = true
+spliceSpriteFireAnimeClipsList = Array[String](["HeadFire2", "HeadFire3"])
+spliceSpriteIdleAnimeClipsList = Array[String](["HeadIdle2", "HeadIdle3"])
+fireInterval = 2.0
+fireCheckList = Array[ExtResource("7_8olpc")]([SubResource("Resource_iu6xi")])
+fireProjectileList = Array[ExtResource("9_vofsj")]([SubResource("Resource_ni8it"), SubResource("Resource_6ulip"), SubResource("Resource_vw4sq")])
+checkAllLine = true
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.gold.three_peater_u"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b37vdcodau4ie"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_74pw6"]
+[ext_resource type="Script" uid="uid://dn3skv60oe6lu" path="res://Asset/Anime/Character/Plant/Cover/GatlingPea/Scene/TowerDefensePlantGatlingPea.cs" id="2_tj3ua"]
+[ext_resource type="Resource" uid="uid://cawyn4t63fkbq" path="res://Asset/Anime/Character/Plant/Cover/GatlingPea/Config/TowerDefensePlantGatlingPea.tres" id="3_6gm87"]
+[ext_resource type="PackedScene" uid="uid://dmcrnrk4b516t" path="res://Asset/Anime/Character/Plant/Cover/GatlingPea/GatlingPea.tscn" id="4_tj3ua"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_cp5mt"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_rfujx"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/GatlingPea/Scene/TowerDefensePlantGatlingPeaComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantGatlingPea" unique_id=902244887 node_paths=PackedStringArray("sprite") instance=ExtResource("1_74pw6")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_tj3ua")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Pea"
+idleAnimeClip = "BodyIdle"
+config = ExtResource("3_6gm87")
+sprite = NodePath("SpriteGroup/TransformPoint/GatlingPea")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(5, 38)
+
+[node name="GatlingPea" parent="SpriteGroup/TransformPoint" index="0" unique_id=367233608 instance=ExtResource("4_tj3ua")]
+position = Vector2(-5, -38)
+trueFrameRate = 180.0
+
+[node name="Head" parent="SpriteGroup/TransformPoint/GatlingPea" index="0"]
+trueFrameRate = 180.0
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/GatlingPea/Head" index="0" unique_id=1953913023]
+position = Vector2(31.740002, -17.82)
+
+[editable path="SpriteGroup/TransformPoint/GatlingPea"]

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c4l4ul88uxxb0"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_wq4jb"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_5jeze"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="Resource_ra23b"]
+[ext_resource type="Script" uid="uid://v06eidb5k1oj" path="res://Script/Component/TowerDefense/Character/GrowUpComponent/GrowUpComponentDefinition.cs" id="Resource_ptrkg"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Resource_hhxkh"]
+[ext_resource type="Resource" uid="uid://ccpmohbbup16j" path="res://Asset/Anime/Character/Plant/HybridPark/PotatoPumpkin/Scene/TowerDefensePlantPotatoPumpkinExplodeDefinition.tres" id="Resource_y7lv0"]
+[sub_resource type="Resource" id="Resource_ptrkg"]
+script = ExtResource("Resource_ptrkg")
+growUpTime = Array[float]([15.0])
+growUpSize = Array[float]([1.0])
+growAudio = "GravestoneRumble"
+growTweenDuration = 0.0
+instantGrowInIZM = false
+ComponentTypeId = "GrowUpComponent"
+InstanceId = "character.grow_up"
+
+[sub_resource type="Resource" id="Resource_hhxkh"]
+script = ExtResource("Resource_hhxkh")
+attackType = "Default"
+useParentHitBox = true
+checkLine = true
+ComponentTypeId = "AttackComponent"
+InstanceId = "character.attack.0"
+WireIndex = 0
+
+[resource]
+script = ExtResource("Resource_wq4jb")
+ParentSet = ExtResource("Resource_ra23b")
+Components = Array[ExtResource("Resource_5jeze")]([SubResource("Resource_ptrkg"), SubResource("Resource_hhxkh"), ExtResource("Resource_y7lv0")])

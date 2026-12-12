@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cc02erw72xudb"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_j359y"]
+[ext_resource type="Script" uid="uid://c6t401j5o7h4f" path="res://Asset/Anime/Character/Plant/Chapter10/CattailMagic/Scene/TowerDefensePlantCattailMagic.cs" id="2_j359y"]
+[ext_resource type="Resource" uid="uid://bdtnj71oepci1" path="res://Asset/Anime/Character/Plant/Chapter10/CattailMagic/Config/TowerDefensePlantCattailMagic.tres" id="3_j359y"]
+[ext_resource type="PackedScene" uid="uid://8ikoflnjcjgq" path="res://Asset/Anime/Character/Plant/Chapter10/CattailMagic/CattailMagic.tscn" id="4_j359y"]
+[ext_resource type="Resource" uid="uid://b3cyaca24sky0" path="res://Asset/Anime/Character/Plant/Chapter10/CattailMagic/Scene/TowerDefensePlantCattailMagicComponentSet.tres" id="5_j359y"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="6_j359y"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_j359y"]
+
+[node name="TowerDefensePlantCattailMagic" unique_id=1936508902 node_paths=PackedStringArray("sprite") instance=ExtResource("1_j359y")]
+script = ExtResource("2_j359y")
+HitBoxDefinition = ExtResource("6_j359y")
+ComponentSet = ExtResource("5_j359y")
+config = ExtResource("3_j359y")
+sprite = NodePath("SpriteGroup/TransformPoint/CattailMagic")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(2.5, 40)
+
+[node name="CattailMagic" parent="SpriteGroup/TransformPoint" index="0" unique_id=654027253 instance=ExtResource("4_j359y")]
+position = Vector2(-2.5, -40)
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="MouseSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CattailMagic" index="0" unique_id=1366092984]
+position = Vector2(-60.342712, -17.246916)
+rotation = -0.52399427
+scale = Vector2(0.80156314, 0.7974421)
+skew = -0.052803993
+script = ExtResource("7_j359y")
+followSlotId = 5
+drawLayerId = 5
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/CattailMagic/MouseSlot" index="0" unique_id=1711225716]
+position = Vector2(19.440903, 10.234901)

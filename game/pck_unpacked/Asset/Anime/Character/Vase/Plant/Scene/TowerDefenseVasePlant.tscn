@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bunsorpj6v806"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_1p25.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://udsya47xq3qh" path="res://Prefab/TowerDefense/Character/TowerDefenseVase.tscn" id="1_fabex"]
+[ext_resource type="Script" uid="uid://dyq1g7unksec" path="res://Asset/Anime/Character/Vase/Plant/Scene/TowerDefenseVasePlant.cs" id="2_cjujc"]
+[ext_resource type="Resource" uid="uid://c64h41abo8lwc" path="res://Asset/Anime/Character/Vase/Plant/Config/TowerDefenseVasePlant.tres" id="3_7xowq"]
+[ext_resource type="PackedScene" uid="uid://drx6wjsp5hkv7" path="res://Prefab/Particles/Vase/Plant/VasePlantChunks.tscn" id="3_uayjl"]
+[ext_resource type="PackedScene" uid="uid://d4elw6hscxsei" path="res://Asset/Anime/Character/Vase/Plant/VasePlant.tscn" id="4_bb8gl"]
+
+[node name="TowerDefenseVasePlant" unique_id=492310577 node_paths=PackedStringArray("backSprite", "sprite") instance=ExtResource("1_fabex")]
+script = ExtResource("2_cjujc")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+backSprite = NodePath("SpriteGroup/TransformPoint/VasePlant/Node2D/Back")
+chunkParticles = ExtResource("3_uayjl")
+packetBank = "GeneralPlant"
+config = ExtResource("3_7xowq")
+sprite = NodePath("SpriteGroup/TransformPoint/VasePlant")
+
+[node name="VasePlant" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1667444225 instance=ExtResource("4_bb8gl")]
+position = Vector2(0, -36)
+runtimeViewportCullingEnabled = false
+trueFrameRate = 180.0
+
+[node name="ZombieWaterLine" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=736068738]
+
+[node name="PacketShow" parent="FrontEffectNode" parent_id_path=PackedInt32Array(1161662400) index="0" unique_id=1420833072]
+z_index = 1
+
+[node name="ShadowSprite" parent="." index="4" unique_id=1970894107]
+scale = Vector2(1.1395348, 1.1111112)

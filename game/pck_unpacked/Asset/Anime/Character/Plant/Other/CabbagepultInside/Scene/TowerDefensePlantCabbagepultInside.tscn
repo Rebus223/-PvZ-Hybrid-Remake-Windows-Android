@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c6l0y218mlp6w"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_bgjp4"]
+[ext_resource type="Script" uid="uid://chum6oxg4f6ew" path="res://Asset/Anime/Character/Plant/Other/CabbagepultInside/Scene/TowerDefensePlantCabbagepultInside.cs" id="2_v6oaj"]
+[ext_resource type="Resource" uid="uid://cfhta5iodahmm" path="res://Asset/Anime/Character/Plant/Other/CabbagepultInside/Config/TowerDefensePlantCabbagepultInside.tres" id="3_rybft"]
+[ext_resource type="PackedScene" uid="uid://dhhat23s5hoor" path="res://Asset/Anime/Character/Plant/Other/CabbagepultInside/CabbagepultInside.tscn" id="4_nydfh"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_brrr1"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_gx2ar"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_kudjb"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/CabbagepultInside/Scene/TowerDefensePlantCabbagepultInsideComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantCabbagepultInside" unique_id=1482652883 node_paths=PackedStringArray("sprite") instance=ExtResource("1_bgjp4")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_v6oaj")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+fireNum = 1
+projectileName = "Cabbage"
+config = ExtResource("3_rybft")
+sprite = NodePath("SpriteGroup/TransformPoint/CabbagepultInside")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-16.5, 36.5)
+
+[node name="CabbagepultInside" parent="SpriteGroup/TransformPoint" index="0" unique_id=2002974393 instance=ExtResource("4_nydfh")]
+position = Vector2(16.5, -36.5)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/CabbagepultInside" index="0" unique_id=1502255889]
+script = ExtResource("6_brrr1")
+followSlotId = 4
+Layer = 4
+drawLayerId = 4
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/CabbagepultInside/AdobeAnimateSlot" index="0" unique_id=1542043747]
+position = Vector2(13.736883, 11.795521)

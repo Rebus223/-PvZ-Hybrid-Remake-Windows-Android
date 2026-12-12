@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dpk15o1v4p21m"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="1_7cu1b"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="2_60g5u"]
+[ext_resource type="Script" uid="uid://bib8ea674ugig" path="res://Asset/Anime/Character/Plant/Other/KelpMine/Scene/TowerDefensePlantKelpMine.cs" id="3_gahh4"]
+[ext_resource type="Resource" uid="uid://ckej54os8ah2a" path="res://Asset/Anime/Character/Plant/Other/KelpMine/Config/TowerDefensePlantKelpMine.tres" id="4_tilwv"]
+[ext_resource type="PackedScene" uid="uid://ekrqr0tbcal0" path="res://Asset/Anime/Character/Plant/Other/KelpMine/KelpMine.tscn" id="5_s8t7x"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/KelpMine/Scene/TowerDefensePlantKelpMineComponentSet.tres" id="6_soavq"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Other/KelpMine/Scene/TowerDefensePlantKelpMineStateMachine.tres" id="7_aj78u"]
+
+[node name="TowerDefensePlantKelpMine" unique_id=1665278024 node_paths=PackedStringArray("sprite") instance=ExtResource("2_60g5u")]
+ComponentSet = ExtResource("6_soavq")
+script = ExtResource("3_gahh4")
+HitBoxDefinition = ExtResource("1_7cu1b")
+MainStateMachineDefinition = ExtResource("7_aj78u")
+config = ExtResource("4_tilwv")
+sprite = NodePath("SpriteGroup/TransformPoint/KelpMine")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+texture = null
+position = Vector2(0, 30)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(3, 51.5)
+
+[node name="KelpMine" parent="SpriteGroup/TransformPoint" index="0" unique_id=196397858 instance=ExtResource("5_s8t7x")]
+position = Vector2(-3, -51.5)

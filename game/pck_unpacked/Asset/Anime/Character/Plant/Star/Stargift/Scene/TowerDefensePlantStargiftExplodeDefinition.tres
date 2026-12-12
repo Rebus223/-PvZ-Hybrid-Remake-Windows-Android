@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://cyy1f8vi8iefp"]
+
+[ext_resource type="PackedScene" uid="uid://djvfnrjg7vtqn" path="res://Prefab/Particles/Imitater/ImitaterCloud.tscn" id="10_equv4"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43nx9"]
+size = Vector2(240, 294)
+
+[sub_resource type="Resource" id="Resource_qsypp"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("RectangleShape2D_43nx9")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/Stargift")
+explodeAnimeClips = "Explode"
+explodeAnimeTimeScale = 2.0
+skipGameRunning = true
+checkIZM = false
+explodeUse = false
+reverseAudio = ""
+explodeAudio = ""
+explodeEffect = ExtResource("10_equv4")
+explodeShape = SubResource("Resource_qsypp")
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.star.stargift.scene.towerdefenseplantstargift.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

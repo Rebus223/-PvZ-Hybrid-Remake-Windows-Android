@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterAabbAreaComponentDefinition" format=3 uid="uid://cbevot75pa6n8"]
+
+[ext_resource type="Script" uid="uid://8sqrqrup4i58" path="res://Script/Component/TowerDefense/Character/CharacterAabbAreaComponent/CharacterAabbAreaComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="2_shape"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_target_health"]
+size = Vector2(73, 73)
+
+[sub_resource type="Resource" id="AabbShape2DResource_target_health"]
+script = ExtResource("2_shape")
+Geometry = SubResource("RectangleShape2D_target_health")
+LocalTransform = Transform2D(1, 0, 0, 1, -1.5, -0.5)
+
+[resource]
+script = ExtResource("1_definition")
+shapeResources = Array[ExtResource("2_shape")]([SubResource("AabbShape2DResource_target_health")])
+ComponentTypeId = "CharacterAabbAreaComponent"
+DefinitionId = "builtin.component.character_aabb_area.gravestone.target_health"
+InstanceId = "character.aabb_area.0"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"CheckArea"])

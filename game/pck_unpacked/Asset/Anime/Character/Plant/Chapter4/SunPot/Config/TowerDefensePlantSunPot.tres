@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="TowerDefensePlantConfig" format=3 uid="uid://bsoe0fs4d5fkg"]
+
+[ext_resource type="Resource" uid="uid://b4v6a0ad4r0ft" path="res://Asset/Anime/Character/Plant/Chapter4/SunPot/Custom/SunPotCoustomData.tres" id="1_evuqq"]
+[ext_resource type="Script" uid="uid://dw32w1qy2lp10" path="res://Resource/General/Character/DamagePoint/CharacterDamagePointConfig.cs" id="2_evuqq"]
+[ext_resource type="Script" uid="uid://glu4fym1t3ns" path="res://Resource/General/Character/DamagePoint/CharacterDamagePointData.cs" id="5_4ucgn"]
+[ext_resource type="Script" uid="uid://deeto5x21j3q" path="res://Resource/TowerDefense/Character/Config/TowerDefensePlantConfig.cs" id="6_28cfj"]
+
+[sub_resource type="Resource" id="Resource_bqbud"]
+script = ExtResource("2_evuqq")
+damagePointName = "Damage0"
+damagePersontage = 1.0
+isDrop = false
+replaceMediaName = &"Wallnut_body.png"
+replaceMediaTexturePath = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Plant/Chapter1/Firenut/DamagePoint/WallnutBody.png"
+damageAudio = ""
+metadata/_custom_type_script = "uid://dw32w1qy2lp10"
+
+[sub_resource type="Resource" id="Resource_hcpsk"]
+script = ExtResource("2_evuqq")
+damagePointName = "Damage1"
+damagePersontage = 0.666
+isDrop = false
+replaceMediaName = &"Wallnut_body.png"
+replaceMediaTexturePath = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Plant/Chapter1/Firenut/DamagePoint/WallnutCracked1.png"
+damageAudio = ""
+metadata/_custom_type_script = "uid://dw32w1qy2lp10"
+
+[sub_resource type="Resource" id="Resource_1yxcu"]
+script = ExtResource("2_evuqq")
+damagePointName = "Damage2"
+damagePersontage = 0.333
+isDrop = false
+replaceMediaName = &"Wallnut_body.png"
+replaceMediaTexturePath = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Plant/Chapter1/Firenut/DamagePoint/WallnutCracked2.png"
+damageAudio = ""
+metadata/_custom_type_script = "uid://dw32w1qy2lp10"
+
+[sub_resource type="Resource" id="Resource_l0bt2"]
+script = ExtResource("5_4ucgn")
+damagePointList = Array[ExtResource("2_evuqq")]([SubResource("Resource_bqbud"), SubResource("Resource_hcpsk"), SubResource("Resource_1yxcu")])
+damagePointDictionary = {
+"Damage0": {
+"Close": Array[String]([]),
+"Config": SubResource("Resource_bqbud"),
+"Open": Array[String]([])
+},
+"Damage1": {
+"Close": Array[String]([]),
+"Config": SubResource("Resource_hcpsk"),
+"Open": Array[String]([])
+},
+"Damage2": {
+"Close": Array[String]([]),
+"Config": SubResource("Resource_1yxcu"),
+"Open": Array[String]([])
+}
+}
+metadata/_custom_type_script = "uid://glu4fym1t3ns"
+
+[resource]
+script = ExtResource("6_28cfj")
+izm2Fliter = true
+name = "PlantSunPot"
+height = 1
+damagePointData = SubResource("Resource_l0bt2")
+customData = ExtResource("1_evuqq")
+homeWorld = 1
+cost = 75
+packetCooldown = 7.5
+plantGridType = Array[int]([2, 1, 10])
+plantGridOverrideType = 6
+collisionFlags = 9
+maskFlags = 9
+physiqueTypeFlags = 2

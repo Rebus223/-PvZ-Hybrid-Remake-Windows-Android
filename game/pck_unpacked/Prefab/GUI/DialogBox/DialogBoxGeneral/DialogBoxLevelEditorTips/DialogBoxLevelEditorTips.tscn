@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3 uid="uid://bq3p568k734sc"]
+
+[ext_resource type="PackedScene" uid="uid://nx2prtbxim66" path="res://Prefab/GUI/DialogBox/DialogBoxGeneral/DialogPopup.tscn" id="1_q0n7k"]
+[ext_resource type="Script" uid="uid://2ugqipvxrm1q" path="res://Prefab/GUI/DialogBox/DialogBoxGeneral/DialogBoxLevelEditorTips/DialogBoxLevelEditorTips.cs" id="2_t3jcu"]
+[ext_resource type="PackedScene" uid="uid://bml60wmq62jay" path="res://Prefab/GUI/Button/MainButton.tscn" id="3_4ghec"]
+[ext_resource type="FontFile" uid="uid://coqskwlqtnypf" path="res://Asset/Font/fzkt.ttf" id="4_ru_fzkt"]
+
+[node name="DialogBoxLevelEditorTips" instance=ExtResource("1_q0n7k")]
+script = ExtResource("2_t3jcu")
+
+[node name="MarginContainer2" parent="Layer/Control" index="0"]
+offset_top = -171.0
+offset_bottom = 171.0
+
+[node name="TextLabel" parent="Layer/Control/MarginContainer2/MarginContainer/CenterContainer" index="0"]
+custom_minimum_size = Vector2(430, 0)
+theme_override_fonts/normal_font = ExtResource("4_ru_fzkt")
+text = "[center][font_size=24]Условия использования редактора[/font_size][/center]
+[center][font_size=15]Пользовательские уровни предназначены только
+для создания и обмена между игроками.
+Запрещено публиковать незаконные материалы,
+нарушать чужие права, распространять порнографию,
+опасную политическую агитацию и иной вредный контент.
+Продолжая, вы принимаете эти правила и ответственность.
+Окончательное решение остаётся за командой
+PvZ Hybrid Remake.[/font_size][/center]"
+autowrap_mode = 2
+
+[node name="ButtonContainer" parent="Layer/Control" index="1"]
+offset_left = -179.0
+offset_top = 71.016
+offset_right = 169.0
+offset_bottom = 117.016
+
+[node name="TrueButton" parent="Layer/Control/ButtonContainer" index="0" instance=ExtResource("3_4ghec")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Принять"
+
+[node name="FalseButton" parent="Layer/Control/ButtonContainer" index="1" instance=ExtResource("3_4ghec")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Назад"
+
+[node name="TextLabel" parent="Layer/Control/ButtonContainer/TrueButton" index="0"]
+theme_override_fonts/font = ExtResource("4_ru_fzkt")
+theme_override_font_sizes/font_size = 20
+
+[node name="TextLabel" parent="Layer/Control/ButtonContainer/FalseButton" index="0"]
+theme_override_fonts/font = ExtResource("4_ru_fzkt")
+theme_override_font_sizes/font_size = 20
+
+[editable path="Layer/Control/ButtonContainer/TrueButton"]
+[editable path="Layer/Control/ButtonContainer/FalseButton"]

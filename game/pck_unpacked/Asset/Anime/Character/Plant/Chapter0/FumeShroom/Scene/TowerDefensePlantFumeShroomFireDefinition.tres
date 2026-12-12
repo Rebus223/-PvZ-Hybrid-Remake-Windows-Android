@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3]
+
+[ext_resource type="Resource" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="1_b5ddr"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_7g6m5"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="3_fmr87"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="4_tbrj5"]
+[ext_resource type="Script" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_upmo2"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_wbua1"]
+[ext_resource type="Script" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="7_7dvpc"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="8_hfnux"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="9_uwedx"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="10_5t7d6"]
+
+[sub_resource type="Resource" id="Resource_t5emp"]
+script = ExtResource("2_7g6m5")
+
+[sub_resource type="Resource" id="Resource_if0f4"]
+script = ExtResource("7_7dvpc")
+projectileName = &"Puff"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_s2qcy"]
+script = ExtResource("8_hfnux")
+projectileData = SubResource("Resource_if0f4")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_acmy4"]
+script = ExtResource("4_tbrj5")
+projectile = SubResource("Resource_s2qcy")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_ntpt4"]
+script = ExtResource("9_uwedx")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("10_5t7d6")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/FumeShroom/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/FumeShroom")
+checkRayResources = Array[ExtResource("2_7g6m5")]([SubResource("Resource_t5emp")])
+fireAudioName = "ProjectilePuff"
+fireAnimeTimeScale = 4.0
+fireLength = 4.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("4_tbrj5")]([SubResource("Resource_acmy4")])
+fireProjectileList = Array[ExtResource("9_uwedx")]([SubResource("Resource_ntpt4")])
+checkLength = 4.0
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.plant.fumeshroom.spore"
+InstanceId = "character.fire"
+WireIndex = 0
+InitiallyAlive = false
+StateMachineDefinition = ExtResource("1_b5ddr")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

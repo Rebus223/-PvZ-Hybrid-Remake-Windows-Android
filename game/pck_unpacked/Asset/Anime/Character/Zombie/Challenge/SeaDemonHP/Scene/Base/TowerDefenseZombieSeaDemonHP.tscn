@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dq7o2wmnu3yo3"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n1p5_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_6p2ab"]
+[ext_resource type="Script" uid="uid://b6fph042whk0" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Scene/Base/TowerDefenseZombieSeaDemonHP.cs" id="2_dslc7"]
+[ext_resource type="Resource" uid="uid://bacvewprnmay2" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Config/TowerDefenseZombieSeaDemonHP.tres" id="3_cbww7"]
+[ext_resource type="Resource" uid="uid://cmau8rw763v6w" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/DamagePoint/Config/ZombieSeaDemonHPDamagePointArm.tres" id="4_4cohb"]
+[ext_resource type="Resource" uid="uid://8sujlidy4uiu" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/DamagePoint/Config/ZombieSeaDemonHPDamagePointHead.tres" id="5_dpd5e"]
+[ext_resource type="Resource" uid="uid://c5j4bg5mvshx4" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Armor/Config/ZombieSeaDemonHPArmorHelmet.tres" id="6_h38f4"]
+[ext_resource type="Resource" uid="uid://xb62hbpxd34c" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Armor/Config/ZombieSeaDemonHPArmorBlackHelmet.tres" id="7_dftce"]
+[ext_resource type="PackedScene" uid="uid://b7a6hryfm21pq" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/ZombieSeaDemonHP.tscn" id="9_dpd5e"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Scene/Base/TowerDefenseZombieSeaDemonHPStateMachine.tres" id="99_state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/SeaDemonHP/Scene/Base/TowerDefenseZombieSeaDemonHPComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieSeaDemonHP" unique_id=1765198358 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_6p2ab")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_dslc7")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+walkSpeedScale = 1.5
+useAttackDps = false
+inSwimAnimeClip = "Jump"
+swimAnimeClip = "Swim"
+outSwimAnimeClip = "OutWater"
+attackAnimeClip = "Attack"
+attackWaterAnimeClip = "SwimAttack"
+dieWaterAnimeClip = "WaterDeath"
+waterHeight = 25.0
+config = ExtResource("3_cbww7")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_4cohb"),
+"BlackHelmet": ExtResource("7_dftce"),
+"Head": ExtResource("5_dpd5e"),
+"Helmet": ExtResource("6_h38f4")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP/HeadSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieSeaDemonHP/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieSeaDemonHP" parent="SpriteGroup/TransformPoint" index="0" unique_id=1356036582 instance=ExtResource("9_dpd5e")]
+position = Vector2(0, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieSeaDemonHP" index="0" unique_id=142145272]
+drawLayerId = -2
+position = Vector2(-19.73294, -59.746937)
+rotation = -0.02495867
+scale = Vector2(0.7999238, 0.7999238)
+Layer = 10
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieSeaDemonHP" index="1" unique_id=1219770226]
+position = Vector2(-0.26173496, -2.366929)
+rotation = -0.022524083
+scale = Vector2(0.79988307, 0.79988307)
+Layer = 15
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieSeaDemonHP" index="2" unique_id=900757971]
+position = Vector2(-40.050003, -40)
+Layer = 1

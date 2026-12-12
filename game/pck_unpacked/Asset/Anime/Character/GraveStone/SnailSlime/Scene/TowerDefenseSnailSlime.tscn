@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d1iboj8lg00mq"]
+
+[ext_resource type="PackedScene" uid="uid://jm05awl7yeg" path="res://Prefab/TowerDefense/Character/TowerDefenseGravestone.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bfo1nbebc04bp" path="res://Asset/Anime/Character/GraveStone/SnailSlime/Scene/TowerDefenseSnailSlime.cs" id="2_script"]
+[ext_resource type="Resource" uid="uid://dt2ikl5hwj3x6" path="res://Asset/Anime/Character/GraveStone/SnailSlime/Config/TowerDefenseSnailSlime.tres" id="3_config"]
+[ext_resource type="PackedScene" uid="uid://bsuerfyge4eb5" path="res://Asset/Anime/Character/GraveStone/SnailSlime/SnailSlime.tscn" id="4_sprite"]
+
+[node name="TowerDefenseSnailSlime" node_paths=PackedStringArray("sprite") instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+rise = false
+config = ExtResource("3_config")
+sprite = NodePath("SpriteGroup/TransformPoint/SnailSlime")
+
+[node name="ShadowSprite" parent="." index="0"]
+visible = false
+texture = null
+
+[node name="SnailSlime" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_sprite")]
+position = Vector2(0, -18)

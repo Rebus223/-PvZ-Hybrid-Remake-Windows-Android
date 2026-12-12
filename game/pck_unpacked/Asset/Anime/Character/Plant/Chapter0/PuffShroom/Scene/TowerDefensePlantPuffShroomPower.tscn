@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dptosg7d08coy"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_kexb0"]
+[ext_resource type="Script" uid="uid://o8kaujtyebmp" path="res://Asset/Anime/Character/Plant/Chapter0/PuffShroom/Scene/TowerDefensePlantPuffShroom.cs" id="2_5bdye"]
+[ext_resource type="Resource" uid="uid://cxkfwg06m0fg0" path="res://Asset/Anime/Character/Plant/Chapter0/PuffShroom/Config/TowerDefensePlantPuffShroomPower.tres" id="3_tvbu1"]
+[ext_resource type="PackedScene" uid="uid://bfnbqp3tcpx81" path="res://Asset/Anime/Character/Plant/Chapter0/PuffShroom/PuffShroom.tscn" id="4_mwr7y"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_osayx"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_octuk"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_13k28"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter0/PuffShroom/Scene/TowerDefensePlantPuffShroomComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefensePlantPuffShroomPower" unique_id=1145440464 node_paths=PackedStringArray("sprite") instance=ExtResource("1_kexb0")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_5bdye")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 1.5
+fireNum = 1
+projectileName = "Puff"
+powerShroomForm = true
+sleepAnimeClip = "Sleep"
+config = ExtResource("3_tvbu1")
+sprite = NodePath("SpriteGroup/TransformPoint/PuffShroom")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 45)
+scale = Vector2(0.5257826, 0.6400957)
+offset = Vector2(0, -18)
+
+[node name="BackEffectNode" parent="." index="1" unique_id=1929493585]
+visible = false
+
+[node name="SpriteGroup" parent="." index="2" unique_id=1006029617]
+position = Vector2(0, 3)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(0, 38.5)
+
+[node name="PuffShroom" parent="SpriteGroup/TransformPoint" index="0" unique_id=1811060646 instance=ExtResource("4_mwr7y")]
+position = Vector2(0, -23.5)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", ""])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false])
+
+[node name="PuffShroomSlot" type="Node2D" parent="SpriteGroup/TransformPoint/PuffShroom" index="0" unique_id=1282698074]
+script = ExtResource("6_osayx")
+followSlotId = 3
+drawLayerId = 3
+useScale = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/PuffShroom/PuffShroomSlot" index="0" unique_id=1365947936]
+position = Vector2(4.5999985, 5.606098)

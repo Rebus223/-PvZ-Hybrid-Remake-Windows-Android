@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cxv120vxjc03x"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_n5.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_8crqo"]
+[ext_resource type="Script" uid="uid://xiqokwudupow" path="res://Asset/Anime/Character/Plant/Gold/SnowManPea/Scene/TowerDefensePlantSnowManPea.cs" id="2_yupug"]
+[ext_resource type="Resource" uid="uid://cuvmrstlg0v57" path="res://Asset/Anime/Character/Plant/Gold/SnowManPea/Config/TowerDefensePlantSnowManPea.tres" id="8_b1bfk"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="9_ca2rn"]
+[ext_resource type="PackedScene" uid="uid://d4c81fdgdullo" path="res://Asset/Anime/Character/Plant/Gold/SnowManPea/SnowManPea.tscn" id="9_mccxv"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_o24f1"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="11_x8c14"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Gold/SnowManPea/Scene/TowerDefensePlantSnowManPeaComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantSnowManPea" unique_id=1697233738 node_paths=PackedStringArray("sprite") instance=ExtResource("1_8crqo")]
+ComponentSet = ExtResource("FireComponentSet")
+script = ExtResource("2_yupug")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+projectileName = "SnowBullet"
+config = ExtResource("8_b1bfk")
+sprite = NodePath("SpriteGroup/TransformPoint/SnowManPea")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 40)
+
+[node name="SnowManPea" parent="SpriteGroup/TransformPoint" index="0" unique_id=1110088852 instance=ExtResource("9_mccxv")]
+position = Vector2(-1, -40)
+Animation/LayerVisible/AnimeClips = true
+Animation/LayerVisible/AnimeEvents = true
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/SnowManPea" index="0" unique_id=751547195]
+skew = 0.07647216
+script = ExtResource("11_x8c14")
+followSlotId = 16
+Layer = 16
+drawLayerId = 16
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/SnowManPea/AdobeAnimateSlot" index="0" unique_id=842400738]
+position = Vector2(20.750349, 25.290361)

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://1di8c5yxjqnn"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_154x33_At_26_n1.tres" id="1_hitbox"]
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="2_base"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Scene/TowerDefenseZombieYetiBobsledTeam.cs" id="3_script"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Config/TowerDefenseZombieYetiBobsledTeam.tres" id="4_config"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/ZombieYetiBobsledTeam.tscn" id="5_sprite"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/Scene/TowerDefenseZombieYetiBobsledTeamComponentSet.tres" id="6_components"]
+
+[node name="TowerDefenseZombieYetiBobsledTeam" node_paths=PackedStringArray("sprite") instance=ExtResource("2_base")]
+ComponentSet = ExtResource("6_components")
+script = ExtResource("3_script")
+HitBoxDefinition = ExtResource("1_hitbox")
+walkAnimeClip = "Drive"
+attackAnimeClip = "Drive"
+dieAnimeClip = "Wheelie"
+dieWaterAnimeClip = "Wheelie"
+idleAnimeClip = "Drive"
+sleepAnimeClip = "Drive"
+config = ExtResource("4_config")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieYetiBobsledTeam")
+slowSpeed = 30.0
+iceSpeed = 60.0
+requiresIce = false
+createsIce = true
+crushesPlants = true
+usesEntryChoreography = false
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(12, 33)
+
+[node name="ZombieYetiBobsledTeam" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("5_sprite")]
+position = Vector2(-12, -33)
+Animation/MediaReplace/Zombie_yetibobsled_1_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/DamagePoint/Zombie_yetibobsled_1_1.png"
+Animation/MediaReplace/Zombie_yetibobsled_2_1.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Zombie/Chapter5/YetiBobsledTeam/DamagePoint/Zombie_yetibobsled_2_1.png"
+
+[node name="IceCapMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieYetiBobsledTeam" index="0"]
+unique_name_in_owner = true
+position = Vector2(40, 53)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(18, 45)
+scale = Vector2(3, 1.45)
+
+[editable path="SpriteGroup/TransformPoint/ZombieYetiBobsledTeam"]

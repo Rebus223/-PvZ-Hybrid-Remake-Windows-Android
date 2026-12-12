@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dhhdrsglwryal"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition_pct9h"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_yo6q1"]
+[ext_resource type="Script" uid="uid://deayuy7nsq0us" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/Scene/TowerDefenseZombieBackupFlash.cs" id="2_5mqkh"]
+[ext_resource type="Resource" uid="uid://qc5ue6hamg7g" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/Config/TowerDefenseZombieBackupFlash.tres" id="3_nvua0"]
+[ext_resource type="Resource" uid="uid://b8i6pix5pe3vp" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/DamagePoint/Config/ZombieBackupFlashDamagePointArm.tres" id="4_ffyxg"]
+[ext_resource type="Resource" uid="uid://bdq5tj3mfqaf2" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/DamagePoint/Config/ZombieBackupFlashDamagePointHead.tres" id="5_x822p"]
+[ext_resource type="PackedScene" uid="uid://drsn04qnqq6o2" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/ZombieBackupFlash.tscn" id="6_w80xt"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="7_ebirz"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/Scene/TowerDefenseZombieBackupFlashStateMachine.tres" id="99_moszd"]
+
+[ext_resource type="Resource" uid="uid://d0ba02556plc2" path="res://Asset/Anime/Character/Zombie/Challenge/BackupFlash/Scene/TowerDefenseZombieBackupFlashComponentSet.tres" id="100_1q8k0"]
+
+[node name="TowerDefenseZombieBackupFlash" unique_id=1689163181 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_yo6q1")]
+script = ExtResource("2_5mqkh")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition_pct9h")
+ComponentSet = ExtResource("100_1q8k0")
+MainStateMachineDefinition = ExtResource("99_moszd")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieBackupFlash/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+garlicReplace = "Zombie_dancer__head.png"
+waterHeight = 40.0
+idleAnimeClip = "Walk"
+sleepAnimeClip = "Walk"
+config = ExtResource("3_nvua0")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieBackupFlash")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieBackupFlash/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_ffyxg"),
+"Head": ExtResource("5_x822p")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieBackupFlash/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieBackupFlash/HeadSlot")
+}
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieBackupFlash" parent="SpriteGroup/TransformPoint" index="0" unique_id=126728284 instance=ExtResource("6_w80xt")]
+position = Vector2(-13, -26)
+trueFrameRate = 180.0
+clip = "Walk"
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieBackupFlash" index="0"]
+trueFrameRate = 180.0
+clip = "Idle"
+followParentSpriteLayerId = 12
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieBackupFlash" index="2"]
+drawLayerId = -2
+position = Vector2(8.745458, -87.03325)
+followSlotId = 15
+offset = Vector2(25, 30)
+Layer = 15
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieBackupFlash" index="3"]
+position = Vector2(37.617294, -40.616776)
+rotation = -0.034381956
+scale = Vector2(0.7965035, 0.7965035)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieBackupFlash" index="4"]
+position = Vector2(-35, -40)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1041694997 instance=ExtResource("7_ebirz")]
+visible = false
+position = Vector2(0.99999994, -57)
+trueFrameRate = 180.0
+clip = "Idle"
+
+[editable path="SpriteGroup/TransformPoint/ZombieBackupFlash"]

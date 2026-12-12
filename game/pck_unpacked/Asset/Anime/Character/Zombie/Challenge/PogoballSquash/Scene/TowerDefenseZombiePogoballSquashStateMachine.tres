@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://bjpefjqge8sp"]
+
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="2_state"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="3_transition"]
+[ext_resource type="Resource" uid="uid://cktl6q1og62xd" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseZombieStateMachine.tres" id="4_base"]
+
+[sub_resource type="Resource" id="State_pogoball_pogo"]
+script = ExtResource("2_state")
+StableId = "zombie.pogoball.pogo"
+DisplayName = &"Pogo"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_pogoballsquash_squash_up"]
+script = ExtResource("2_state")
+StableId = "zombie.pogoballsquash.squash_up"
+DisplayName = &"SquashUp"
+ParentId = "character.root"
+
+[sub_resource type="Resource" id="State_pogoballsquash_squash_hold"]
+script = ExtResource("2_state")
+StableId = "zombie.pogoballsquash.squash_hold"
+DisplayName = &"SquashHold"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="State_pogoballsquash_squash_down"]
+script = ExtResource("2_state")
+StableId = "zombie.pogoballsquash.squash_down"
+DisplayName = &"SquashDown"
+ParentId = "character.root"
+
+[sub_resource type="Resource" id="State_pogoballsquash_squash_impact"]
+script = ExtResource("2_state")
+StableId = "zombie.pogoballsquash.squash_impact"
+DisplayName = &"SquashImpact"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Transition_pogoball_to_pogo"]
+script = ExtResource("3_transition")
+StableId = "zombie.pogoball.to_pogo"
+SourceStateId = "character.root"
+TargetStateId = "zombie.pogoball.pogo"
+EventName = &"ToPogo"
+DeclarationOrder = 1
+
+[sub_resource type="Resource" id="Transition_pogoballsquash_to_squash_up"]
+script = ExtResource("3_transition")
+StableId = "zombie.pogoballsquash.to_squash_up"
+SourceStateId = "character.root"
+TargetStateId = "zombie.pogoballsquash.squash_up"
+EventName = &"ToSquash"
+DeclarationOrder = 8
+
+[sub_resource type="Resource" id="Transition_pogoballsquash_squash_up_to_hold"]
+script = ExtResource("3_transition")
+StableId = "zombie.pogoballsquash.squash_up_to_hold"
+SourceStateId = "zombie.pogoballsquash.squash_up"
+TargetStateId = "zombie.pogoballsquash.squash_hold"
+EventName = &"SquashHold"
+DeclarationOrder = 9
+
+[sub_resource type="Resource" id="Transition_pogoballsquash_squash_hold_to_down"]
+script = ExtResource("3_transition")
+StableId = "zombie.pogoballsquash.squash_hold_to_down"
+SourceStateId = "zombie.pogoballsquash.squash_hold"
+TargetStateId = "zombie.pogoballsquash.squash_down"
+EventName = &"SquashDown"
+DeclarationOrder = 10
+
+[sub_resource type="Resource" id="Transition_pogoballsquash_squash_down_to_impact"]
+script = ExtResource("3_transition")
+StableId = "zombie.pogoballsquash.squash_down_to_impact"
+SourceStateId = "zombie.pogoballsquash.squash_down"
+TargetStateId = "zombie.pogoballsquash.squash_impact"
+EventName = &"SquashImpact"
+DeclarationOrder = 11
+
+[sub_resource type="Resource" id="Transition_inherited_character_to_sleep"]
+script = ExtResource("3_transition")
+StableId = "character.to_sleep"
+SourceStateId = "character.root"
+TargetStateId = "character.sleep"
+EventName = &"ToSleep"
+DeclarationOrder = 2
+
+[sub_resource type="Resource" id="Transition_inherited_character_to_component"]
+script = ExtResource("3_transition")
+StableId = "character.to_component"
+SourceStateId = "character.root"
+TargetStateId = "character.component"
+EventName = &"ToComponent"
+DeclarationOrder = 3
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_walk"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_walk"
+SourceStateId = "character.root"
+TargetStateId = "zombie.walk"
+EventName = &"ToWalk"
+DeclarationOrder = 4
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_attack"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_attack"
+SourceStateId = "character.root"
+TargetStateId = "zombie.attack"
+EventName = &"ToAttack"
+DeclarationOrder = 5
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_garlic"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_garlic"
+SourceStateId = "character.root"
+TargetStateId = "zombie.garlic"
+EventName = &"ToGarlic"
+DeclarationOrder = 6
+
+[sub_resource type="Resource" id="Transition_inherited_zombie_to_die"]
+script = ExtResource("3_transition")
+StableId = "zombie.to_die"
+SourceStateId = "character.root"
+TargetStateId = "zombie.die"
+EventName = &"ToDie"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("1_definition")
+DefinitionId = "builtin.character.zombie.pogoball"
+BaseDefinition = ExtResource("4_base")
+States = Array[ExtResource("2_state")]([SubResource("State_pogoball_pogo"), SubResource("State_pogoballsquash_squash_up"), SubResource("State_pogoballsquash_squash_hold"), SubResource("State_pogoballsquash_squash_down"), SubResource("State_pogoballsquash_squash_impact")])
+Transitions = Array[ExtResource("3_transition")]([SubResource("Transition_pogoball_to_pogo"), SubResource("Transition_pogoballsquash_to_squash_up"), SubResource("Transition_pogoballsquash_squash_up_to_hold"), SubResource("Transition_pogoballsquash_squash_hold_to_down"), SubResource("Transition_pogoballsquash_squash_down_to_impact"), SubResource("Transition_inherited_character_to_sleep"), SubResource("Transition_inherited_character_to_component"), SubResource("Transition_inherited_zombie_to_walk"), SubResource("Transition_inherited_zombie_to_attack"), SubResource("Transition_inherited_zombie_to_garlic"), SubResource("Transition_inherited_zombie_to_die")])

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dghe10i5u3yvw"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Gold/VIPNut/Scene/TowerDefensePlantBowlingVIPNutComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_jbp0k"]
+[ext_resource type="Script" uid="uid://cuh0a0nqnx3ix" path="res://Asset/Anime/Character/Plant/Gold/VIPNut/Scene/TowerDefensePlantBowlingVIPNut.cs" id="2_b8mf2"]
+[ext_resource type="Resource" uid="uid://w25f05lvxdro" path="res://Asset/Anime/Character/Plant/Gold/VIPNut/Config/TowerDefensePlantVIPNutBowling.tres" id="3_nkqp5"]
+[ext_resource type="PackedScene" uid="uid://yeyb7mqkmlh4" path="res://Asset/Anime/Character/Plant/Gold/VIPNut/VIPNut.tscn" id="4_7lysa"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_wcow5"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="9_nkqp5"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="10_ubiw5"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="14_wcow5"]
+[sub_resource type="Resource" id="Resource_py2da"]
+script = ExtResource("14_wcow5")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[node name="TowerDefensePlantBowlingVIPNut" unique_id=140372579 node_paths=PackedStringArray("sprite") instance=ExtResource("1_jbp0k")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_b8mf2")
+config = ExtResource("3_nkqp5")
+sprite = NodePath("SpriteGroup/TransformPoint/VIPNut")
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(1, 36.5)
+
+[node name="VIPNut" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=1361124422 instance=ExtResource("4_7lysa")]
+position = Vector2(-1, -36.5)
+layerVisible = Array[bool]([false, false, false, false, true, true, true, true, false, false, true, true, true, false, true])
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/VIPNut" index="0" unique_id=1319061037]
+script = ExtResource("6_wcow5")
+followSlotId = 6
+drawLayerId = 6
+useScale = false
+useSkew = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/VIPNut/AdobeAnimateSlot" index="0" unique_id=1747233807]
+position = Vector2(36.00311, 34.520767)

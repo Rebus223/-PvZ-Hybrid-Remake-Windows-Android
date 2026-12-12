@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dxvjv6aun3k18"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_xn3pc"]
+[ext_resource type="Script" path="res://Asset/Anime/Character/Plant/Cover/SpikeRock/Scene/TowerDefensePlantSpikeRock.cs" id="2_p265p"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/SpikeRock/Config/TowerDefensePlantSpikeRock.tres" id="3_m1i5o"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Plant/Cover/SpikeRock/SpikeRock.tscn" id="4_jyurp"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Cover/SpikeRock/Scene/TowerDefensePlantSpikeRockComponentSet.tres" id="AttackComponentSet"]
+
+[node name="TowerDefensePlantSpikeRock" unique_id=191101652 node_paths=PackedStringArray("sprite") instance=ExtResource("1_xn3pc")]
+ComponentSet = ExtResource("AttackComponentSet")
+z_index = -13
+script = ExtResource("2_p265p")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+attack = 20.0
+fireInterval = 0.75
+config = ExtResource("3_m1i5o")
+sprite = NodePath("SpriteGroup/TransformPoint/SpikeRock")
+itemLayer = 2
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 30)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 44.5)
+
+[node name="SpikeRock" parent="SpriteGroup/TransformPoint" index="0" unique_id=1131666612 instance=ExtResource("4_jyurp")]
+position = Vector2(0, -44.5)

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BloverComponentDefinition" format=3 uid="uid://c21031dk4jvse"]
+
+[ext_resource type="Script" uid="uid://d17jj7ybm4do7" path="res://Script/Component/TowerDefense/Character/BloverComponent/BloverComponentDefinition.cs" id="1_definition"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="2_event_base"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="3_buff_base"]
+[ext_resource type="Script" uid="uid://gn58p3e7knxr" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffHypnoses.cs" id="4_hypnoses"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="5_add_buff"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="5_y3s6w"]
+
+[sub_resource type="Resource" id="HypnosesBuff"]
+script = ExtResource("4_hypnoses")
+time = 15.0
+metadata/_custom_type_script = "uid://gn58p3e7knxr"
+
+[sub_resource type="Resource" id="AddHypnosesEvent"]
+script = ExtResource("5_add_buff")
+buffList = Array[ExtResource("3_buff_base")]([SubResource("HypnosesBuff")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[resource]
+script = ExtResource("1_definition")
+blowLength = 0.0
+blowPhysiqueHugeLength = 0.0
+checkPhysiqueHuge = true
+eventList = Array[ExtResource("2_event_base")]([SubResource("AddHypnosesEvent")])
+ComponentTypeId = "BloverComponent"
+DefinitionId = "builtin.component.blover.hypno_blover"
+InstanceId = "plant.blover"
+blowStartClip = "Blow"
+blowLoopClip = "Loop"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"BloverComponent"])

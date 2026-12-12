@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://c6rk30v3w5gu3"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_jee3s"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="Attack0_7_hqjjc"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="Attack0_8_t7lrh"]
+[ext_resource type="Script" uid="uid://cw2vrb8rkj87m" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffFrozen.cs" id="Attack0_9_1747y"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="Attack0_10_e1qfc"]
+[ext_resource type="Script" uid="uid://c55feeuvm3ss" path="res://Resource/TowerDefense/Character/Event/Condition/TowerDefenseCharacterEventConditionRandom.cs" id="Attack0_11_gqatl"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="Attack0_12_ruskg"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Attack0_AabbShape2DResourceScript"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="RectangleShape2D" id="Attack0_RectangleShape2D_f6h0u"]
+size = Vector2(73, 33)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack"]
+script = ExtResource("Attack0_AabbShape2DResourceScript")
+Geometry = SubResource("Attack0_RectangleShape2D_f6h0u")
+LocalTransform = Transform2D(1, 0, 0, 1, -1.5, -0.5)
+
+[sub_resource type="Resource" id="Attack0_Resource_5hpth"]
+script = ExtResource("Attack0_9_1747y")
+time = 3.0
+metadata/_custom_type_script = "uid://cw2vrb8rkj87m"
+
+[sub_resource type="Resource" id="Attack0_Resource_co8oq"]
+script = ExtResource("Attack0_10_e1qfc")
+buffList = Array[ExtResource("Attack0_8_t7lrh")]([SubResource("Attack0_Resource_5hpth")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Attack0_Resource_64pdi"]
+script = ExtResource("Attack0_11_gqatl")
+eventList = Array[ExtResource("Attack0_7_hqjjc")]([SubResource("Attack0_Resource_co8oq")])
+percentage = 0.15
+metadata/_custom_type_script = "uid://c55feeuvm3ss"
+
+[sub_resource type="Resource" id="Attack0_Resource_ie8au"]
+script = ExtResource("Attack0_12_ruskg")
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="Attack0_Resource_xy5fe"]
+script = ExtResource("Attack0_10_e1qfc")
+buffList = Array[ExtResource("Attack0_8_t7lrh")]([SubResource("Attack0_Resource_ie8au")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Attack0_AabbShape2DResourceScript")]([SubResource("Attack0_AabbShape2DResource_attack")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Corntrop")
+attackAnimeTimeScale = 2.0
+eventList = Array[ExtResource("Attack0_7_hqjjc")]([SubResource("Attack0_Resource_64pdi"), SubResource("Attack0_Resource_xy5fe")])
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.plant.chapter5.caltropsnow.scene.towerdefenseplantcaltropsnow.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_jee3s")]([SubResource("Attack0_Definition")])

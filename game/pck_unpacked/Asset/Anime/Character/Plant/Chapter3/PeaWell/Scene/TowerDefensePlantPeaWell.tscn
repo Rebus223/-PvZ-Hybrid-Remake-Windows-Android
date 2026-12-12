@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bt7e1sm7x0crp"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_ljy4s"]
+[ext_resource type="Script" uid="uid://b4scd1f7v27gy" path="res://Asset/Anime/Character/Plant/Chapter3/PeaWell/Scene/TowerDefensePlantPeaWell.cs" id="2_i3e3o"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_iovrt"]
+[ext_resource type="Resource" uid="uid://cqvhwq56o7qit" path="res://Asset/Anime/Character/Plant/Chapter3/PeaWell/Config/TowerDefensePlantPeaWell.tres" id="3_rix10"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="4_nq5r3"]
+[ext_resource type="PackedScene" uid="uid://bb4wjwvli0ees" path="res://Asset/Anime/Character/Plant/Chapter3/PeaWell/PeaWell.tscn" id="4_rix10"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/PeaWell/Scene/TowerDefensePlantPeaWellComponentSet.tres" id="5_component_set"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_9d02a"]
+
+[sub_resource type="Resource" id="Resource_00e2b"]
+script = ExtResource("script_9d02a")
+projectileName = &"Pea"
+catapultHeight = 400.0
+
+[node name="TowerDefensePlantPeaWell" unique_id=230612365 node_paths=PackedStringArray("sprite") instance=ExtResource("1_ljy4s")]
+ComponentSet = ExtResource("5_component_set")
+script = ExtResource("2_i3e3o")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+fireInterval = 3.0
+projectileData = SubResource("Resource_00e2b")
+config = ExtResource("3_rix10")
+sprite = NodePath("SpriteGroup/TransformPoint/PeaWell")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 60.9592)
+scale = Vector2(0.821918, 0.77551)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-2, 54.5)
+
+[node name="PeaWell" parent="SpriteGroup/TransformPoint" index="0" unique_id=228087263 instance=ExtResource("4_rix10")]
+position = Vector2(2, -54.5)
+trueFrameRate = 180.0

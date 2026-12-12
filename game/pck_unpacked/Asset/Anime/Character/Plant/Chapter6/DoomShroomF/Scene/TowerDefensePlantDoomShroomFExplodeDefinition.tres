@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="ExplodeComponentDefinition" format=3 uid="uid://4s3ove4vr0nn"]
+
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_4plvi"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_rum8t"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="5_hhf6d"]
+[ext_resource type="Script" uid="uid://dp2pqwer6loc1" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffRedHeat.cs" id="6_r0c14"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="7_o8jnt"]
+[ext_resource type="PackedScene" uid="uid://dbfmelltmagbf" path="res://Prefab/Particles/Explosion/DoomShroomFExplosion/DoomShroomFExplosion.tscn" id="12_o8jnt"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="ExplodeDefinitionScript"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="ExplodeShapeScript"]
+[ext_resource type="Resource" uid="uid://64l72hop5ev2" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentStateMachine.tres" id="ExplodeStateMachine"]
+
+[sub_resource type="Resource" id="Resource_hxjd7"]
+script = ExtResource("4_rum8t")
+type = "Jala"
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_vsdb0"]
+script = ExtResource("6_r0c14")
+metadata/_custom_type_script = "uid://dp2pqwer6loc1"
+
+[sub_resource type="Resource" id="Resource_qdhtv"]
+script = ExtResource("7_o8jnt")
+buffList = Array[ExtResource("5_hhf6d")]([SubResource("Resource_vsdb0")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="RectangleShape2D" id="ExplodePreviewRectangle"]
+size = Vector2(400, 490)
+
+[sub_resource type="Resource" id="ExplodePreviewShape"]
+script = ExtResource("ExplodeShapeScript")
+Geometry = SubResource("ExplodePreviewRectangle")
+
+[resource]
+script = ExtResource("ExplodeDefinitionScript")
+spritePath = NodePath("SpriteGroup/TransformPoint/DoomShroomF")
+explodeAnimeTimeScale = 3.0
+explodeAudio = "ExplodeDoomShroom"
+explodeEvent = Array[ExtResource("3_4plvi")]([SubResource("Resource_hxjd7"), SubResource("Resource_qdhtv")])
+explodeEffect = ExtResource("12_o8jnt")
+explodeShape = SubResource("ExplodePreviewShape")
+explodeRange = Vector2(3.5, 3.5)
+screenColorBlinkUse = true
+craterCreateUse = true
+craterCreatePacketName = "CraterLava"
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.explode.asset.anime.character.plant.chapter6.doomshroomf.scene.towerdefenseplantdoomshroomf.tscn"
+InstanceId = "character.explode"
+WireIndex = 0
+StateMachineDefinition = ExtResource("ExplodeStateMachine")
+LegacyNodeNames = Array[StringName]([&"ExplodeComponent"])

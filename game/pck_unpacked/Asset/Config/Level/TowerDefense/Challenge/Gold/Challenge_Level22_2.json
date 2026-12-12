@@ -1,0 +1,441 @@
+{
+	"Name": "Challenge_Level22_2",
+	"Description": "PLAYERS_TRIP_TO_MODERN",
+	"LevelName": "CHALLENGE_LEVEL_NAME_22",
+	"LevelNumber": 2,
+	"NextLevel": "",
+	"HomeWorld": "Morden",
+	"Reward": {
+		"RewardFirst": "2000",
+		"RewardType": "Coin"
+	},
+	"Process": {
+		"Name": "Wave",
+		"Data": {
+			"MowerUse": true,
+			"StormOpen": false
+		}
+	},
+	"Feature": [
+		{
+			"Name": "Camera",
+			"Data": {}
+		},
+		{
+			"Name": "Shovel",
+			"Data": {}
+		},
+		{
+			"Name": "PacketPick",
+			"Data": {}
+		},
+		{
+			"Name": "Mower",
+			"Data": {}
+		},
+		{
+			"Name": "Brain",
+			"Data": {}
+		},
+		{
+			"Name": "Progress",
+			"Data": {}
+		},
+		{
+			"Name": "Map",
+			"Data": {
+				"MapName": "FrontlawnNightCold"
+			}
+		},
+		{
+			"Name": "BGM",
+			"Data": {
+				"BackgroundMusic": "Loonboon"
+			}
+		},
+		{
+			"Name": "ScreenEffect",
+			"Data": {
+				"StormOpen": false,
+				"PacketBankMethod": 2
+			}
+		},
+		{
+			"Name": "PacketBank",
+			"Data": {
+				"PacketBankName": ""
+			}
+		},
+		{
+			"Name": "SeedBank",
+			"Data": {
+				"ColdDownStart": false,
+				"ColdDownUse": true,
+				"LimitGridPlantNum": -1,
+				"Method": "Preset",
+				"Packet": [
+					"PlantJalapeno",
+					"PlantIceShroom",
+					"PlantSnowBlover",
+					"PlantCoffeeBlover",
+					"PlantIceBomb",
+					"PlantWallnutBowling"
+				]
+			}
+		},
+		{
+			"Name": "Sun",
+			"Data": {
+				"Begin": 0,
+				"MovingMethod": "Land",
+				"Open": false,
+				"SpawnInterval": 12,
+				"SpawnNum": 50
+			}
+		},
+		{
+			"Name": "Event",
+			"Data": {
+				"EventEntry": [],
+				"EventInit": [],
+				"EventReady": [],
+				"EventStart": [
+					{
+						"EventName": "GravestoneCreateRandom",
+						"Value": {
+							"GravestoneNames": [
+								"GraveStoneTarget",
+								"GraveStoneTargetSun",
+								"GraveStoneTargetCold"
+							],
+							"GravestoneNum": 6,
+							"GravestonePos": {
+								"w": 5,
+								"x": 7,
+								"y": 1,
+								"z": 9
+							}
+						}
+					}
+				],
+				"RemotePhaseTimeoutSeconds": 10
+			}
+		},
+		{
+			"Name": "PreSpawn",
+			"Data": {
+				"Packet": [
+					{
+						"Name": "PlantSnowManPea",
+						"CharacterOverride": {
+							"CanMowerMove": true
+						},
+						"GridPos": [
+							2,
+							2
+						]
+					},
+					{
+						"Name": "PlantSnowManPeaRed",
+						"CharacterOverride": {
+							"CanMowerMove": true
+						},
+						"GridPos": [
+							2,
+							4
+						]
+					}
+				]
+			}
+		},
+		{
+			"Name": "Wave",
+			"Data": {
+				"BeginCol": 10,
+				"Dynamic": [
+					{},
+					{},
+					{},
+					{},
+					{},
+					{},
+					{}
+				],
+				"FlagWaveInterval": 7,
+				"FlagZombie": "ZombieFlag",
+				"MaxNextWaveHealthPercentage": 0.3,
+				"MinNextWaveHealthPercentage": 0.15,
+				"SpawnColEnd": 20,
+				"SpawnColStart": 10,
+				"SpawnOverride": {
+					"DieEvent": [
+						{
+							"EventName": "SunCreate",
+							"Value": {
+								"ByCamp": false,
+								"DieCreate": true,
+								"FromPacket": false,
+								"FromPacketPercentage": 1,
+								"MustForzen": false,
+								"Num": 10
+							}
+						}
+					]
+				},
+				"Survival": {
+					"PointBegin": 0,
+					"PointBigWaveScale": 1.25,
+					"PointIncrementPerBigWave": 150,
+					"PointIncrementPerRound": 500,
+					"PointIncrementPerWave": 100,
+					"PointMax": 5000,
+					"RoundLimit": 5,
+					"ZombiePoolSetting": {
+						"ZombiePoolBase": [
+							"ZombieNormal"
+						],
+						"ZombiePoolRoundAdd": [
+							{
+								"Round": "1",
+								"Zombie": [
+									"ZombieNormalSnowPea",
+									"ZombieShadow",
+									"ZombieNormalCone",
+									"ZombieNormalWallnut"
+								]
+							},
+							{
+								"Round": "2",
+								"Zombie": [
+									"ZombieSleeper",
+									"ZombieShadow",
+									"ZombieNormalCone",
+									"ZombieNormalGatlingPea",
+									"ZombieNormalWallnut"
+								]
+							},
+							{
+								"Round": "3",
+								"Zombie": [
+									"ZombieNormalSnowPea",
+									"ZombieJackbox",
+									"ZombieJackson",
+									"ZombieShadow",
+									"ZombieNormalCone",
+									"ZombieSleeper",
+									"ZombieNormalGatlingPea",
+									"ZombieNormalWallnut"
+								]
+							},
+							{
+								"Round": "4",
+								"Zombie": [
+									"ZombieNormalSnowPea",
+									"ZombieJackson",
+									"ZombieJackbox",
+									"ZombieSleeper",
+									"ZombieNormalCone",
+									"ZombieShadow",
+									"ZombieNormalGatlingPea",
+									"ZombieFootball",
+									"ZombieNormalWallnut",
+									"ZombieGargantuar"
+								]
+							}
+						]
+					},
+					"Pointregin": 0
+				},
+				"Wave": [
+					{
+						"Event": [],
+						"Dynamic": {
+							"Point": 200,
+							"ZombiePool": [
+								"ZombieNormal"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [],
+						"Dynamic": {
+							"Point": 200,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [],
+						"Dynamic": {
+							"Point": 300,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [
+							{
+								"EventName": "GravestoneCreateRandom",
+								"Value": {
+									"GravestoneNames": [
+										"GraveStoneTarget",
+										"GraveStoneTargetSun",
+										"GraveStoneTargetCold"
+									],
+									"GravestoneNum": 3,
+									"GravestonePos": {
+										"w": 5,
+										"x": 7,
+										"y": 1,
+										"z": 9
+									}
+								}
+							}
+						],
+						"Dynamic": {
+							"Point": 300,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [],
+						"Dynamic": {
+							"Point": 400,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone",
+								"ZombieNormalSnowPea"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [],
+						"Dynamic": {
+							"Point": 400,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone",
+								"ZombieNormalSnowPea"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"Event": [
+							{
+								"EventName": "GravestoneCreateRandom",
+								"Value": {
+									"GravestoneNames": [
+										"GraveStoneTarget",
+										"GraveStoneTargetSun",
+										"GraveStoneTargetCold"
+									],
+									"GravestoneNum": 4,
+									"GravestonePos": {
+										"w": 5,
+										"x": 7,
+										"y": 1,
+										"z": 9
+									}
+								}
+							}
+						],
+						"Dynamic": {
+							"Point": 500,
+							"ZombiePool": [
+								"ZombieNormal",
+								"ZombieNormalCone",
+								"ZombieNormalSnowPea"
+							]
+						},
+						"DynamicPlantfood": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"Name": "Tutorial",
+			"Data": {
+				"SaveKey": "",
+				"Step": [
+					{
+						"BroadCast": {
+							"Text": "Перемещайте двух снеговиков и отразите 5 волн зомби!\nЗа убийство зомби даётся 10 солнца!",
+							"Time": 5
+						},
+						"Condition": []
+					}
+				],
+				"isCustom": true
+			}
+		}
+	]
+}

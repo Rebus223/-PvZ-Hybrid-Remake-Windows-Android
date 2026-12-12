@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bp3ohvijwolsf"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Scene/TowerDefensePlantBowlingMagnetnutComponentSet.tres" id="ComponentSet"]
+
+[ext_resource type="PackedScene" uid="uid://colk7liw31q6k" path="res://Prefab/TowerDefense/Character/TowerDefensePlantBowlingBase.tscn" id="1_g7gfg"]
+[ext_resource type="Script" uid="uid://bxj36mk4b8gqp" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Scene/TowerDefensePlantBowlingMagnetnut.cs" id="2_w23lw"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_uy4mj"]
+[ext_resource type="Script" uid="uid://d1fsh2su8nbl0" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventBowlingHurt.cs" id="4_p136s"]
+[ext_resource type="Resource" uid="uid://da1vcyx6hqlsi" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Config/TowerDefensePlantMagnetnutBowling.tres" id="5_lksk5"]
+[ext_resource type="PackedScene" uid="uid://csp3p80bpd1cn" path="res://Asset/Anime/Character/Plant/Chapter1/Magnetnut/Magnetnut.tscn" id="6_16pip"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="7_lksk5"]
+[sub_resource type="Resource" id="Resource_yfdda"]
+script = ExtResource("4_p136s")
+metadata/_custom_type_script = "uid://d1fsh2su8nbl0"
+
+[node name="TowerDefensePlantBowlingMagnetnut" unique_id=1706335219 node_paths=PackedStringArray("sprite") instance=ExtResource("1_g7gfg")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_w23lw")
+config = ExtResource("5_lksk5")
+sprite = NodePath("SpriteGroup/TransformPoint/Magnetnut")
+PreviewDamagePointPersontage = 1.0
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0" unique_id=429682308]
+position = Vector2(1.5, 35.5)
+
+[node name="Magnetnut" parent="SpriteGroup/TransformPoint" parent_id_path=PackedInt32Array(429682308) index="0" unique_id=2005080262 instance=ExtResource("6_16pip")]
+position = Vector2(-1.5, -35.5)
+Animation/Clip = "Roll"
+Animation/MediaReplace/MagnetNut.png  = "res://Asset/AtlasSource/DamagePoint/Anime/Character/Plant/Chapter1/Magnetnut/DamagePoint/MagnetnutBody.png"
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Magnetnut" index="0" unique_id=1025083097]
+script = ExtResource("7_lksk5")
+followSlotId = 3
+offset = Vector2(65, 60)
+Layer = 3
+drawLayerId = 3
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Magnetnut/AdobeAnimateSlot" index="0" unique_id=1400388793]

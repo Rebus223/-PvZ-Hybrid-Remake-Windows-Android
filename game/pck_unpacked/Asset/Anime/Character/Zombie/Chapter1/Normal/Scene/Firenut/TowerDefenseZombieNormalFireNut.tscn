@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://xh63cyhqto4m"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_t0vqh"]
+[ext_resource type="Script" uid="uid://so86ngejbkg1" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Firenut/TowerDefenseZombieNormalFireNut.cs" id="2_ik0ci"]
+[ext_resource type="Resource" uid="uid://xyu7xptyw0l1" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalFirenut.tres" id="3_w3s3l"]
+[ext_resource type="Resource" uid="uid://bj7i58sh5mr24" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantWallnutDamagePointArm.tres" id="4_dfrnk"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="5_klyt4"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_ymjab"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_qnp0k"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_pi3n6"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="8_77n3v"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="9_a0s57"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="10_gdnli"]
+[ext_resource type="PackedScene" uid="uid://c3xrjm7oa3gla" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/Firenut/ZombieNormalFirenut.tscn" id="11_w3s3l"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/PeriodicAreaEventComponent/PeriodicAreaEventComponentDefinition.cs" id="PeriodicDefinitionScript"]
+[ext_resource type="Script" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="PeriodicComponentSetScript"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseZombieComponentSet.tres" id="PeriodicParentSet"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="14_wqyhj"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="15_fvqyq"]
+[ext_resource type="PackedScene" uid="uid://bv4juwge7ravc" path="res://Prefab/Particles/Splats/FireSplats/FireSplats.tscn" id="16_wp64p"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/Firenut/TowerDefenseZombieNormalFireNutComponentSet.tres" id="RoleComponentSet"]
+[ext_resource type="Script" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AabbShape2DResource"]
+
+[sub_resource type="Resource" id="Resource_8eyjb"]
+script = ExtResource("15_fvqyq")
+num = 40.0
+damageFlags = 6
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ed176"]
+size = Vector2(100, 98)
+
+[sub_resource type="Resource" id="AabbShape2DResource_ed176"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("RectangleShape2D_ed176")
+LocalTransform = Transform2D(1, 0, 0, 1, 3, 0)
+
+[sub_resource type="Resource" id="PeriodicDefinition"]
+script = ExtResource("PeriodicDefinitionScript")
+ComponentTypeId = "PeriodicAreaEventComponent"
+DefinitionId = "builtin.component.periodic_area_event.zombie_firenut"
+InstanceId = "character.periodic_area_event"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"PeriodicAreaEventComponent"])
+eventList = Array[ExtResource("14_wqyhj")]([SubResource("Resource_8eyjb")])
+staticTime = 1.5
+targetEffectType = "Sprite"
+targetEffectScene = ExtResource("16_wp64p")
+
+[sub_resource type="Resource" id="PeriodicComponentSet"]
+script = ExtResource("PeriodicComponentSetScript")
+ParentSet = ExtResource("RoleComponentSet")
+Components = Array[Resource]([SubResource("PeriodicDefinition")])
+
+[node name="TowerDefenseZombieNormalFirenut" unique_id=1869435741 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_t0vqh")]
+ComponentSet = SubResource("PeriodicComponentSet")
+script = ExtResource("2_ik0ci")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_w3s3l")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_dfrnk"),
+"BlackHelmet": ExtResource("5_ymjab"),
+"Bucket": ExtResource("6_qnp0k"),
+"Cone": ExtResource("7_pi3n6"),
+"Head": ExtResource("5_klyt4"),
+"Helmet": ExtResource("8_77n3v"),
+"Screendoor": ExtResource("9_a0s57"),
+"SpecialHelmet": ExtResource("10_gdnli")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalFirenut/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalFirenut" parent="SpriteGroup/TransformPoint" index="0" unique_id=466521053 instance=ExtResource("11_w3s3l")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="0" unique_id=1491904057]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="1" unique_id=838125608]
+drawLayerId = -2
+position = Vector2(-7.581211, -51.717842)
+rotation = 0.036057606
+scale = Vector2(0.79933137, 0.79933137)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="2" unique_id=513344227]
+position = Vector2(6.1678643, -1.8450298)
+rotation = 0.1349274
+scale = Vector2(0.7986046, 0.7986046)
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="3" unique_id=1246110024]
+position = Vector2(1.0260487, -77.48262)
+rotation = 0.099440366
+scale = Vector2(0.7997197, 0.7997197)
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="4" unique_id=1079498045]
+position = Vector2(-5.3676376, -67.798615)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalFirenut" index="5" unique_id=58156734]
+position = Vector2(-15.935232, -2.2219734)
+rotation = 0.0
+scale = Vector2(0.7992413, 0.7992413)
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalFirenut"]

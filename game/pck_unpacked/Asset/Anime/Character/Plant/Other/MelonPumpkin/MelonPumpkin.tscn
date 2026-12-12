@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://hbxn8ehn8alh"]
+
+[ext_resource type="Script" uid="uid://djx0e8dlktcd3" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/MelonPumpkinSprite.cs" id="1_w1pbn"]
+[ext_resource type="Resource" uid="uid://cy3w0dhsch1t1" path="res://Asset/Anime/Character/Plant/Other/MelonPumpkin/MelonPumpkin.tres" id="2_zfnwc"]
+
+[ext_resource type="Script" uid="uid://dsllmwohf1rth" path="res://Extends/AdobeAnimateSprite/AdobeAnimateSpriteBase.cs" id="Resource_0ydvg"]
+
+[node name="MelonPumpkin" type="Node2D"]
+script = ExtResource("1_w1pbn")
+standaloneBehindParts = Dictionary[String, NodePath]({"shell": NodePath("Node2D/Back")})
+flashAnimeData = ExtResource("2_zfnwc")
+offset = Vector2(-40, -25)
+trueFrameRate = 180.0
+clip = "Idle"
+Animation/LayerVisible/Pumpkin_back = false
+Animation/LayerVisible/grow2 = false
+Animation/LayerVisible/grow3 = false
+Animation/LayerVisible/grow4 = false
+
+[node name="Node2D" type="Node2D" parent="."]
+show_behind_parent = true
+
+[node name="Back" type="Node2D" parent="Node2D"]
+unique_name_in_owner = true
+z_index = -2
+show_behind_parent = true
+script = ExtResource("Resource_0ydvg")
+flashAnimeData = ExtResource("2_zfnwc")
+offset = Vector2(-40, -25)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, false, false, false, false, false, false, false, false, false, false, false, false])
+
+insertLayerId = -1

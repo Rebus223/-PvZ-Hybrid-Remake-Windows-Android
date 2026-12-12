@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://qgn8dckjlwr7"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_orawf"]
+[ext_resource type="Script" uid="uid://bcgcvmkairqfm" path="res://Asset/Anime/Character/Plant/Chapter4/IceSquash/Scene/TowerDefensePlantIceSquash.cs" id="2_s8qe0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_7w6ah"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="4_jjarh"]
+[ext_resource type="Resource" uid="uid://sogvl3xk24hq" path="res://Asset/Anime/Character/Plant/Chapter4/IceSquash/Config/TowerDefensePlantIceSquash.tres" id="5_dawdp"]
+[ext_resource type="PackedScene" uid="uid://fsengtnk37ts" path="res://Asset/Anime/Character/Plant/Chapter4/IceSquash/IceSquash.tscn" id="6_sy3wt"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter4/IceSquash/Scene/TowerDefensePlantIceSquashComponentSet.tres" id="AttackComponentSet"]
+[sub_resource type="Resource" id="Resource_qf3vj"]
+script = ExtResource("4_jjarh")
+num = 1800.0
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+
+
+[node name="TowerDefensePlantIceSquash" unique_id=674238199 node_paths=PackedStringArray("sprite") instance=ExtResource("1_orawf")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_s8qe0")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+eventList = Array[ExtResource("3_7w6ah")]([SubResource("Resource_qf3vj")])
+config = ExtResource("5_dawdp")
+sprite = NodePath("SpriteGroup/TransformPoint/IceSquash")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-1, 41)
+
+[node name="IceSquash" parent="SpriteGroup/TransformPoint" index="0" unique_id=1066939678 instance=ExtResource("6_sy3wt")]
+position = Vector2(1, -41)
+trueFrameRate = 180.0

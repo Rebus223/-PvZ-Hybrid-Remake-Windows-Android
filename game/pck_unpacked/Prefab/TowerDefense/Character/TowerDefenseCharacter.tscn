@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dln3dpwifsnod"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_n0p25_n25.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="Script" uid="uid://csra35wio7s1w" path="res://Prefab/TowerDefense/Character/TowerDefenseCharacter.cs" id="1_xy8wy"]
+[ext_resource type="Texture2D" uid="uid://c1jocs3s84m21" path="res://Asset/Texture/Character/Effect/Shadow.png" id="3_b0aq3"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefenseCharacterStateMachine.tres" id="6_state_machine"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseCharacterComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Script" path="res://Prefab/TowerDefense/Character/TowerDefenseCharacterTransformPoint.cs" id="TransformPointScript"]
+[ext_resource type="Script" path="res://Prefab/TowerDefense/Character/TowerDefenseCharacterShadowSprite.cs" id="ShadowSpriteScript"]
+[ext_resource type="Script" path="res://Prefab/TowerDefense/Character/TowerDefenseCharacterSpriteGroup.cs" id="SpriteGroupScript"]
+[node name="TowerDefenseCharacter" type="Node2D" unique_id=82783115]
+z_index = -15
+script = ExtResource("1_xy8wy")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("6_state_machine")
+gravity = 367.5
+ComponentSet = ExtResource("ComponentSet")
+
+[node name="ShadowSprite" type="Sprite2D" parent="." unique_id=1970894107]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(0, 18)
+texture = ExtResource("3_b0aq3")
+script = ExtResource("ShadowSpriteScript")
+
+[node name="BackEffectNode" type="Node2D" parent="." unique_id=1929493585]
+unique_name_in_owner = true
+
+[node name="SpriteGroup" type="Node2D" parent="." unique_id=1006029617]
+unique_name_in_owner = true
+script = ExtResource("SpriteGroupScript")
+
+[node name="TransformPoint" type="Marker2D" parent="SpriteGroup" unique_id=429682308]
+unique_name_in_owner = true
+position = Vector2(0, 18)
+script = ExtResource("TransformPointScript")
+
+[node name="FrontEffectNode" type="Node2D" parent="." unique_id=1161662400]
+unique_name_in_owner = true

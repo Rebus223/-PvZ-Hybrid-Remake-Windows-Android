@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bglgqahfr2407"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_e2ke3"]
+[ext_resource type="Script" uid="uid://ke0gfgm6064k" path="res://Asset/Anime/Character/Plant/Chapter1/SunBomb/Scene/TowerDefensePlantSunBomb.cs" id="2_tfj5n"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_xkvta"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="4_rfgkl"]
+[ext_resource type="Resource" uid="uid://pwwn3c7dguv3" path="res://Asset/Anime/Character/Plant/Chapter1/SunBomb/Config/TowerDefensePlantSunBomb.tres" id="6_c5vnw"]
+[ext_resource type="PackedScene" uid="uid://con08apvnjxjd" path="res://Asset/Anime/Character/Plant/Chapter1/SunBomb/SunBomb.tscn" id="7_4vgmh"]
+[ext_resource type="Script" uid="uid://cewg6ylngys14" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventSunCreate.cs" id="9_r6631"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter1/SunBomb/Scene/TowerDefensePlantSunBombComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="PackedScene" uid="uid://b73i0bacl5jnh" path="res://Prefab/Particles/Explosion/SunBombExplosion/SunBombExplosion.tscn" id="10_r6631"]
+
+[sub_resource type="Resource" id="Resource_hs6c2"]
+script = ExtResource("4_rfgkl")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[sub_resource type="Resource" id="Resource_5kq55"]
+script = ExtResource("9_r6631")
+dieCreate = true
+byCamp = true
+metadata/_custom_type_script = "uid://cewg6ylngys14"
+
+[node name="TowerDefensePlantSunBomb" unique_id=1685901384 node_paths=PackedStringArray("sprite") instance=ExtResource("1_e2ke3")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+script = ExtResource("2_tfj5n")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("6_c5vnw")
+sprite = NodePath("SpriteGroup/TransformPoint/SunBomb")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(4.5, 38)
+
+[node name="SunBomb" parent="SpriteGroup/TransformPoint" index="0" unique_id=88411165 instance=ExtResource("7_4vgmh")]
+position = Vector2(-4.5, -38)
+offset = Vector2(-39.72232, -40.304203)
+trueFrameRate = 180.0

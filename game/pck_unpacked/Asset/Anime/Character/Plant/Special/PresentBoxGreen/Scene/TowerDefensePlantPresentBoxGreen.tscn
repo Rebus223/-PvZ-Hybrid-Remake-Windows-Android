@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://mbyesuqamf51"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_1y3gd"]
+[ext_resource type="Script" uid="uid://5hxyd17le2ph" path="res://Asset/Anime/Character/Plant/Special/PresentBoxGreen/Scene/TowerDefensePlantPresentBoxGreen.cs" id="2_wrjio"]
+[ext_resource type="Resource" uid="uid://cosryvgoegfu7" path="res://Asset/Anime/Character/Plant/Special/PresentBoxGreen/Config/TowerDefensePlantPresentBoxGreen.tres" id="3_sk0h0"]
+[ext_resource type="PackedScene" uid="uid://x3fwpqckpbk6" path="res://Asset/Anime/Character/Plant/Special/PresentBoxGreen/PresentBoxGreen.tscn" id="4_j6u64"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Special/PresentBoxGreen/Scene/TowerDefensePlantPresentBoxGreenComponentSet.tres" id="ExplodeComponentSet"]
+[ext_resource type="PackedScene" uid="uid://djvfnrjg7vtqn" path="res://Prefab/Particles/Imitater/ImitaterCloud.tscn" id="6_yeb65"]
+
+[node name="TowerDefensePlantPresentBoxGreen" unique_id=1182221819 node_paths=PackedStringArray("sprite") instance=ExtResource("1_1y3gd")]
+ComponentSet = ExtResource("ExplodeComponentSet")
+z_index = -10
+script = ExtResource("2_wrjio")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+packetBank = "PlantPresentBox"
+config = ExtResource("3_sk0h0")
+sprite = NodePath("SpriteGroup/TransformPoint/PresentBoxGreen")
+itemLayer = 5
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(1, 56)
+
+[node name="PresentBoxGreen" parent="SpriteGroup/TransformPoint" index="0" unique_id=1527502369 instance=ExtResource("4_j6u64")]
+position = Vector2(-1, -54)
+trueFrameRate = 180.0
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplaceAtlasPaths = Array[String](["", ""])
+mediaReplaceUse = Array[bool]([false, false])

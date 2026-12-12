@@ -1,0 +1,46 @@
+[gd_scene format=4 uid="uid://cs28v5to64dq"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_jbdyr"]
+[ext_resource type="Script" uid="uid://bfw3t4ixka1sc" path="res://Asset/Anime/Character/Plant/Chapter0/Pot/Scene/TowerDefensePlantPot.cs" id="2_f3hb5"]
+[ext_resource type="Resource" uid="uid://qji31e3ma1w" path="res://Asset/Anime/Character/Plant/Chapter0/Pot/Config/TowerDefensePlantPot.tres" id="3_rrxpv"]
+[ext_resource type="PackedScene" uid="uid://cuew34oa6wvrs" path="res://Asset/Anime/Character/Plant/Chapter0/Pot/Pot.tscn" id="4_g4cwi"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="5_f3hb5"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter0/Pot/Scene/TowerDefensePlantPotComponentSet.tres" id="ComponentSet"]
+[ext_resource type="Texture2D" uid="uid://b5fatcmdsnbal" path="res://Asset/Texture/Character/Effect/PotShadow.png" id="PotShadowTexture"]
+
+[node name="TowerDefensePlantPot" node_paths=PackedStringArray("sprite") instance=ExtResource("1_jbdyr")]
+ComponentSet = ExtResource("ComponentSet")
+showHealthOffset = Vector2(0, 30)
+z_index = -13
+script = ExtResource("2_f3hb5")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+config = ExtResource("3_rrxpv")
+sprite = NodePath("SpriteGroup/TransformPoint/Pot")
+PreviewDamagePointPersontage = 1.0
+itemLayer = 2
+
+[node name="SpriteGroup" parent="." index="1"]
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(1, 58)
+
+[node name="Pot" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("4_g4cwi")]
+position = Vector2(-1, -54)
+
+[node name="AdobeAnimateSlot" type="Node2D" parent="SpriteGroup/TransformPoint/Pot" index="0"]
+script = ExtResource("5_f3hb5")
+followSlotId = 6
+Layer = 6
+drawLayerId = 6
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/Pot/AdobeAnimateSlot" index="0"]
+position = Vector2(40, 0)
+
+[node name="ShadowSprite" parent="." index="3"]
+position = Vector2(0, 66)
+scale = Vector2(0.821918, 0.77551)
+texture = ExtResource("PotShadowTexture")
+offset = Vector2(0, -24.5)

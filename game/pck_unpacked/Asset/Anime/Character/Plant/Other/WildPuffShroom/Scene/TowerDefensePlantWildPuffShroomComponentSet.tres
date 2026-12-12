@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://3o1gslnu8tp0"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="Resource_0uhcv"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="Resource_hsfey"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="Resource_cwp38"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Resource_arafo"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Resource_p02xi"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Resource_jrzo8"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Resource_7chso"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Resource_h5rwq"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="Resource_3g3cl"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="Resource_l921b"]
+
+[sub_resource type="Resource" id="Resource_5umse"]
+script = ExtResource("Resource_arafo")
+
+[sub_resource type="Resource" id="Resource_z333q"]
+script = ExtResource("Resource_p02xi")
+projectileName = &"Puff"
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_uhkwr"]
+script = ExtResource("Resource_jrzo8")
+projectileData = SubResource("Resource_z333q")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_mhc2a"]
+script = ExtResource("Resource_7chso")
+projectile = SubResource("Resource_uhkwr")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_juem4"]
+script = ExtResource("Resource_h5rwq")
+dir = -15.0
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_euwju"]
+script = ExtResource("Resource_h5rwq")
+dir = -7.5
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_ulemm"]
+script = ExtResource("Resource_h5rwq")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_51xz1"]
+script = ExtResource("Resource_h5rwq")
+dir = 7.5
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_dtwdk"]
+script = ExtResource("Resource_h5rwq")
+dir = 15.0
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="Resource_ujzde"]
+script = ExtResource("Resource_3g3cl")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/WildPuffShroom/MuzzleSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/WildPuffShroom")
+checkRayResources = Array[ExtResource("Resource_arafo")]([SubResource("Resource_5umse")])
+fireAnimeClipsArray = Array[String](["Fire"])
+fireAnimeClips = "Fire"
+fireAnimeTimeScale = 3.0
+spliceIdleAnimeClips = "Idle"
+isSpliceSprite = false
+fireInterval = 1.5
+fireIntervalOffset = 0.0
+fireLength = 3.0
+checkLength = 3.0
+fireAnimationStartPosition = 0.0
+fireAudioName = "ProjectilePuff"
+fireCheckList = Array[ExtResource("Resource_7chso")]([SubResource("Resource_mhc2a")])
+fireProjectileList = Array[ExtResource("Resource_h5rwq")]([SubResource("Resource_juem4"), SubResource("Resource_euwju"), SubResource("Resource_ulemm"), SubResource("Resource_51xz1"), SubResource("Resource_dtwdk")])
+checkAllLine = false
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.other.wild_puff_shroom"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Resource_l921b")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("Resource_0uhcv")
+ParentSet = ExtResource("Resource_hsfey")
+Components = Array[ExtResource("Resource_cwp38")]([SubResource("Resource_ujzde")])

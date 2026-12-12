@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://26gufodlsjbh"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_6w826"]
+[ext_resource type="Script" uid="uid://cpwcjihqyl0rk" path="res://Asset/Anime/Character/Plant/Chapter7/FeverStar/Scene/TowerDefensePlantFeverStar.cs" id="2_umh72"]
+[ext_resource type="Resource" uid="uid://bbirnhv5l15j2" path="res://Asset/Anime/Character/Plant/Chapter7/FeverStar/Config/TowerDefensePlantFeverStar.tres" id="3_0510x"]
+[ext_resource type="PackedScene" uid="uid://da0k07tl5ixnx" path="res://Asset/Anime/Character/Plant/Chapter7/FeverStar/FeverStar.tscn" id="4_7s3xn"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_52x50_At_0_0.tres" id="CharacterHitBoxDefinition"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter7/FeverStar/Scene/TowerDefensePlantFeverStarComponentSet.tres" id="FireComponentSet"]
+
+[node name="TowerDefensePlantFeverStar" unique_id=1751753147 node_paths=PackedStringArray("sprite") instance=ExtResource("1_6w826")]
+script = ExtResource("2_umh72")
+fireInterval = 2.0
+fireNum = 1
+projectileName = "FeverStar"
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+ComponentSet = ExtResource("FireComponentSet")
+config = ExtResource("3_0510x")
+sprite = NodePath("SpriteGroup/TransformPoint/FeverStar")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+visible = false
+position = Vector2(0, 30)
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(0, 41)
+
+[node name="FeverStar" parent="SpriteGroup/TransformPoint" index="0" unique_id=1084961006 instance=ExtResource("4_7s3xn")]
+position = Vector2(0, -41)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, false, false, false, false, false, false, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint" index="1" unique_id=156272630]
+position = Vector2(30, -59)
+rotation = -0.5235988
+
+[node name="FireMarker2" type="Marker2D" parent="SpriteGroup/TransformPoint" index="2" unique_id=212278261]
+position = Vector2(1, -69)
+rotation = -1.5707964
+
+[node name="FireMarker3" type="Marker2D" parent="SpriteGroup/TransformPoint" index="3" unique_id=2053585773]
+position = Vector2(-33, -40)
+rotation = 3.1415927
+
+[node name="FireMarker4" type="Marker2D" parent="SpriteGroup/TransformPoint" index="4" unique_id=2073618340]
+position = Vector2(0, -1)
+rotation = 1.5707964
+
+[node name="FireMarker5" type="Marker2D" parent="SpriteGroup/TransformPoint" index="5" unique_id=882174949]
+position = Vector2(35, -17)
+rotation = 0.5235988

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://cbrw5f534itl0"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_set"]
+[ext_resource type="Resource" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantBowlingWaterEnvironmentComponentSet.tres" id="2_parent"]
+[ext_resource type="Script" uid="uid://cghdgwf4bcxx7" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentDefinition.cs" id="3_bowling"]
+[ext_resource type="Resource" uid="uid://dfm5r4mn8aoo6" path="res://Script/Component/TowerDefense/Character/BowlingComponent/BowlingComponentStateMachine.tres" id="4_state"]
+
+[sub_resource type="Resource" id="Resource_jhh56"]
+script = ExtResource("3_bowling")
+ComponentTypeId = "BowlingComponent"
+DefinitionId = "builtin.component.bowling.plant.nut_star_rollout"
+InstanceId = "character.bowling"
+WireIndex = 0
+StateMachineDefinition = ExtResource("4_state")
+useParentHitBox = true
+hitLineUse = true
+fallCoinUse = false
+rollXVelocityMin = 260.0
+rollXVelocityMax = 260.0
+rollAnimeClips = "Rollout"
+rollAnimationStartPosition = 0.0
+spritePath = NodePath("SpriteGroup/TransformPoint/NutStarRollout")
+
+[resource]
+script = ExtResource("1_set")
+ParentSet = ExtResource("2_parent")
+Components = Array[Resource]([SubResource("Resource_jhh56")])

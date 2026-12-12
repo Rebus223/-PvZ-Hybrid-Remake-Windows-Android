@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cntyjsx51dkuu"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_co0sg"]
+[ext_resource type="Script" uid="uid://cqj7fyy8v8wwi" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/Scene/TowerDefenseZombiePaperball.cs" id="2_nydeu"]
+[ext_resource type="Resource" uid="uid://dmvuk6la43l5c" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/Config/TowerDefenseZombiePaperball.tres" id="3_dlshx"]
+[ext_resource type="Resource" uid="uid://bkyjgsl3ktrhy" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/DamagePoint/Config/ZombiePaperballDamagePointArm.tres" id="4_ftl3i"]
+[ext_resource type="Resource" uid="uid://c64xa5ci6h37q" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/DamagePoint/Config/ZombiePaperballDamagePointHead.tres" id="8_1ab3n"]
+[ext_resource type="Resource" uid="uid://bvue28n0hqkfm" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/Armor/Config/ZombiePaperballArmorHelmet.tres" id="9_otvf0"]
+[ext_resource type="PackedScene" uid="uid://cojcnkvgsjskj" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/ZombiePaperball.tscn" id="11_gun8x"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="13_q8df3"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Challenge/Paperball/Scene/TowerDefenseZombiePaperballStateMachine.tres" id="99_state_machine"]
+
+[node name="TowerDefenseZombiePaperball" unique_id=946894659 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_co0sg")]
+script = ExtResource("2_nydeu")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("99_state_machine")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombiePaperball/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+waterHeight = 25.0
+config = ExtResource("3_dlshx")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombiePaperball")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombiePaperball/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_ftl3i"),
+"Head": ExtResource("8_1ab3n"),
+"Helmet": ExtResource("9_otvf0")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombiePaperball/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombiePaperball/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombiePaperball/HealmetSlot")
+}
+currentArmor = Array[String](["Paper", "Helmet"])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombiePaperball" parent="SpriteGroup/TransformPoint" index="0" unique_id=310154701 instance=ExtResource("11_gun8x")]
+position = Vector2(-16, -37)
+Animation/MediaReplace/Zombie_paper_paper1.png  = "res://Asset/AtlasSource/Armor/Texture/Character/Armor/Paper/ZombiePaper1.png"
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="0" unique_id=1862571892]
+position = Vector2(-7.1301804, -42.79069)
+rotation = -0.008722418
+Animation/LayerVisible/Zombie_duckytube_inwater = false
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="1" unique_id=1248050887]
+drawLayerId = -2
+position = Vector2(-9.195925, -46.155663)
+rotation = 0.0095301205
+scale = Vector2(0.7996899, 0.7996899)
+Layer = 18
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="2" unique_id=370829407]
+position = Vector2(10.3504, -6.4384947)
+rotation = -0.01987688
+scale = Vector2(0.69990456, 0.69990456)
+Layer = 16
+
+[node name="PaperSlot" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="3" unique_id=385443647]
+position = Vector2(-24.782785, -8.487129)
+rotation = 0.027821003
+scale = Vector2(0.7014291, 0.7014291)
+Layer = 25
+
+[node name="HealmetSlot" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="4" unique_id=196276590]
+position = Vector2(-10.273869, -47.121017)
+rotation = 0.0095301205
+scale = Vector2(0.7996899, 0.7996899)
+Layer = 23
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombiePaperball" index="5" unique_id=2060492648]
+position = Vector2(-78.75, -10)
+Layer = 1
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=355452985 instance=ExtResource("13_q8df3")]
+visible = false
+position = Vector2(4, -40)
+trueFrameRate = 180.0
+
+[editable path="SpriteGroup/TransformPoint/ZombiePaperball"]

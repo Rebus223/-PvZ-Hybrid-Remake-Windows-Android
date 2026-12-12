@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://v5r3red54mcs"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="Resource_vf67y"]
+
+[ext_resource type="Script" uid="uid://byyfywtjs1j4v" path="res://Asset/Anime/Character/Plant/Diamond/SunFlowerAngel/Scene/TowerDefensePlantSunFlowerAngel.cs" id="Resource_30avr"]
+
+[ext_resource type="Resource" uid="uid://bb8my8famtuky" path="res://Asset/Anime/Character/Plant/Diamond/SunFlowerAngel/Config/TowerDefensePlantSunFlowerAngel.tres" id="Resource_vomoj"]
+
+[ext_resource type="PackedScene" uid="uid://brrhgsuk4q5if" path="res://Asset/Anime/Character/Plant/Diamond/SunFlowerAngel/SunFlowerAngel.tscn" id="Resource_whotr"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="Resource_jh1tl"]
+
+[node name="TowerDefensePlantSunFlowerAngel" node_paths=PackedStringArray("sprite") instance=ExtResource("Resource_vf67y")]
+script = ExtResource("Resource_30avr")
+config = ExtResource("Resource_vomoj")
+HitBoxDefinition = ExtResource("Resource_jh1tl")
+sprite = NodePath("SpriteGroup/TransformPoint/SunFlowerAngel")
+deathSpriteScene = ExtResource("Resource_whotr")
+
+[node name="ShadowSprite" parent="." index="0"]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(-2, 38)
+
+[node name="SunFlowerAngel" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("Resource_whotr")]
+position = Vector2(2, -38)

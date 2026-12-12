@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://cfs5bqep2snqe"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_gmkb6"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_nw46j"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="2_sk7i6"]
+[ext_resource type="Resource" uid="uid://dkqgjq5u53d17" path="res://Asset/Anime/Character/Plant/Chapter10/ScaredyShroomElf/Scene/ScaredyShroomElfDefinition.tres" id="3_y273y"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="5_01xwj"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="7_awe6w"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_nn4hp"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="FireDefinitionScript_bca0n"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="FireStateMachine_9w1vl"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="Fire_6l43h"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="Fire_9b74a"]
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="Fire_9uwyx"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="Fire_jd0ne"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="Fire_t3ywk"]
+
+[sub_resource type="Resource" id="Fire_fr0ns"]
+script = ExtResource("Fire_9uwyx")
+
+[sub_resource type="Resource" id="Fire_fb88q"]
+script = ExtResource("Fire_9b74a")
+projectileName = &"PuffShroomElfPuff"
+baseDamage = 20.0
+damageFlags = 82
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Fire_i3mbg"]
+script = ExtResource("Fire_t3ywk")
+projectileData = SubResource("Fire_fb88q")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Fire_f26dp"]
+script = ExtResource("Fire_jd0ne")
+projectile = SubResource("Fire_i3mbg")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Fire_qkw6q"]
+script = ExtResource("Fire_6l43h")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[sub_resource type="Resource" id="FireDefinition_2xc5x"]
+script = ExtResource("FireDefinitionScript_bca0n")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/ScaredyShroomElf/AdobeAnimateSlot2/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/ScaredyShroomElf")
+checkRayResources = Array[ExtResource("Fire_9uwyx")]([SubResource("Fire_fr0ns")])
+fireAudioName = "ProjectilePuff"
+fireAnimeTimeScale = 3.0
+fireIntervalOffset = 0.0
+fireCheckList = Array[ExtResource("Fire_jd0ne")]([SubResource("Fire_f26dp")])
+fireProjectileList = Array[ExtResource("Fire_6l43h")]([SubResource("Fire_qkw6q")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter10.scaredyshroomelf"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("FireStateMachine_9w1vl")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])
+
+[resource]
+script = ExtResource("1_gmkb6")
+ParentSet = ExtResource("2_sk7i6")
+Components = Array[ExtResource("1_nw46j")]([ExtResource("3_y273y"), SubResource("FireDefinition_2xc5x")])

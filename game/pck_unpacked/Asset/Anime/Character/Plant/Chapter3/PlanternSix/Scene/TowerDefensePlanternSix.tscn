@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d2m8u0uajq8y5"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://c3lnqei4itfpx" path="res://Prefab/TowerDefense/Character/TowerDefensePlant.tscn" id="1_wokmf"]
+[ext_resource type="Script" uid="uid://4if43e7nlhjm" path="res://Asset/Anime/Character/Plant/Chapter3/PlanternSix/Scene/TowerDefensePlanternSix.cs" id="2_fvea0"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="3_srtr4"]
+[ext_resource type="Script" uid="uid://crjltirv5y1bv" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffIceSpeedDown.cs" id="5_oxn47"]
+[ext_resource type="Script" uid="uid://bdn0a7cr1n4p7" path="res://Resource/TowerDefense/Character/Buff/TowerDefenseCharacterBuffConfig.cs" id="6_1ntlt"]
+[ext_resource type="Script" uid="uid://qhanqul6rou" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventHurt.cs" id="7_6w4y1"]
+[ext_resource type="PackedScene" uid="uid://dsc2tkcmoc8l1" path="res://Prefab/Particles/Plant/PlanternFog/PlanternFog.tscn" id="7_fvea0"]
+[ext_resource type="Resource" uid="uid://dda5m0uk2kreq" path="res://Asset/Anime/Character/Plant/Chapter3/PlanternSix/Config/TowerDefensePlantPlanternSix.tres" id="7_oxn47"]
+[ext_resource type="PackedScene" uid="uid://bxjopd1hikihg" path="res://Asset/Anime/Character/Plant/Chapter3/PlanternSix/PlanternSix.tscn" id="8_6w4y1"]
+[ext_resource type="Script" uid="uid://dhf6ayv71ru1h" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventAddBuff.cs" id="8_da4qu"]
+[ext_resource type="Texture2D" uid="uid://djbq4qbdg6ktq" path="res://Asset/Anime/Particles/Plant/PlanternFogBlue.png" id="8_oxn47"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Plant/Chapter3/PlanternSix/Scene/TowerDefensePlanternSixComponentSet.tres" id="ComponentSet"]
+
+[sub_resource type="Resource" id="Resource_q8yoy"]
+script = ExtResource("5_oxn47")
+time = 0.5
+metadata/_custom_type_script = "uid://crjltirv5y1bv"
+
+[sub_resource type="Resource" id="Resource_xdger"]
+script = ExtResource("8_da4qu")
+buffList = Array[ExtResource("6_1ntlt")]([SubResource("Resource_q8yoy")])
+metadata/_custom_type_script = "uid://dhf6ayv71ru1h"
+
+[sub_resource type="Resource" id="Resource_nwg4s"]
+script = ExtResource("7_6w4y1")
+damageFlags = 130
+metadata/_custom_type_script = "uid://qhanqul6rou"
+
+[sub_resource type="Gradient" id="Gradient_7kd5i"]
+offsets = PackedFloat32Array(0, 0.346154, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.952991, 0.952991, 0.952991, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oxn47"]
+gradient = SubResource("Gradient_7kd5i")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.8)
+
+[node name="TowerDefensePlanternSix" unique_id=1243751465 node_paths=PackedStringArray("sprite") instance=ExtResource("1_wokmf")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_fvea0")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+attackInterval = 1.5
+eventList = Array[ExtResource("3_srtr4")]([SubResource("Resource_xdger")])
+eventAttackList = Array[ExtResource("3_srtr4")]([SubResource("Resource_nwg4s")])
+config = ExtResource("7_oxn47")
+sprite = NodePath("SpriteGroup/TransformPoint/PlanternSix")
+Custom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 48)
+offset = Vector2(0, -18)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(-0.5, 38)
+
+[node name="PlanternSix" parent="SpriteGroup/TransformPoint" index="0" unique_id=1207485047 instance=ExtResource("8_6w4y1")]
+position = Vector2(0.5, -43)
+
+[node name="PlanternFog" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="1" unique_id=2121658194 instance=ExtResource("7_fvea0")]
+z_index = -4
+texture = ExtResource("8_oxn47")
+
+[node name="Light" type="PointLight2D" parent="." index="8" unique_id=581946861]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(1.35156, 1.35156)
+color = Color(0.552941, 1, 1, 1)
+energy = 0.35
+texture = SubResource("GradientTexture2D_oxn47")

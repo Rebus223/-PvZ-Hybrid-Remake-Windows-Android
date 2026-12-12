@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dtjos5wbhmeh7"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_4ls0e"]
+[ext_resource type="Script" uid="uid://badlb11bx576b" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Scene/Umbrellaleaf/TowerDefenseZombieCatapultUmbrellaleaf.cs" id="2_l5olw"]
+[ext_resource type="Resource" uid="uid://l5p6r8bjbjd3" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Config/TowerDefenseZombieCatapultUmbrellaleaf.tres" id="3_1287q"]
+[ext_resource type="PackedScene" uid="uid://b1qd7srt17ity" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Sprite/Umbrellaleaf/ZombieCatapultUmbrellaleaf.tscn" id="4_yy43f"]
+[ext_resource type="Script" uid="uid://hd68vjdh2w02" path="res://addons/AdobeAnimateEditor/Node/AdobeAnimateSlot.cs" id="6_8ifer"]
+[ext_resource type="PackedScene" uid="uid://c64t5qco6f0gu" path="res://Prefab/Particles/Smoke/ZamboniSmoke/ZamboniSmoke.tscn" id="8_a6b0q"]
+[ext_resource type="Resource" uid="uid://c2tnbomv5ysiv" path="res://Asset/Anime/Character/Zombie/Chapter5/Catapult/Scene/Umbrellaleaf/TowerDefenseZombieCatapultUmbrellaleafComponentSet.tres" id="AttackComponentSet"]
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_130x54_At_0_0.tres" id="CharacterHitBoxDefinition"]
+
+[node name="TowerDefenseZombieCatapultUmbrellaleaf" unique_id=699406748 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_4ls0e")]
+script = ExtResource("2_l5olw")
+attackAnimeClip = "Walk"
+dieAnimeClip = "Bounce"
+dieWaterAnimeClip = "Bounce"
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+ComponentSet = ExtResource("AttackComponentSet")
+config = ExtResource("3_1287q")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf/HeadSlot")
+damagePart = {}
+damagePartSlot = {}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(-8.499992, 28.000025)
+scale = Vector2(2.825581, 1.2777766)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieCatapultUmbrellaleaf" parent="SpriteGroup/TransformPoint" index="0" unique_id=275405947 instance=ExtResource("4_yy43f")]
+position = Vector2(-12, -33)
+offset = Vector2(-75.037704, -100.31181)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf" index="0" unique_id=700000000]
+position = Vector2(-42.34529, -102.09567)
+rotation = 0.010098614
+scale = Vector2(-0.8, 0.8)
+offset = Vector2(-75, -15)
+clip = "Idle"
+layerVisible = Array[bool]([true, true, true, true, true, true, true, true, true, true, true, true])
+mediaReplace = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false, false, false, false, false, false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", "", "", "", "", "", "", "", ""])
+followParentSpriteLayerId = 10
+insertLayerId = -1
+
+[node name="FireSlot" type="Node2D" parent="SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf" index="1" unique_id=994499695]
+unique_name_in_owner = true
+position = Vector2(-71.52088, -71.07432)
+rotation = 0.012505457
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("6_8ifer")
+followSlotId = 23
+drawLayerId = 23
+useScale = false
+useSkew = false
+metadata/_custom_type_script = "uid://hd68vjdh2w02"
+
+[node name="FireMarker" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf/FireSlot" index="0" unique_id=2007809423]
+position = Vector2(153.83565, 27.207935)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf" index="2" unique_id=126032783]
+position = Vector2(-20.349852, -79.651436)
+rotation = 0.010098614
+scale = Vector2(0.74069905, 0.74069905)
+skew = 0.0
+drawLayerId = -2
+
+[node name="ZamboniSmoke" parent="SpriteGroup/TransformPoint" index="1" unique_id=842698775 instance=ExtResource("8_a6b0q")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -8)
+
+[editable path="SpriteGroup/TransformPoint/ZombieCatapultUmbrellaleaf"]

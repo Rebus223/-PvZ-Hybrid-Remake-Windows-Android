@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="FireComponentDefinition" format=3 uid="uid://ebq7abpxnr5x"]
+
+[ext_resource type="Script" uid="uid://bbglc127qw1jb" path="res://Resource/TowerDefense/Collision/AabbRay2DResource.cs" id="2_pagew"]
+[ext_resource type="Script" uid="uid://nolcleao4tam" path="res://Registry/Behavior/Projectile/ProjectileBehaviorDefinition.cs" id="5_w2i6a"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="6_v5r85"]
+[ext_resource type="Script" uid="uid://ng84tkouwend" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentCheckConfig.cs" id="8_43pfm"]
+[ext_resource type="Script" uid="uid://bi6p43no6bcyx" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeightItem.cs" id="9_5nmor"]
+[ext_resource type="Script" uid="uid://ixwf13igrxl2" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileSingle.cs" id="10_5xyuq"]
+[ext_resource type="Script" uid="uid://6pte6bht2hgs" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/Projectile/FireComponentProjectileWeight.cs" id="11_e4e3k"]
+[ext_resource type="Script" uid="uid://bkfnfjjurp106" path="res://Script/Component/TowerDefense/Character/FireComponent/Resource/FireComponentFireProjectileConfig.cs" id="12_xhy7g"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="AabbShape2DResource"]
+[ext_resource type="Script" uid="uid://cw4vt8l6l82xs" path="res://Registry/Projectile/Resource/TowerDefenseProjectileCreateData.cs" id="script_76251"]
+[ext_resource type="Script" uid="uid://jga1if4gpsc8" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentDefinition.cs" id="_fire_definition"]
+[ext_resource type="Resource" uid="uid://ddgn75dlmc8mw" path="res://Script/Component/TowerDefense/Character/FireComponent/FireComponentStateMachine.tres" id="_fire_state"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mig1w"]
+b = Vector2(2000, 0)
+
+[sub_resource type="Resource" id="AabbShape2DResource_fire_area"]
+script = ExtResource("AabbShape2DResource")
+Geometry = SubResource("SegmentShape2D_mig1w")
+
+[sub_resource type="Resource" id="Resource_5f4d8"]
+script = ExtResource("script_76251")
+projectileName = &"JalaCabbage"
+baseDamage = 40.0
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_c2c74"]
+script = ExtResource("script_76251")
+projectileName = &"Jala"
+baseDamage = 0.0
+damageFlags = 10
+collisionFlags = 43
+fireMethodFlags = 2
+catapultHeight = 400.0
+
+[sub_resource type="Resource" id="Resource_54oy8"]
+script = ExtResource("10_5xyuq")
+projectileData = SubResource("Resource_c2c74")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_kf78q"]
+script = ExtResource("9_5nmor")
+projectileResource = SubResource("Resource_54oy8")
+weight = 0.1
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Resource_d15ql"]
+script = ExtResource("10_5xyuq")
+projectileData = SubResource("Resource_5f4d8")
+metadata/_custom_type_script = "uid://ixwf13igrxl2"
+
+[sub_resource type="Resource" id="Resource_p81ru"]
+script = ExtResource("9_5nmor")
+projectileResource = SubResource("Resource_d15ql")
+weight = 0.9
+metadata/_custom_type_script = "uid://bi6p43no6bcyx"
+
+[sub_resource type="Resource" id="Resource_a510o"]
+script = ExtResource("11_e4e3k")
+projectileData = SubResource("Resource_5f4d8")
+projectileWeight = Array[ExtResource("9_5nmor")]([SubResource("Resource_kf78q"), SubResource("Resource_p81ru")])
+metadata/_custom_type_script = "uid://6pte6bht2hgs"
+
+[sub_resource type="Resource" id="Resource_la13s"]
+script = ExtResource("8_43pfm")
+projectile = SubResource("Resource_a510o")
+metadata/_custom_type_script = "uid://ng84tkouwend"
+
+[sub_resource type="Resource" id="Resource_rqfe4"]
+script = ExtResource("12_xhy7g")
+metadata/_custom_type_script = "uid://bkfnfjjurp106"
+
+[resource]
+script = ExtResource("_fire_definition")
+firePosMarkerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/Jalapult/AdobeAnimateSlot/Marker2D")])
+spritePath = NodePath("SpriteGroup/TransformPoint/Jalapult")
+checkShapeResources = Array[ExtResource("AabbShape2DResource")]([SubResource("AabbShape2DResource_fire_area")])
+fireAnimeTimeScale = 3.0
+fireIntervalBase = 3.0
+fireInterval = 3.0
+fireCheckList = Array[ExtResource("8_43pfm")]([SubResource("Resource_la13s")])
+fireProjectileList = Array[ExtResource("12_xhy7g")]([SubResource("Resource_rqfe4")])
+ComponentTypeId = "FireComponent"
+DefinitionId = "builtin.component.fire.asset.anime.character.plant.chapter6.jalapult"
+InstanceId = "character.fire"
+WireIndex = 0
+StateMachineDefinition = ExtResource("_fire_state")
+LegacyNodeNames = Array[StringName]([&"FireComponent"])

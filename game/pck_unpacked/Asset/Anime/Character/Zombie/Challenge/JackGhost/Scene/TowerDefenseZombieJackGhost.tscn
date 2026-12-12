@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ds8j4k03mm60g"]
+
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="25_0q348"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="7_r0a6i"]
+[ext_resource type="Script" uid="uid://d3wkf4k0bc5dq" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/Scene/TowerDefenseZombieJackGhost.cs" id="7_gphvf"]
+[ext_resource type="Resource" uid="uid://dqupbc7hem2da" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/Config/TowerDefenseZombieJackGhost.tres" id="7_wgsik"]
+[ext_resource type="Resource" uid="uid://cutm6eawtx7nh" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/DamagePoint/Config/ZombieJackGhostDamagePointArm.tres" id="7_2zxtb"]
+[ext_resource type="PackedScene" uid="uid://7tttd2cxkn8e" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/ZombieJackGhost.tscn" id="7_dc7br"]
+[ext_resource type="Resource" uid="uid://cgd6avpm8ongp" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/DamagePoint/Config/ZombieJackGhostDamagePointHead.tres" id="7_d59u5"]
+
+[ext_resource type="Resource" uid="uid://bx0vjyhmx5432" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/Scene/TowerDefenseZombieJackGhostComponentSet.tres" id="18_d3dm2"]
+[ext_resource type="Resource" uid="uid://dcy55d2x7jc6u" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/Scene/TowerDefenseZombieJackGhostStateMachine.tres" id="7_a2ovi"]
+[ext_resource type="Resource" uid="uid://dt03lth1x6bml" path="res://Asset/Anime/Character/Zombie/Challenge/JackGhost/Armor/Config/ZombieJackGhostArmorJackbox.tres" id="7_hqvm9"]
+[ext_resource type="Script" uid="uid://bt7fis5jparcx" path="res://Resource/TowerDefense/Character/Event/General/TowerDefenseCharacterEventExplodeHurt.cs" id="8_v5m7t"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="8_j3p1n"]
+
+[sub_resource type="Resource" id="Resource_z1jmh"]
+script = ExtResource("8_v5m7t")
+metadata/_custom_type_script = "uid://bt7fis5jparcx"
+
+[node name="TowerDefenseZombieJackGhost" node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("7_r0a6i")]
+ComponentSet = ExtResource("18_d3dm2")
+script = ExtResource("7_gphvf")
+HitBoxDefinition = ExtResource("25_0q348")
+config = ExtResource("7_wgsik")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieJackGhost")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieJackGhost/HeadSlot")
+damagePart = {
+"Jackbox": ExtResource("7_hqvm9"),
+"Arm": ExtResource("7_2zxtb"),
+"Head": ExtResource("7_d59u5")
+}
+MainStateMachineDefinition = ExtResource("7_a2ovi")
+eventList = Array[ExtResource("8_j3p1n")]([SubResource("Resource_z1jmh")])
+currentArmor = Array[String](["Jackbox"])
+PreviewDamagePointPersontage = 1.0
+DamagePartSlot/Jackbox = NodePath("SpriteGroup/TransformPoint/ZombieJackGhost/JackboxSlot")
+DamagePartSlot/Arm = NodePath("SpriteGroup/TransformPoint/ZombieJackGhost/ArmSlot")
+DamagePartSlot/Head = NodePath("SpriteGroup/TransformPoint/ZombieJackGhost/HeadSlot")
+
+[node name="ShadowSprite" parent="." index="0"]
+texture = null
+
+[node name="TransformPoint" parent="SpriteGroup" index="0"]
+position = Vector2(23, 44)
+
+[node name="ZombieJackGhost" parent="SpriteGroup/TransformPoint" index="0" instance=ExtResource("7_dc7br")]
+position = Vector2(-23, -44)

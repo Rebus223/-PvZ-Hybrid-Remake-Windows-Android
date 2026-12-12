@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bjpb4njtt2dip"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_n25v2"]
+[ext_resource type="Script" uid="uid://cxb80fay1pgvx" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/SunflowerZ/TowerDefenseZombieNormalSunflowerZ.cs" id="2_0ykpi"]
+[ext_resource type="Resource" uid="uid://lpy7dhse0kfu" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Config/TowerDefenseZombieNormalSunflowerZ.tres" id="3_skpv1"]
+[ext_resource type="Resource" uid="uid://chvyxpm81irbp" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalDamagePointArm.tres" id="4_aopkq"]
+[ext_resource type="Resource" uid="uid://clvqblkq2jo2l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBlackHelmet.tres" id="5_ehtu4"]
+[ext_resource type="Resource" uid="uid://c7nx2fl3rq01m" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/DamagePoint/Config/ZombieNormalPlantDamagePointHead.tres" id="5_vxh8u"]
+[ext_resource type="Resource" uid="uid://d4b68a6hw3c2d" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorBucket.tres" id="6_mm616"]
+[ext_resource type="Resource" uid="uid://cfim36uopws7u" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorCone.tres" id="7_5aot2"]
+[ext_resource type="Resource" uid="uid://byth0yfgejk1l" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorHelmet.tres" id="9_r0s5r"]
+[ext_resource type="Resource" uid="uid://dmgd4ygng30xn" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorScreendoor.tres" id="10_a4jd2"]
+[ext_resource type="Resource" uid="uid://cryuyu1d8jqbt" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Armor/Config/ZombieNormalArmorSpecialHelmet.tres" id="11_bt1dd"]
+[ext_resource type="PackedScene" uid="uid://y10s4hyxa3sh" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Sprite/SunflowerZ/ZombieNormalSunflowerZ.tscn" id="12_vx5r2"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter1/Normal/Scene/SunflowerZ/TowerDefenseZombieNormalSunflowerZComponentSet.tres" id="ComponentSet"]
+
+[node name="TowerDefenseZombieNormalSunflowerZ" unique_id=1454233081 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_n25v2")]
+ComponentSet = ExtResource("ComponentSet")
+script = ExtResource("2_0ykpi")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+produceInterval = 10.0
+sunNum = 25
+growUpTime = null
+growUpSunNum = null
+walkAnimeClip = "Walk1&Walk2"
+swimAnimeClip = "Swim"
+dieAnimeClip = "Death1&Death2"
+dieWaterAnimeClip = "Waterdeath"
+waterHeight = 25.0
+idleAnimeClip = "Idle1&Idle2"
+config = ExtResource("3_skpv1")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_aopkq"),
+"BlackHelmet": ExtResource("5_ehtu4"),
+"Bucket": ExtResource("6_mm616"),
+"Cone": ExtResource("7_5aot2"),
+"Head": ExtResource("5_vxh8u"),
+"Helmet": ExtResource("9_r0s5r"),
+"Screendoor": ExtResource("10_a4jd2"),
+"SpecialHelmet": ExtResource("11_bt1dd")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/ArmSlot"),
+"BlackHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot"),
+"Bucket": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/BucketSlot"),
+"Cone": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/ConeSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot"),
+"Helmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot"),
+"Screendoor": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/ScreendoorSlot"),
+"SpecialHelmet": NodePath("SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot")
+}
+currentArmor = Array[String]([])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieNormalSunflowerZ" parent="SpriteGroup/TransformPoint" index="0" unique_id=541168771 instance=ExtResource("12_vx5r2")]
+position = Vector2(-12, -33)
+
+[node name="Head" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="0" unique_id=554338090]
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="1" unique_id=1574355596]
+drawLayerId = -2
+position = Vector2(-14.165112, -44.98931)
+rotation = -0.14095244
+scale = Vector2(0.7994344, 0.7994344)
+Layer = 8
+
+[node name="Marker2D" type="Marker2D" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ/HeadSlot" index="0" unique_id=1235058483]
+position = Vector2(0.785607, -4.5013)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="2" unique_id=67229002]
+position = Vector2(6.2592134, 2.1959915)
+rotation = -0.096886955
+scale = Vector2(0.7997268, 0.7997268)
+Layer = 31
+
+[node name="ConeSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="3" unique_id=531739390]
+position = Vector2(-12.404158, -70.520134)
+rotation = -0.22360198
+scale = Vector2(0.7966333, 0.7966333)
+Layer = 22
+
+[node name="BucketSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="4" unique_id=989098695]
+position = Vector2(-15.083237, -59.844234)
+rotation = -0.27197137
+scale = Vector2(0.7982421, 0.7982421)
+Layer = 23
+
+[node name="ScreendoorSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="5" unique_id=1669229365]
+position = Vector2(-17.222979, 1.2701225)
+rotation = -0.05199642
+scale = Vector2(0.79917186, 0.79917186)
+Layer = 25
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ" index="6" unique_id=796389673]
+Layer = 1
+
+[editable path="SpriteGroup/TransformPoint/ZombieNormalSunflowerZ"]

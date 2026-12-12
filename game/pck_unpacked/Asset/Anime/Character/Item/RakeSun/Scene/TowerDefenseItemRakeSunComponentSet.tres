@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://0767dmx8ny2"]
+
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="1_cmwyj"]
+[ext_resource type="Script" uid="uid://cnj074h4i0yb1" path="res://Resource/TowerDefense/Character/Event/TowerDefenseCharacterEventBase.cs" id="4_j6vus"]
+[ext_resource type="Script" uid="uid://dfhl7wi450uho" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentDefinition.cs" id="Attack0_DefinitionScript"]
+[ext_resource type="Resource" uid="uid://5uidegqofmob" path="res://Script/Component/TowerDefense/Character/AttackComponent/AttackComponentStateMachine.tres" id="Attack0_StateMachine"]
+[ext_resource type="Script" uid="uid://n4b4cnyw2vms" path="res://Resource/TowerDefense/Collision/AabbShape2DResource.cs" id="Attack_AabbShape2DResource"]
+[ext_resource type="Resource" uid="uid://b7prap3g00d5t" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefenseItemComponentSet.tres" id="ParentSet"]
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="SetScript"]
+
+[sub_resource type="RectangleShape2D" id="Attack0_RectangleShape2D_mo5c0"]
+size = Vector2(33, 33)
+
+[sub_resource type="Resource" id="Attack0_AabbShape2DResource_attack"]
+script = ExtResource("Attack_AabbShape2DResource")
+Geometry = SubResource("Attack0_RectangleShape2D_mo5c0")
+LocalTransform = Transform2D(1, 0, 0, 1, -4.5, -6.5)
+
+[sub_resource type="Resource" id="Attack0_Definition"]
+script = ExtResource("Attack0_DefinitionScript")
+attackType = "Default"
+checkShapeResources = Array[ExtResource("Attack_AabbShape2DResource")]([SubResource("Attack0_AabbShape2DResource_attack")])
+checkIntreval = 10
+ComponentTypeId = "AttackComponent"
+DefinitionId = "builtin.component.attack.asset.anime.character.item.rakesun.scene.towerdefenseitemrakesun.0"
+InstanceId = "character.attack.0"
+WireIndex = 0
+StateMachineDefinition = ExtResource("Attack0_StateMachine")
+LegacyNodeNames = Array[StringName]([&"AttackComponent"])
+
+[resource]
+script = ExtResource("SetScript")
+ParentSet = ExtResource("ParentSet")
+Components = Array[ExtResource("1_cmwyj")]([SubResource("Attack0_Definition")])

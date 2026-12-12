@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dnxcrts28unw"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_hy4m3"]
+[ext_resource type="Script" uid="uid://cmfs5me5tytl0" path="res://Asset/Anime/Character/Zombie/Challenge/Ufo/Scene/TowerDefenseZombieUfo.cs" id="2_ywpow"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="3_small_hitbox"]
+[ext_resource type="Resource" uid="uid://b8x2kgam0q1w" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_190x70_At_n5_0.tres" id="3_ufo_hitbox"]
+[ext_resource type="Resource" uid="uid://bcgej0iwt7jq4" path="res://Asset/Anime/Character/Zombie/Challenge/Ufo/Scene/TowerDefenseZombieUfoStateMachine.tres" id="4_m8131"]
+[ext_resource type="Resource" uid="uid://rkdn6btiwdrv" path="res://Asset/Anime/Character/Zombie/Challenge/Ufo/Config/TowerDefenseZombieUfo.tres" id="5_4dfhn"]
+[ext_resource type="PackedScene" uid="uid://cpigx55jm2t6c" path="res://Asset/Anime/Character/Zombie/Challenge/Ufo/ZombieUfo.tscn" id="8_6f8h5"]
+[ext_resource type="Resource" uid="uid://cjuuacrbd0u1l" path="res://Asset/Anime/Character/Zombie/Challenge/Ufo/Scene/TowerDefenseZombieUfoComponentSet.tres" id="9_set"]
+
+[node name="TowerDefenseZombieUfo" unique_id=28680171 node_paths=PackedStringArray("sprite") instance=ExtResource("1_hy4m3")]
+script = ExtResource("2_ywpow")
+HitBoxDefinition = ExtResource("3_ufo_hitbox")
+MainStateMachineDefinition = ExtResource("4_m8131")
+ComponentSet = ExtResource("9_set")
+config = ExtResource("5_4dfhn")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieUfo")
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieUfo/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieUfo/HeadSlot")
+}
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(0, 42)
+scale = Vector2(2.5, 1.5)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieUfo" parent="SpriteGroup/TransformPoint" index="0" unique_id=697165537 instance=ExtResource("8_6f8h5")]
+position = Vector2(-12, -33)
+
+[editable path="SpriteGroup/TransformPoint/ZombieUfo"]

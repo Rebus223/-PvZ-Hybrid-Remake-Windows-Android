@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cs8sf65lwtke4"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_j7klv"]
+[ext_resource type="Script" uid="uid://dtq5qdjbg3emt" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/Scene/TowerDefenseZombieMerchant.cs" id="2_hcygh"]
+[ext_resource type="Resource" uid="uid://d2e5iavy144jf" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/Config/TowerDefenseZombieMerchant.tres" id="3_kbhh1"]
+[ext_resource type="Script" uid="uid://d2h8osltb268y" path="res://Registry/Behavior/Card/Cost/TowerDefensePacketChangeCost.cs" id="3_mjo85"]
+[ext_resource type="Resource" uid="uid://b7os083jl154p" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/DamagePoint/Config/ZombieMerchantDamagePointArm.tres" id="4_act4c"]
+[ext_resource type="Resource" uid="uid://dy3165ur7qd4x" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/Armor/Config/ZombieMerchantArmorHat.tres" id="5_rc4xt"]
+[ext_resource type="Resource" uid="uid://ie81pso5shd5" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/DamagePoint/Config/ZombieMerchantDamagePointHead.tres" id="6_mbs2x"]
+[ext_resource type="PackedScene" uid="uid://b0sjwnykhseo3" path="res://Asset/Anime/Character/Zombie/Chapter7/Merchant/ZombieMerchant.tscn" id="7_xc3es"]
+
+[ext_resource type="PackedScene" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="WaterLine"]
+
+[sub_resource type="Resource" id="Resource_qbnjw"]
+script = ExtResource("3_mjo85")
+amontDictionary = {
+0: 25,
+1: 50,
+2: 0,
+3: 50,
+4: 50,
+5: 25,
+6: 25,
+7: 50,
+8: 25
+}
+metadata/_custom_type_script = "uid://d2h8osltb268y"
+
+[node name="TowerDefenseZombieMerchant" unique_id=1485644322 node_paths=PackedStringArray("waterLineSprite", "sprite", "headSlot") instance=ExtResource("1_j7klv")]
+script = ExtResource("2_hcygh")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+changeCost = SubResource("Resource_qbnjw")
+walkSpeedScale = 2.0
+swimAnimeClip = "SwimWalk"
+attackWaterAnimeClip = "SwimEat"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = 15.0
+config = ExtResource("3_kbhh1")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieMerchant")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieMerchant/HeadSlot")
+damagePart = {
+"Arm": ExtResource("4_act4c"),
+"HatMerchant": ExtResource("5_rc4xt"),
+"Head": ExtResource("6_mbs2x")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieMerchant/ArmSlot"),
+"HatMerchant": NodePath("SpriteGroup/TransformPoint/ZombieMerchant/HatSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieMerchant/HeadSlot")
+}
+currentArmor = Array[String](["HatMerchant"])
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieMerchant" parent="SpriteGroup/TransformPoint" index="0" unique_id=764526946 instance=ExtResource("7_xc3es")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieMerchant" index="0" unique_id=313735605]
+drawLayerId = -2
+position = Vector2(-26.195358, -47.669052)
+rotation = -0.008693641
+scale = Vector2(0.74041265, 0.74041265)
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieMerchant" index="1" unique_id=449739607]
+position = Vector2(13.295199, 0.50292206)
+rotation = -0.36516228
+scale = Vector2(0.7354456, 0.74105453)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieMerchant" index="2" unique_id=1629898313]
+position = Vector2(-1.2408676, -40)
+
+[node name="HatSlot" parent="SpriteGroup/TransformPoint/ZombieMerchant" index="3" unique_id=1524035924]
+position = Vector2(-25.343836, -77.64264)
+rotation = -0.008693641
+scale = Vector2(0.74041265, 0.74041265)
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" instance=ExtResource("WaterLine")]
+visible = false
+position = Vector2(-5, -35)
+scale = Vector2(1.55, 1)
+
+[editable path="SpriteGroup/TransformPoint/ZombieMerchant"]

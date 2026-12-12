@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StateMachineDefinition" format=3 uid="uid://c1jc73y6nrvo6"]
+
+[ext_resource type="Script" uid="uid://bbeiiwsi6lxih" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineStateDefinition.cs" id="Resource_qisax"]
+[ext_resource type="Script" uid="uid://cci07lohyeck3" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineTransitionDefinition.cs" id="Resource_tq5od"]
+[ext_resource type="Resource" uid="uid://d28ilpm3lyjt5" path="res://Prefab/TowerDefense/Character/StateMachine/TowerDefensePlantStateMachine.tres" id="Resource_juch2"]
+[ext_resource type="Script" uid="uid://n4ro0a2kenv5" path="res://addons/godot_state_charts/ResourceRuntime/StateMachineDefinition.cs" id="Resource_guf23"]
+
+[sub_resource type="Resource" id="Resource_s0g6l"]
+script = ExtResource("Resource_qisax")
+StableId = "plant.super_wallnut_man.cast"
+DisplayName = &"Cast"
+ParentId = "character.root"
+ProcessFlags = 2
+
+[sub_resource type="Resource" id="Resource_7nxl3"]
+script = ExtResource("Resource_tq5od")
+StableId = "plant.super_wallnut_man.to_cast"
+SourceStateId = "character.root"
+TargetStateId = "plant.super_wallnut_man.cast"
+EventName = &"ToSuperWallnutCast"
+DeclarationOrder = 7
+
+[resource]
+script = ExtResource("Resource_guf23")
+DefinitionId = "builtin.character.plant.super_wallnut_man"
+BaseDefinition = ExtResource("Resource_juch2")
+States = Array[ExtResource("Resource_qisax")]([SubResource("Resource_s0g6l")])
+Transitions = Array[ExtResource("Resource_tq5od")]([SubResource("Resource_7nxl3")])

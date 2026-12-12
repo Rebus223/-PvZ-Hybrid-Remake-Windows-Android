@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://utu7egeel43f"]
+
+[ext_resource type="PackedScene" uid="uid://cpdnd0t2fa2gi" path="res://Asset/Anime/Effect/GuardMagic/GuardMagic.tscn" id="r_4rjwt"]
+[ext_resource type="Script" uid="uid://b3xkkxgbbc5y3" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/Scene/TowerDefenseZombieGuardMage.cs" id="r_644zs"]
+[ext_resource type="Resource" uid="uid://bjegupnxjvajy" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/DamagePoint/Config/ZombieGuardMageDamagePointArm.tres" id="r_c27in"]
+[ext_resource type="Resource" uid="uid://bvp7v7l23xepk" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/Scene/TowerDefenseZombieGuardMageStateMachine.tres" id="r_i1h8v"]
+[ext_resource type="Resource" uid="uid://snm7j6qiba6p" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/Config/TowerDefenseZombieGuardMage.tres" id="r_jhgit"]
+[ext_resource type="PackedScene" uid="uid://bjxf2sppqku6x" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/ZombieGuardMage.tscn" id="r_joka0"]
+[ext_resource type="Resource" uid="uid://c00xs7sve82qb" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/DamagePoint/Config/ZombieGuardMageDamagePointHead.tres" id="r_kpe4r"]
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="r_rz1vr"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter10/GuardMage/Scene/TowerDefenseZombieGuardMageComponentSet.tres" id="r_set01"]
+[ext_resource type="Resource" uid="uid://d4p7nw3r6t2y" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="r_suw3y"]
+[ext_resource type="PackedScene" uid="uid://bjm31m10ujp84" path="res://Asset/Anime/Character/Zombie/WaterLine/ZombieWaterLine.tscn" id="r_water"]
+
+[node name="TowerDefenseZombieGuardMage" unique_id=1364743395 node_paths=PackedStringArray("duckytobeSprite", "waterLineSprite", "sprite", "headSlot") instance=ExtResource("r_rz1vr")]
+script = ExtResource("r_644zs")
+shieldEffect = ExtResource("r_4rjwt")
+duckytobeSprite = NodePath("SpriteGroup/TransformPoint/ZombieGuardMage/ZombieDuckytube")
+waterLineSprite = NodePath("SpriteGroup/TransformPoint/ZombieWaterLine")
+HitBoxDefinition = ExtResource("r_suw3y")
+MainStateMachineDefinition = ExtResource("r_i1h8v")
+ComponentSet = ExtResource("r_set01")
+config = ExtResource("r_jhgit")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieGuardMage")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieGuardMage/HeadSlot")
+damagePart = {
+"Arm": ExtResource("r_c27in"),
+"Head": ExtResource("r_kpe4r")
+}
+damagePartSlot = {
+"Arm": NodePath("SpriteGroup/TransformPoint/ZombieGuardMage/ArmSlot"),
+"Head": NodePath("SpriteGroup/TransformPoint/ZombieGuardMage/HeadSlot")
+}
+currentArmor = Array[String]([])
+currentCustom = Array[String]([])
+
+[node name="ShadowSprite" parent="." index="0" unique_id=1970894107]
+position = Vector2(9, 37)
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieGuardMage" parent="SpriteGroup/TransformPoint" index="0" unique_id=1187801476 instance=ExtResource("r_joka0")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieGuardMage" index="0" unique_id=1860819619]
+position = Vector2(-19.517754, -53.03273)
+rotation = 0.0
+scale = Vector2(0.7999878, 0.7999878)
+drawLayerId = -2
+
+[node name="ArmSlot" parent="SpriteGroup/TransformPoint/ZombieGuardMage" index="1" unique_id=1348883867]
+position = Vector2(3.1758213, -5.747982)
+rotation = -0.052623264
+scale = Vector2(0.79973716, 0.79973716)
+
+[node name="ZombieDuckytube" parent="SpriteGroup/TransformPoint/ZombieGuardMage" index="3" unique_id=1956536430]
+position = Vector2(-13.845514, -42.44298)
+rotation = -0.10139639
+
+[node name="ZombieWaterLine" parent="SpriteGroup/TransformPoint" index="1" unique_id=1600000003 instance=ExtResource("r_water")]
+visible = false
+position = Vector2(-5, -52)
+clip = "Idle"
+layerVisible = Array[bool]([true, true])
+mediaReplace = Array[Texture2D]([null, null, null])
+mediaReplaceUse = Array[bool]([false, false, false])
+mediaReplaceAtlasPaths = Array[String](["", "", ""])
+
+[editable path="SpriteGroup/TransformPoint/ZombieGuardMage"]

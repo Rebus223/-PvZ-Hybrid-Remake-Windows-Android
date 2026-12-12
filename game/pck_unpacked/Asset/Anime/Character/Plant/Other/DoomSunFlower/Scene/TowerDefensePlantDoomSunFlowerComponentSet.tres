@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CharacterComponentSet" format=3 uid="uid://b7pr56x8aojl6"]
+
+[ext_resource type="Script" uid="uid://bk4n3xmg4ke0v" path="res://Script/Component/Runtime/CharacterComponentSet.cs" id="1_wf214"]
+[ext_resource type="Script" uid="uid://6wp31gbb8t4d" path="res://Script/Component/Runtime/CharacterComponentDefinition.cs" id="2_97793"]
+[ext_resource type="Resource" uid="uid://ce8g4ro1e1da" path="res://Prefab/TowerDefense/Character/ComponentSets/TowerDefensePlantComponentSet.tres" id="3_03er0"]
+[ext_resource type="Script" uid="uid://c7producecompd" path="res://Script/Component/TowerDefense/Character/ProduceComponent/ProduceComponentDefinition.cs" id="4_uj3zu"]
+[ext_resource type="Script" uid="uid://b3ws8dbxgchm3" path="res://Script/Component/TowerDefense/Character/ExplodeComponent/ExplodeComponentDefinition.cs" id="5_0m62x"]
+[ext_resource type="PackedScene" uid="uid://0hfxonqijrv0" path="res://Prefab/Particles/Explosion/DoomShroomExplosion/DoomShroomExplosion.tscn" id="6_7gwfa"]
+[ext_resource type="Script" path="res://Script/Component/TowerDefense/Character/SleepComponent/SleepComponentDefinition.cs" id="6_ntx52"]
+[ext_resource type="PackedScene" path="res://Asset/Anime/Effect/SleepZ/SleepZ.tscn" id="7_gxdn3"]
+
+[sub_resource type="Resource" id="Resource_nvn96"]
+script = ExtResource("4_uj3zu")
+produceType = "DoomSun"
+sunOnceMax = 75
+markerPaths = Array[NodePath]([NodePath("SpriteGroup/TransformPoint/DoomSunFlower/SunSlot/SunMarker")])
+ComponentTypeId = "ProduceComponent"
+DefinitionId = "builtin.component.doom_sunflower.produce"
+InstanceId = "character.produce"
+
+[sub_resource type="Resource" id="Resource_1wxm2"]
+script = ExtResource("5_0m62x")
+explodeAnimeClips = "Idle"
+reload = false
+explodeOnce = false
+explodeAudio = "ExplodeDoomShroom"
+explodeEffect = ExtResource("6_7gwfa")
+explodeRange = Vector2(3.5, 3.5)
+screenColorBlinkUse = true
+craterCreateUse = true
+ComponentTypeId = "ExplodeComponent"
+DefinitionId = "builtin.component.doom_sunflower.explode"
+InstanceId = "character.explode"
+
+[sub_resource type="Resource" id="Resource_bdhqw"]
+script = ExtResource("6_ntx52")
+sleepIndicatorScene = ExtResource("7_gxdn3")
+sleepIndicatorPosition = Vector2(32, -4)
+ComponentTypeId = "SleepComponent"
+DefinitionId = "builtin.component.doom_sunflower.sleep"
+InstanceId = "character.sleep"
+WireIndex = 0
+LegacyNodeNames = Array[StringName]([&"SleepComponent"])
+
+[resource]
+script = ExtResource("1_wf214")
+ParentSet = ExtResource("3_03er0")
+Components = Array[ExtResource("2_97793")]([SubResource("Resource_nvn96"), SubResource("Resource_1wxm2"), SubResource("Resource_bdhqw")])

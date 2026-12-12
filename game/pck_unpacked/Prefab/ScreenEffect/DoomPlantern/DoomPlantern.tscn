@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://bf3s2thkli5gk"]
+
+[ext_resource type="Script" uid="uid://cvewyi2uf7lm4" path="res://Prefab/ScreenEffect/DoomPlantern/DoomPlanternEffect.cs" id="Resource_wvvvq"]
+[ext_resource type="Shader" path="res://Prefab/ScreenEffect/DoomPlantern/DoomPlantern.gdshader" id="Resource_8kdqm"]
+
+[sub_resource type="ShaderMaterial" id="Resource_h4tqk"]
+resource_local_to_scene = true
+shader = ExtResource("Resource_8kdqm")
+shader_parameter/glowCenter = Vector2(0.5, 0.5)
+shader_parameter/glowRadius = 0.2
+shader_parameter/glowStrength = 0.0
+shader_parameter/effectSize = Vector2(1080, 600)
+
+[node name="DoomPlanternEffect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("Resource_wvvvq")
+
+[node name="Glow" type="ColorRect" parent="."]
+material = SubResource("Resource_h4tqk")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)

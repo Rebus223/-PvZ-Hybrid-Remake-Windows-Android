@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://be34riwtnpipv"]
+
+[ext_resource type="Resource" path="res://Resource/TowerDefense/Collision/CharacterHitBoxes/Rect_44x70_At_4_n2.tres" id="CharacterHitBoxDefinition"]
+
+[ext_resource type="PackedScene" uid="uid://buhu7tmsbjtc6" path="res://Prefab/TowerDefense/Character/TowerDefenseZombie.tscn" id="1_fhal1"]
+[ext_resource type="Script" uid="uid://i2tcy5sfpjdi" path="res://Asset/Anime/Character/Zombie/Chapter4/ZombieShark/Scene/TowerDefenseZombieShark.cs" id="2_ltda3"]
+[ext_resource type="Resource" uid="uid://c1raof3lp8pp3" path="res://Asset/Anime/Character/Zombie/Chapter4/ZombieShark/Config/TowerDefenseZombieShark.tres" id="3_1snls"]
+[ext_resource type="PackedScene" uid="uid://c0mb4dvshoq5c" path="res://Asset/Anime/Character/Zombie/Chapter4/ZombieShark/ZombieShark.tscn" id="6_i2r4v"]
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter4/ZombieShark/Scene/TowerDefenseZombieSharkStateMachine.tres" id="state_machine"]
+
+[ext_resource type="Resource" path="res://Asset/Anime/Character/Zombie/Chapter4/ZombieShark/Scene/TowerDefenseZombieSharkComponentSet.tres" id="AttackComponentSet"]
+[node name="TowerDefenseZombieShark" unique_id=921609159 node_paths=PackedStringArray("sprite", "headSlot") instance=ExtResource("1_fhal1")]
+ComponentSet = ExtResource("AttackComponentSet")
+script = ExtResource("2_ltda3")
+HitBoxDefinition = ExtResource("CharacterHitBoxDefinition")
+MainStateMachineDefinition = ExtResource("state_machine")
+walkSpeedScale = 1.5
+inSwimAnimeClipScale = 0.5
+inSwimAnimeClip = "JumpInWater"
+swimAnimeClip = "SwimRun"
+dieWaterAnimeClip = "SwimDeath"
+waterHeight = 47.0
+config = ExtResource("3_1snls")
+sprite = NodePath("SpriteGroup/TransformPoint/ZombieShark")
+headSlot = NodePath("SpriteGroup/TransformPoint/ZombieShark/HeadSlot")
+PreviewDamagePointPersontage = 1.0
+
+[node name="TransformPoint" parent="SpriteGroup" parent_id_path=PackedInt32Array(1006029617) index="0" unique_id=429682308]
+position = Vector2(12, 33)
+
+[node name="ZombieShark" parent="SpriteGroup/TransformPoint" index="0" unique_id=351120585 instance=ExtResource("6_i2r4v")]
+position = Vector2(-12, -33)
+
+[node name="HeadSlot" parent="SpriteGroup/TransformPoint/ZombieShark" index="0" unique_id=1453151653]
+drawLayerId = -2
+position = Vector2(-57.586258, -77.82281)
+rotation = -0.12130111
+scale = Vector2(0.7994744, 0.7994744)
+Layer = 25
+followSlotId = 25
+offset = Vector2(35, 30)
+
+[node name="GroundSlot" parent="SpriteGroup/TransformPoint/ZombieShark" index="1" unique_id=1481934843]
+position = Vector2(-96, 18)
+Layer = 1
+
+[editable path="SpriteGroup/TransformPoint/ZombieShark"]
