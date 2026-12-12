@@ -4,10 +4,8 @@
 
   # PvZ Hybrid Remake RU
   
-  ![Uploading Без названия425_20261115234552.png…]()
+  <img width="256" height="256" alt="Без названия425_20261115234552" src="https://github.com/user-attachments/assets/3d1b1bc5-a4a2-4a39-95cd-f94ea8b27178" />
 
-
-  **Русская локализация PvZ Hybrid Remake**
 
   [![Localization](https://img.shields.io/badge/Localization-0.8-70c43b?style=for-the-badge)](#статус-версии)
   [![Game](https://img.shields.io/badge/Game-0.29.0-d2b04c?style=for-the-badge)](#что-это)
